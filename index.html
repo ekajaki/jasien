@@ -22,7 +22,7 @@
 <style>
 /* Układ: mapa przyklejona (po lewej na szerokim ekranie, u góry na telefonie), obok przewijana treść jednego z trzech trybów: Rejs / Głębiny / Osiem wysp. */
 :root{
-  --tlo:#f3f6f4; --karta:#ffffff; --atrament:#14283f; --tekst2:#4a5d70; --woda:#2f6fa8; --woda-jasna:#dcebf6; --trzcina:#7d8f2e; --akcent:#c8501e; --linia:#cfd9df; --dno:#d9c7a0;
+  --tlo:#f3f6f4; --karta:#ffffff; --atrament:#14283f; --tekst2:#4a5d70; --woda:#2f6fa8; --woda-jasna:#dcebf6; --trzcina:#7d8f2e; --akcent:#bb4a1c; --linia:#cfd9df; --dno:#d9c7a0;
   --f-tytul:"Alegreya",Georgia,"Times New Roman",serif; --f-tekst:"Alegreya Sans","Segoe UI",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tlo:#0f1a26;--karta:#17263a;--atrament:#e6eef6;--tekst2:#a6b8c9;--woda:#7fb6e6;--woda-jasna:#1d3350;--trzcina:#b5c75a;--akcent:#f08a55;--linia:#2a3d54;--dno:#b8a47a;color-scheme:dark}}
@@ -58,7 +58,7 @@ button{font:inherit;color:inherit}
 .mapa-przyciski{position:absolute;right:max(10px,env(safe-area-inset-right,0px));top:10px;z-index:900;display:flex;flex-direction:column;gap:6px}
 .mapa-przyciski button{width:40px;height:40px;border-radius:8px;border:1px solid var(--linia);background:var(--karta);cursor:pointer;font-size:1.2rem;font-weight:700}
 .mapa-przyciski button.szer{width:auto;padding:0 12px;font-size:.85rem;font-weight:500}
-.tresc{min-width:0;padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tresc{min-width:0;padding-block:18px calc(40px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .tresc>section{max-width:38rem;margin-inline:auto;display:grid;gap:16px}
 .wstep{color:var(--tekst2)}
 .przystanek{background:var(--karta);border:1px solid var(--linia);border-radius:10px;overflow:hidden;min-height:44vh;display:grid;align-content:start;opacity:.55;transition:opacity .3s}
@@ -142,13 +142,18 @@ button{font:inherit;color:inherit}
 #wstega{position:absolute;left:max(10px,env(safe-area-inset-left,0px));top:10px;z-index:900;width:184px;background:rgba(255,255,255,.9);border:1px solid #cfd9df;border-radius:8px;padding:3px 6px 2px;cursor:pointer;touch-action:none;color:#14283f;font:500 .68rem/1.2 var(--f-tekst)}
 #wstega svg{display:block;width:100%;height:auto}
 #wstega .tyt{display:flex;justify-content:space-between;gap:6px}
-#wstega .tyt b{font-variant-numeric:tabular-nums}
+#wstega .tyt b{font-variant-numeric:tabular-nums;white-space:nowrap}
 /* Zejdź pod dno i Przetnij jezioro (R-460, ETAP 2): przekładaniec warstw wg [FM] ryc. 2 i [P] ryc. 3 */
-#etykiety span.pom{white-space:pre-line;text-align:center;line-height:1.3}
-#etykiety span.geo{background:rgba(74,60,40,.86);color:#fff8e8;font-weight:500;font-size:.76rem}
+#etykiety span.pom{white-space:pre-line;text-align:center;line-height:1.3;max-width:calc(100% - 8px);width:max-content}
+#etykiety span.geo{background:rgba(74,60,40,.86);color:#fff8e8;font-weight:500;font-size:.76rem;white-space:normal;max-width:min(calc(100% - 8px),26rem);width:max-content;text-align:center;line-height:1.25;border-radius:10px}
 #etykiety span.warstwa{background:rgba(255,251,240,.92);color:#3a2a1c;border:1px solid rgba(58,42,28,.45);font-weight:600;font-size:.74rem;padding:0 7px}
 #etykiety span.skala{background:rgba(255,255,255,.8);color:#14283f;font-weight:700;font-size:.68rem;padding:0 4px;border-radius:4px}
-@media (max-width:600px){#etykiety span.warstwa{font-size:.68rem;padding:0 5px}}
+@media (max-width:600px){#etykiety span.warstwa{font-size:.68rem;padding:0 5px}
+  #etykiety span{font-size:.74rem;padding:1px 7px}#etykiety span.geo{font-size:.7rem}#etykiety span.pom{font-size:.8rem;padding:2px 9px}
+  .mapa-ramka .szeroki{display:none}      /* telefon: podpowiedź na modelu w dwóch linijkach; pełne źródło stoi w treści pod modelem */
+  #wstega{width:142px;font-size:.6rem;padding:2px 5px 1px}
+  #podpowiedz,#prolog-podp,#ciecie-podp{font-size:.68rem!important;line-height:1.3;padding:2px 10px!important;border-radius:12px!important;bottom:6px!important}
+  .mapa-przyciski{gap:5px}.mapa-przyciski button{width:36px;height:36px}.mapa-przyciski button.szer{font-size:.78rem;padding:0 9px}}
 #etykiety span.data{background:#c8501e;color:#fff;font-size:.74rem;padding:1px 7px}
 .pod-dnem{border-left:3px solid #7d8a6a;padding:6px 0 6px 10px;font-size:.92rem;display:grid;gap:4px}
 .pod-dnem b{font-family:var(--f-tytul);font-size:1.05rem}
@@ -157,16 +162,19 @@ button{font:inherit;color:inherit}
 .ryc-blok img{width:100%;height:auto;display:block;border:1px solid var(--linia);border-radius:6px;background:#fff}
 .ryc-blok figcaption{font-size:.8rem;color:var(--tekst2)}
 .ryc-blok .powieksz{padding:0;border:0;background:none;cursor:zoom-in;display:block;width:100%}
-.prolog{display:grid;gap:8px;border:1px solid var(--linia);border-radius:8px;padding:10px;background:linear-gradient(180deg,#eef6fb,transparent)}
+.prolog{display:grid;gap:8px;border:1px solid var(--linia);border-radius:8px;padding:10px;background:linear-gradient(180deg,var(--woda-jasna),var(--karta) 70%);color:var(--atrament)}
 .prolog-tyt{margin:0;font-size:.92rem}
+.prolog .graj.drugi{background:var(--karta)}
 .co-widac{background:var(--karta);border-left:4px solid #7d8a6a;border-radius:6px;padding:8px 12px;font-size:.92rem}
 .co-widac ul{margin:6px 0 0;padding-left:18px;display:grid;gap:6px}
-#lupa-blok{padding:0;border:0;border-radius:10px;max-width:min(96vw,1400px);width:96vw;background:#fff}
+#lupa-blok{padding:0;border:0;border-radius:10px;max-width:min(96vw,1400px);width:96vw;background:#fff;color:#14283f;--akcent:#c8501e;--linia:#cfd9df;color-scheme:light}
 #lupa-blok::backdrop{background:rgba(10,20,30,.75)}
 #lupa-blok .ramka{overflow:auto;max-height:86vh;touch-action:pan-x pan-y pinch-zoom}
 #lupa-blok img{display:block;width:180%;max-width:none;height:auto}
 @media (min-width:900px){#lupa-blok img{width:100%}}
-#lupa-blok form{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;background:#fff;border-bottom:1px solid var(--linia);font-size:.85rem}
+#lupa-blok form{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;background:#fff;color:#14283f;border-bottom:1px solid var(--linia);font-size:.85rem}
+#lupa-blok form .graj{flex:none;white-space:nowrap;padding:6px 12px}
+@media (max-width:600px){#lupa-blok form{font-size:.74rem;line-height:1.3}}
 .przekroj{background:var(--karta);border:1px solid var(--linia);border-radius:10px;padding:16px;display:grid;gap:12px}
 .przekroj h2{font-size:1.4rem}
 .przekroj h3{font-size:1.1rem}
@@ -214,12 +222,12 @@ button{font:inherit;color:inherit}
 .wyspa .metryka b{color:var(--akcent);font-weight:700}
 .wyspa .metryka .zr{color:var(--tekst2);font-size:.76rem}
 .stopka{font-size:.82rem;color:var(--tekst2);border-top:1px solid var(--linia);padding-top:14px}
-.mapa-ramka.trojwymiar{height:60vh}
+.mapa-ramka.trojwymiar{height:58vh;height:clamp(300px,58svh,125vw)}
 @media (min-width:900px){
   .mapa-ramka.trojwymiar{height:calc(100vh - 92px)}
   .uklad{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
   .mapa-ramka{height:calc(100vh - 92px);border-bottom:0;border-right:1px solid var(--linia)}
-  .tresc{padding-block:28px 60px}
+  .tresc{padding-block:28px calc(60px + env(safe-area-inset-bottom,0px))}
   .wyspy{grid-template-columns:repeat(auto-fill,minmax(14rem,1fr))}
 }
 @media (prefers-reduced-motion:reduce){.przystanek,.przystanek .pokaz img{transition:none}}
@@ -261,9 +269,9 @@ button{font:inherit;color:inherit}
       <canvas id="scena" hidden aria-label="Trójwymiarowy model jeziora: przeciągnij, żeby obrócić"></canvas>
       <div id="etykiety" hidden aria-hidden="true"></div>
       <div id="wstega" hidden aria-hidden="true" title="Poziom lustra przez 13 000 lat: krzywa wg Florka i Majewskiego 2008, ryc. 5 (odczyt przybliżony), kółka – poziomy epok z ryc. 4. Dotknij, żeby przenieść się w czasie."></div>
-      <p id="prolog-podp" hidden style="position:absolute;left:0;right:0;bottom:8px;margin:0 auto;width:max-content;max-width:calc(100% - 24px);z-index:900;background:var(--karta);color:var(--tekst2);border:1px solid var(--linia);border-radius:999px;padding:3px 12px;font-size:.8rem;text-align:center;pointer-events:none">zlodowacenie · wizualizacja poglądowa · lód nie w skali (grubość: setki metrów – wiedza ogólna)</p>
+      <p id="prolog-podp" hidden style="position:absolute;left:0;right:0;bottom:8px;margin:0 auto;width:max-content;max-width:calc(100% - 24px);z-index:900;background:var(--karta);color:var(--tekst2);border:1px solid var(--linia);border-radius:999px;padding:3px 12px;font-size:.8rem;text-align:center;pointer-events:none">zlodowacenie · wizualizacja poglądowa · lód nie w skali<span class="szeroki"> (grubość: setki metrów – wiedza ogólna)</span></p>
       <p id="podpowiedz" hidden>przeciągnij, żeby obrócić · dotknij dna, żeby zmierzyć głębokość</p>
-      <p id="ciecie-podp" hidden style="position:absolute;left:0;right:0;bottom:8px;margin:0 auto;width:max-content;max-width:calc(100% - 24px);z-index:900;background:var(--karta);color:var(--tekst2);border:1px solid var(--linia);border-radius:999px;padding:3px 12px;font-size:.8rem;text-align:center;pointer-events:none">dotknij warstwy, żeby ją nazwać · przekrój uproszczony wg Petelskiego 2008 [P] ryc. 3; przebieg linii przybliżony · zachód po lewej · przewyższenie 5×</p>
+      <p id="ciecie-podp" hidden style="position:absolute;left:0;right:0;bottom:8px;margin:0 auto;width:max-content;max-width:calc(100% - 24px);z-index:900;background:var(--karta);color:var(--tekst2);border:1px solid var(--linia);border-radius:999px;padding:3px 12px;font-size:.8rem;text-align:center;pointer-events:none">dotknij warstwy, żeby ją nazwać · przekrój uproszczony wg <span class="szeroki">Petelskiego 2008 </span>[P] ryc. 3<span class="szeroki">; przebieg linii przybliżony</span> · zachód po lewej · przewyższenie 5×</p>
       <div class="mapa-przyciski">
         <button type="button" id="widok" class="szer" hidden>mapa płaska</button>
         <button type="button" id="plus" aria-label="Przybliż">+</button>
@@ -315,7 +323,7 @@ button{font:inherit;color:inherit}
           <input type="range" id="poziom" min="0" max="55" step="0.25" value="0" aria-describedby="poziom-opis">
           <div class="skala"><span>0</span><span>dno modelu ok. 30 m</span><span>pod dnem · 55 m</span></div>
           <div class="guziki"><button type="button" id="spusc" class="graj">▶ Spuść wodę</button><button type="button" id="pod-dno" class="graj drugi">⬇ Zejdź pod dno</button><button type="button" id="lot" class="graj drugi">✈ Lot nad jeziorem</button></div>
-          <p id="poziom-opis" class="pod" style="color:var(--tekst2);font-size:.9rem">Model jest przewyższony pięciokrotnie, żeby rzeźbę dna było widać. Model wygładza dno do ok. 30 m; najgłębszy pomiar to 32,2 m. W przesmyku pod mostem głębokości nikt jeszcze nie zmierzył — do czasu pomiaru model trzyma tam wodę do obniżenia lustra o 1 m. Linie na dnie: co 2,5 m głębokości, grubsze co 10 m. Za dnem suwak schodzi głębiej: model jeziora robi się przezroczysty, a pod nim widać schemat dawnej doliny.</p>
+          <p id="poziom-opis" class="pod" style="color:var(--tekst2);font-size:.9rem">Model jest przewyższony pięciokrotnie, żeby rzeźbę dna było widać. Model wygładza dno do ok. 30 m; najgłębszy pomiar to 32,2 m. Pod mostem jest tylko ok. 30–40 cm wody (pomiar ekajaki.pl) – przy obniżeniu o ok. 0,4 m przesmyk wysycha. Linie na dnie: co 2,5 m głębokości, grubsze co 10 m. Za dnem suwak schodzi głębiej: model jeziora robi się przezroczysty, a pod nim widać schemat dawnej doliny.</p>
           <div class="pod-dnem" id="pod-dnem-opis" hidden>
             <b>Drugie dno: dolina z ciepłej przerwy między zlodowaceniami (interglacjał mazowiecki)</b>
             <p>Pod rynną jeziora leży kopalna dolina rzeczna o przebiegu północ–południe, z interglacjału mazowieckiego. Jej dno, wyścielone piaskami dawnej rzeki, leży na ok. 60 m n.p.m. — ok. 50 m pod dzisiejszym lustrem i ok. 20 m pod najgłębszym miejscem jeziora. Dolinę ograniczają krawędzie wysokie na ok. 40 m, wcięte w strop utworów trzeciorzędu (ok. 100 m n.p.m.): mioceńskie iły i drobne piaski z wkładkami węgla brunatnego.</p>
@@ -396,7 +404,7 @@ button{font:inherit;color:inherit}
   const REJS = [
     {t: 'Przystań w Łupawsku', zdj: M.rejs.start, alt: 'Przystań ekajaki.pl z lotu ptaka: pomost w kształcie litery L i budynek bazy', cel: miejsce('ekajaki.pl'), z: 15.5, tekst: 'Tu zaczyna się rejs: baza ekajaki.pl z polem namiotowym, pokojami, parkingiem i wypożyczalnią kajaków i rowerów. Stąd płyniemy na południe, zachodnią stroną Wyspy owczej.', fakt: 'Jezioro Jasień ma ' + M.pow_ha + ' ha i ' + String(M.brzeg_km).replace('.', ',') + ' km linii brzegowej, nie licząc wysp.'},
     {t: 'Wyspa owcza', w: 7, zdj: W(7).zdj[0], tekst: 'Mijamy ją od zachodu. Największa wyspa południa, złożona z dwóch płatów połączonych wąską szyją. Obok niej rybacy mieli toń „Na owczą wyspę”.', fakt: 'Wyspa owcza: ' + ha(W(7).pow_m2) + ', ' + W(7).dl + ' × ' + W(7).sz + ' m.'},
-    {t: 'Ujście Łupawy', zdj: M.rejs.ujscie, zdj2: M.rejs.ujscie2, alt: 'Ujście Łupawy do Jeziora Jasień zimą, z góry: rzeka meandruje wśród olch do zamarzniętego jeziora', alt2: 'Ujście Łupawy jesienią, z góry: szuwary przy wejściu rzeki do jeziora', cel: M.ujscie, z: 15.5, tekst: 'Na południowym krańcu jeziora wpływa Łupawa — ten jej odcinek nazywano dawniej Obrówką. Rzeka wije się wśród olch i łąk, a przy wejściu do jeziora rozlewa się w szuwary. Stąd kajakiem można popłynąć w górę rzeki.', fakt: 'Łupawa przepływa przez Jasień z południa na północ i wypływa w Zawiatach, w dalszą drogę do Bałtyku.'},
+    {t: 'Ujście Łupawy', zdj: M.rejs.ujscie, zdj2: M.rejs.ujscie2, alt: 'Ujście Łupawy do Jeziora Jasień zimą, z góry: rzeka meandruje wśród olch do zamarzniętego jeziora', alt2: 'Ujście Łupawy jesienią, z góry: szuwary przy wejściu rzeki do jeziora', cel: M.ujscie, z: 15.5, tekst: 'Na południowym krańcu jeziora wpływa Łupawa. Rzeka wije się wśród olch i łąk, a przy wejściu do jeziora rozlewa się w szuwary. Stąd kajakiem można popłynąć w górę rzeki.', fakt: 'Łupawa przepływa przez Jasień z południa na północ i wypływa w Zawiatach, w dalszą drogę do Bałtyku.'},
     {t: 'Szósta wyspa', w: 6, zdj: W(6).zdj[0], tekst: 'Zalesiona wyspa przy wschodnim brzegu, otoczona szerokim pasem trzcin. Rybacy liczyli ją jako szóstą od mostu — stąd nazwa toni „Na szóstą wyspę”.', fakt: 'Szósta wyspa: ' + ha(W(6).pow_m2) + ', ' + W(6).dl + ' × ' + W(6).sz + ' m.'},
     {t: 'Ostatnia wyspa', w: 8, zdj: W(8).zdj[0], tekst: 'Najmniejsza wyspa Jasienia: kępa kilku drzew pośród trzcin, na północ od Szóstej. Z kajaka łatwo ją minąć.', fakt: 'Ostatniej wyspy nie ma w danych urzędowych. Na naszej mapie jest.'},
     {t: 'Wyspa kormoranów', w: 4, zdj: W(4).zdj[0], tekst: 'Płyniemy wzdłuż północnego brzegu wyspy — tam gniazduje kolonia kormoranów. Rosną tu też trzy stare dęby szypułkowe, pomniki przyrody.', fakt: 'W projekcie planu ochrony Parku Krajobrazowego „Dolina Słupi” wyspa jest proponowanym użytkiem ekologicznym „Wyspa dębów”. Prosimy: nie wysiadamy na wyspy i nie podpływamy pod kolonię — kormorany obserwujemy z kajaka, z kilkudziesięciu metrów od brzegu, bo ptaki płoszą się łatwo.'},
@@ -1057,17 +1065,16 @@ button{font:inherit;color:inherit}
     const obr = await new Promise((ok, zle) => { const o = new Image(); o.onload = () => ok(o); o.onerror = zle; o.src = 'img/model.png'; });
     const c = document.createElement('canvas'); c.width = MD.w; c.height = MD.h; const x = c.getContext('2d'); x.drawImage(obr, 0, 0); const px = x.getImageData(0, 0, MD.w, MD.h).data;
     const wysok = (k, r) => { const q = (Math.min(MD.h - 1, Math.max(0, r)) * MD.w + Math.min(MD.w - 1, Math.max(0, k))) * 4; return [(px[q] * 256 + px[q + 2]) / 100 - MD.przes, px[q + 1] > 127]; };
-    // Przesmyk pod mostem (weryfikacja R-463): w najwęższym miejscu (ok. 22 m) nie ma ŻADNEGO pomiaru – sonar zaczyna się 38–40 m na południe,
-    // a 0,14 m w model.png to tylko dolny próg modelu (strona_dane.py), nie głębokość. Kajaki tamtędy przepływają, więc model nie może pokazać
-    // suchego przejścia przy małym obniżeniu suwaka. DO CZASU POMIARU TYCZKĄ: w promieniu 25 m od mostu dno umownie 1 m (łagodnie do 0 przy 45 m),
-    // przesmyk zostaje wodą do obniżenia lustra o ≥ 1 m, a dotknięcie w tym miejscu nie podaje głębokości. Po pomiarze: wpisać go do danych i usunąć ten blok.
-    const MOST_E = 409574, MOST_N = 715079, PRZ_R0 = 25, PRZ_R1 = 45, PRZ_DNO = 1.0;
+    // Przesmyk pod mostem: sonar zaczyna się 38–40 m na południe od mostu, a 0,14 m w model.png to tylko dolny próg modelu (strona_dane.py).
+    // Głębokość w najwęższym miejscu – pomiar ekajaki.pl, 2.12.2026: maks. ok. 30–40 cm. W promieniu 25 m od mostu dno 0,35 m, dalej (do 45 m)
+    // łagodnie do danych sonaru; przy obniżeniu lustra o ok. 0,35–0,4 m przesmyk wysycha. Dotknięcie pod mostem podaje ten pomiar.
+    const MOST_E = 409574, MOST_N = 715079, PRZ_R0 = 25, PRZ_R1 = 45, PRZ_DNO = 0.35;
     const odMostu = (k, r) => Math.hypot(MD.x0 + (k + 0.5) * MD.krok - MOST_E, MD.y1 - (r + 0.5) * MD.krok - MOST_N);
-    const wPrzesmyku = (k, r) => odMostu(k, r) < PRZ_R1;
+    const wPrzesmyku = (k, r) => odMostu(k, r) < PRZ_R0 + 5;
     { const k0 = Math.floor((MOST_E - PRZ_R1 - MD.x0) / MD.krok), k1 = Math.ceil((MOST_E + PRZ_R1 - MD.x0) / MD.krok), r0 = Math.floor((MD.y1 - MOST_N - PRZ_R1) / MD.krok), r1 = Math.ceil((MD.y1 - MOST_N + PRZ_R1) / MD.krok);
       for (let r = Math.max(0, r0); r <= Math.min(MD.h - 1, r1); r++) for (let k = Math.max(0, k0); k <= Math.min(MD.w - 1, k1); k++) {
         const [h, jez] = wysok(k, r), o = odMostu(k, r); if (!jez || o >= PRZ_R1) continue;
-        const dno = Math.max(-h, PRZ_DNO * (1 - Math.min(1, Math.max(0, (o - PRZ_R0) / (PRZ_R1 - PRZ_R0)))));
+        const dno = o < PRZ_R0 ? PRZ_DNO : Math.max(-h, PRZ_DNO * (1 - Math.min(1, Math.max(0, (o - PRZ_R0) / (PRZ_R1 - PRZ_R0)))));
         const q = (r * MD.w + k) * 4, v = Math.round((MD.przes - dno) * 100); px[q] = v >> 8; px[q + 2] = v & 255; }
       const id = x.createImageData(MD.w, MD.h); id.data.set(px); x.putImageData(id, 0, 0); }
     const nx = MD.w / 2, nz = MD.h / 2, geo = new THREE.PlaneGeometry(MD.szer_m / 1000, MD.wys_m / 1000, nx - 1, nz - 1); geo.rotateX(-Math.PI / 2);
@@ -1078,7 +1085,9 @@ button{font:inherit;color:inherit}
     geo.computeBoundingSphere(); geo.computeBoundingBox();
     const ren = new THREE.WebGLRenderer({canvas: scena, antialias: true, alpha: true}); ren.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     const lad = new THREE.TextureLoader().load('img/teren.jpg'); lad.anisotropy = ren.capabilities.getMaxAnisotropy();
-    const wys = new THREE.Texture(c);      // płótno z poprawką przesmyku (wyżej), nie surowy model.png wys.minFilter = wys.magFilter = THREE.NearestFilter; wys.generateMipmaps = false; wys.needsUpdate = true;
+    // płótno z poprawką przesmyku (wyżej), nie surowy model.png. Od 402a8bc2 do 2.12.2026 ustawienia tekstury stały w tym komentarzu, więc tekstura wysokości
+    // nie trafiała do karty graficznej (czarna): woda i dno nie słuchały suwaka – wstęga mówiła „86,7 m”, a model pokazywał pełne jezioro.
+    const wys = new THREE.Texture(c); wys.minFilter = wys.magFilter = THREE.NearestFilter; wys.generateMipmaps = false; wys.needsUpdate = true;
     // img/epoki.png (skrypty/epoki.py, ta sama siatka co model.png): R = obszar, który woda zalewa przy najwyższym poziomie krzywej (połączony z jeziorem).
     // Gdy plik się nie wczyta, tekstura jest czarna i woda zostaje w masce jeziora – jak przed maszyną czasu.
     const epo = new THREE.TextureLoader().load('img/epoki.png'); epo.generateMipmaps = false; epo.minFilter = epo.magFilter = THREE.LinearFilter;
@@ -1166,7 +1175,31 @@ button{font:inherit;color:inherit}
         o.m.instanceMatrix.needsUpdate = true; });
     }
     const kam = new THREE.PerspectiveCamera(32, 1, 0.05, 90), O = {th: 0.42, ph: 0.98, r: 11, cel: new THREE.Vector3(0, 0, 0.2)};
-    function rozmiar() { const w = scena.clientWidth, h = scena.clientHeight; if (!w || !h) return; ren.setSize(w, h, false); kam.aspect = w / h; kam.updateProjectionMatrix(); O.rBaz = w / h < 0.9 ? 15.5 : w / h < 1.5 ? 12 : 10; if (!O.ruszona) O.r = O.rBaz; }
+    // Kadr dopasowany do proporcji ramki (telefon w pionie, komputer): najmniejsza odległość kamery, przy której cały prostopadłościan modelu
+    // (teren, a w prologu także płyta lodu do wysokości „gora”) mieści się w kadrze z zapasem na wstęgę u góry i podpowiedź u dołu.
+    // Wcześniej odległość szła progami proporcji (15,5 / 12 / 10) – na iPhonie w Safari (proporcja tuż pod 0,9) model był mały, z dużą ilością nieba.
+    const kT = new THREE.PerspectiveCamera(32, 1, 0.05, 90), vT = new THREE.Vector3(), cT = new THREE.Vector3(), BX = MD.szer_m / 2000, BZ = MD.wys_m / 2000;
+    function kadr(th, ph, gora, dol) {      // dol: spód bryły (prolog: płyta lodu); bez niego – brzeg terenu ok. lustra (dno jeziora nie wystaje poza obrys)
+      const w = scena.clientWidth, h = scena.clientHeight; if (!w || !h) return {x: 0, z: 0.2, r: O.rBaz || 12};
+      kT.aspect = w / h; kT.updateProjectionMatrix();
+      const y0 = dol == null ? 0 : dol, y1 = Math.max(geo.boundingBox.max.y * 0.6, gora || 0), tel = w < 600;
+      const xM = 1 - 12 / w * 2, yG = 1 - (tel ? 46 : 40) / h * 2, yD = -1 + (tel ? 34 : 30) / h * 2, yS = (yG + yD) / 2;      // zapas w pikselach: boki, góra, dół
+      let cx = 0, cz = 0.2, r = 12; const z = [0, 0, 0, 0];
+      const rzut = rr => { kT.position.set(cx + rr * Math.sin(ph) * Math.sin(th), Math.max(0.15, rr * Math.cos(ph)), cz + rr * Math.sin(ph) * Math.cos(th)); cT.set(cx, 0, cz); kT.lookAt(cT); kT.updateMatrixWorld();
+        z[0] = z[2] = 9; z[1] = z[3] = -9;
+        for (let i = 0; i < 8; i++) { vT.set(i & 1 ? BX : -BX, i & 2 ? y1 : y0, i & 4 ? BZ : -BZ).project(kT); if (!(vT.z < 1)) return false; z[0] = Math.min(z[0], vT.x); z[1] = Math.max(z[1], vT.x); z[2] = Math.min(z[2], vT.y); z[3] = Math.max(z[3], vT.y); }
+        return true; };
+      const miesci = rr => rzut(rr) && z[1] - z[0] <= 2 * xM && z[3] - z[2] <= yG - yD;
+      const tg = Math.tan(16 * Math.PI / 180);
+      for (let it = 0; it < 3; it++) {      // odległość z rozpiętości, potem cel przesunięty tak, żeby rzut bryły stał na środku wolnego pola
+        let a = 2, b = 26; if (miesci(a)) b = a; else for (let i = 0; i < 18; i++) { const m = (a + b) / 2; if (miesci(m)) b = m; else a = m; }
+        r = b; rzut(r); const mx = (z[0] + z[1]) / 2, my = (z[2] + z[3]) / 2 - yS, hh = tg * r, hw = hh * kT.aspect;
+        cx += Math.cos(th) * mx * hw - Math.sin(th) * my * hh / Math.max(0.2, Math.cos(ph)); cz += -Math.sin(th) * mx * hw - Math.cos(th) * my * hh / Math.max(0.2, Math.cos(ph));
+      }
+      return {x: cx, z: cz, r};
+    }
+    const dopasuj = (cx, cz, th, ph, gora, dol) => kadr(th, ph, gora, dol).r;      // zgodność wywołań: sama odległość
+    function rozmiar() { const w = scena.clientWidth, h = scena.clientHeight; if (!w || !h) return; ren.setSize(w, h, false); kam.aspect = w / h; kam.updateProjectionMatrix(); const k = kadr(0.42, 0.98); O.rBaz = k.r; if (!O.ruszona) { O.r = k.r; O.cel.set(k.x, 0, k.z); } }
     // podpisy na modelu: wyspy, najgłębsze miejsca, wrak, przystań
     const ET = [];
     // prio: 0 pomiar, 1 podpisy przekroju i „pod dnem”, 2 numery wysp, 3 odpływ i lód, 4 wrak i przystań, 5 głębokości. Przy kolizji (recenzja C2)
@@ -1209,7 +1242,7 @@ button{font:inherit;color:inherit}
     [[0xffffff, 1.35, 0], [0xc8501e, 1, 1]].forEach(([kol, sk, j]) => { const m = new THREE.Mesh(gSz, new THREE.MeshBasicMaterial({color: kol, transparent: true, opacity: 1, depthTest: false, depthWrite: false, side: THREE.DoubleSide}));
       DO_CIECIA.push(m.material); m.scale.set(sk, 1, j ? 1 : 1 + 0.035 / dlOdp); m.position.z = j ? 0 : 0.012; m.renderOrder = 5 + j; SZEW.push(m); grOdp.add(m); });
     const p0Odp = naModel(ODP[0][0], ODP[0][1], 0); grOdp.position.set(p0Odp.x, 0, p0Odp.z); grOdp.rotation.y = kierOdp;
-    const etOdp = dodaj('', naModel(ODP[0][0] - 0.25 * (ODP[1][0] - ODP[0][0]), ODP[0][1] - 0.25 * (ODP[1][1] - ODP[0][1]), 10), '', 3);      // podpis przy nasadzie strzałki – nie zasłania grotu etOdp.ukryj = true;
+    const etOdp = dodaj('', naModel(ODP[0][0] - 0.25 * (ODP[1][0] - ODP[0][0]), ODP[0][1] - 0.25 * (ODP[1][1] - ODP[0][1]), 10), '', 3); etOdp.ukryj = true;      // podpis przy nasadzie strzałki – nie zasłania grotu
     function odplyw(a, poz) {      // a: 0–1 (0 = jezioro bez odpływu), poz: obniżenie lustra [m]
       grOdp.visible = a > 0.01; grOdp.position.y = -(poz + 0.04) * PRZEW / 1000 + 0.004;
       SZEW.forEach(m => { m.material.opacity = Math.min(1, a) * 0.95; });
@@ -1223,34 +1256,48 @@ button{font:inherit;color:inherit}
     // Stan kroku liczy strona (prologStan) i podaje przez PROLOG.st; tu tylko rysujemy.
     const LOD_DOL = -0.17, LOD_WYS = 0.62, Z_PN = -MD.wys_m / 2000 - 0.01;
     const gIce = new THREE.BoxGeometry(MD.szer_m / 1000 + 0.02, 1, 1); gIce.translate(0, 0.5, 0.5);
-    const mIce = new THREE.Mesh(gIce, new THREE.ShaderMaterial({uniforms: {uA: {value: 0}}, transparent: true, depthWrite: false,
+    // Po obejrzeniu na telefonie (2.12, Andrzej): płyta była zbyt przezroczysta – nie czytała się jako lód. Teraz: biały, mleczny wierzch, niebieskawe
+    // boki i wyraźne czoło, jasna krawędź; uK – krycie wierzchu (krok 2 trochę mniejsze, żeby wodę pod lodem było widać).
+    const mIce = new THREE.Mesh(gIce, new THREE.ShaderMaterial({uniforms: {uA: {value: 0}, uK: {value: 0.8}}, transparent: true, depthWrite: false,
       vertexShader: 'varying vec3 vN; varying vec3 vP; varying vec2 vU; void main(){ vU=uv; vN=normalize(mat3(modelMatrix)*normal); vec4 w=modelMatrix*vec4(position,1.0); vP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }',
-      fragmentShader: `uniform float uA; varying vec3 vN; varying vec3 vP; varying vec2 vU;
+      fragmentShader: `uniform float uA; uniform float uK; varying vec3 vN; varying vec3 vP; varying vec2 vU;
         void main(){ vec3 V=normalize(cameraPosition-vP), n=normalize(vN); float fr=pow(1.0-abs(dot(n,V)),2.0), gora=clamp(n.y,0.0,1.0);
-          vec3 k=mix(vec3(0.62,0.80,0.93),vec3(0.95,0.98,1.0),gora*0.8+fr*0.2);      // boki płyty bardziej niebieskie, wierzch biały
-          float sk=0.5+0.5*sin(vP.x*38.0+vP.z*9.0)*sin(vP.z*21.0-vP.x*5.0); k*=0.94+0.06*sk;      // faktura lodu
-          vec2 q=min(vU,1.0-vU); float kr=1.0-smoothstep(0.0,0.012,min(q.x,q.y));      // jasne krawędzie płyty
-          gl_FragColor=vec4(mix(k,vec3(1.0),kr*0.6),uA*clamp(0.5+0.3*fr+0.25*kr+0.15*(1.0-gora),0.0,0.92)); }`}));
+          vec3 k=mix(vec3(0.55,0.76,0.92),vec3(0.97,0.99,1.0),gora);      // boki i czoło niebieskawe, wierzch biały
+          k=mix(k,vec3(0.82,0.93,0.99),fr*0.35);
+          float sk=0.5+0.5*sin(vP.x*38.0+vP.z*9.0)*sin(vP.z*21.0-vP.x*5.0), sk2=0.5+0.5*sin(vP.x*140.0-vP.z*61.0); k*=0.9+0.07*sk+0.03*sk2;      // faktura lodu
+          k=mix(k,k*vec3(0.80,0.90,1.0),(1.0-gora)*smoothstep(0.0,0.6,vU.y));      // na bokach ciemniejsze, warstwowane pasy ku spodowi
+          vec2 q=min(vU,1.0-vU); float kr=1.0-smoothstep(0.0,0.014,min(q.x,q.y));      // jasna krawędź płyty
+          float a=mix(0.95,uK,gora)+0.15*fr+0.3*kr; gl_FragColor=vec4(mix(k,vec3(1.0),kr*0.7),uA*clamp(a,0.0,0.97)); }`}));
     mIce.renderOrder = 6; mIce.visible = false; mIce.frustumCulled = false; sc.add(mIce);
     // szczeliny i wały piasku i żwiru – przy dzisiejszych wyspach, wzdłuż osi rynny (oś z brył martwego lodu: najgłębsze miejsca co 200 m)
     const SZ = LOD.length ? D.wyspy.map(w => { let i = 0; LOD.forEach((b, j) => { if (Math.abs(b.n - w.xy[1]) < Math.abs(LOD[i].n - w.xy[1])) i = j; });
       const a = LOD[Math.max(0, i - 1)], b = LOD[Math.min(LOD.length - 1, i + 1)]; return {w, kat: Math.atan2(b.e - a.e, -(b.n - a.n))}; }) : [];
-    const mSzcz = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({color: 0x1d5d8c, transparent: true, opacity: 0.85, depthWrite: false}), Math.max(1, SZ.length));
+    // Szczelina (po obejrzeniu na telefonie 2.12: ciemne pionowe płyty wyglądały jak deski): na wierzchu lodu wąskie, jasnoturkusowe pęknięcie –
+    // soczewka zwężona na końcach, z poszarpanym brzegiem (kształt umowny); w głąb płyty słaba, półprzezroczysta ściana szczeliny aż do wału pod spodem.
+    const gPek = (() => { const sh = new THREE.Shape(), N = 14, L = [], P = []; for (let i = 0; i <= N; i++) { const t = i / N, sz = Math.pow(Math.sin(Math.PI * t), 0.7) * 0.5, j = 0.18 * Math.sin(i * 2.7) * sz;
+      L.push([-sz + j, t - 0.5]); P.push([sz + j * 0.6 + 0.12 * Math.sin(i * 1.9) * sz, t - 0.5]); }
+      L.concat(P.reverse()).forEach((q, i) => (i ? sh.lineTo(q[0], q[1]) : sh.moveTo(q[0], q[1]))); sh.closePath(); const g = new THREE.ShapeGeometry(sh); g.rotateX(-Math.PI / 2); return g; })();
+    const mPek = new THREE.InstancedMesh(gPek, new THREE.MeshBasicMaterial({color: 0x6fe6f2, transparent: true, opacity: 0.95, depthWrite: false, side: THREE.DoubleSide}), Math.max(1, SZ.length));
+    const mPekO = new THREE.InstancedMesh(gPek, new THREE.MeshBasicMaterial({color: 0x1f7fa6, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide}), Math.max(1, SZ.length));      // ciemniejszy obrys pęknięcia
+    const mSzcz = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({color: 0x8fe3ee, transparent: true, opacity: 0.32, depthWrite: false}), Math.max(1, SZ.length));
     const mWal = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 16, 8), new THREE.MeshLambertMaterial({color: 0xe2c48c, emissive: 0x2a1c08}), Math.max(1, SZ.length));
-    [mSzcz, mWal].forEach(m => { m.visible = false; m.frustumCulled = false; m.count = SZ.length; sc.add(m); }); mSzcz.renderOrder = 7;
+    [mSzcz, mWal, mPek, mPekO].forEach(m => { m.visible = false; m.frustumCulled = false; m.count = SZ.length; sc.add(m); }); mSzcz.renderOrder = 7; mPekO.renderOrder = 8; mPek.renderOrder = 9;
     const etPro = [0, 1].map(() => { const o = dodaj('', new THREE.Vector3(), 'geo', 1); o.ukryj = true; return o; });
     let mStrum = null, pStrum = null, bezWysp = false, bezLasu = false;      // mStrum: wstęga wody pod lodem w osi rynny (budowana niżej, przy „drugim dnie”)
     function prologScena(pr) {      // pr = null: prolog wyłączony
-      const wl = !!pr; mIce.visible = wl && pr.lodA > 0.01 && pr.adv > 0.01; mSzcz.visible = wl && pr.szcz > 0.01; mWal.visible = wl && pr.waly > 0.01; if (mStrum) mStrum.visible = wl && pr.strum > 0.01;
+      const wl = !!pr; mIce.visible = wl && pr.lodA > 0.01 && pr.adv > 0.01; mSzcz.visible = mPek.visible = mPekO.visible = wl && pr.szcz > 0.01; mWal.visible = wl && pr.waly > 0.01; if (mStrum) mStrum.visible = wl && pr.strum > 0.01;
       woda3.visible = !wl || pr.woda; U.uWyryj.value = wl ? pr.wyryj : 0; bezWysp = wl && pr.krok !== 3; bezLasu = wl && !pr.woda; etPro.forEach(o => { o.ukryj = true; });
       if (!wl) return;
       const H = LOD_WYS * pr.grub, yG = LOD_DOL + H;
-      mIce.material.uniforms.uA.value = pr.lodA; mIce.position.set(0, LOD_DOL, Z_PN); mIce.scale.set(1, H, (MD.wys_m / 1000 + 0.02) * Math.max(1e-3, pr.adv));
+      mIce.material.uniforms.uA.value = pr.lodA; mIce.material.uniforms.uK.value = pr.krok === 2 ? 0.62 : pr.krok === 3 ? 0.72 : 0.82;
+      mPek.material.opacity = 0.95 * Math.min(1, pr.szcz * 1.5); mPekO.material.opacity = 0.55 * Math.min(1, pr.szcz * 1.5); mIce.position.set(0, LOD_DOL, Z_PN); mIce.scale.set(1, H, (MD.wys_m / 1000 + 0.02) * Math.max(1e-3, pr.adv));
       if (mStrum) mStrum.material.uniforms.uA.value = pr.strum;
       SZ.forEach((q, i) => { const v = naModel(q.w.xy[0], q.w.xy[1], 0); qL.setFromAxisAngle(oYL, q.kat);
-        const hs = H * pr.szcz; sL.set(0.012, Math.max(1e-4, hs), 0.30); vL.set(v.x, yG - hs / 2, v.z); m4L.compose(vL, qL, sL); mSzcz.setMatrixAt(i, m4L);      // szczelina otwiera się od góry
+        const hs = H * pr.szcz; sL.set(0.008, Math.max(1e-4, hs), 0.5); vL.set(v.x, yG - hs / 2, v.z); m4L.compose(vL, qL, sL); mSzcz.setMatrixAt(i, m4L);      // szczelina otwiera się od góry
+        const sp = Math.max(1e-4, pr.szcz); sL.set(0.05 * sp, 1, 0.6 * (0.4 + 0.6 * sp)); vL.set(v.x, yG + 0.003, v.z); m4L.compose(vL, qL, sL); mPek.setMatrixAt(i, m4L);      // pęknięcie na wierzchu lodu
+        sL.set(0.085 * sp, 1, 0.66 * (0.4 + 0.6 * sp)); vL.y = yG + 0.002; m4L.compose(vL, qL, sL); mPekO.setMatrixAt(i, m4L);
         sL.set(0.045, Math.max(1e-4, (q.w.wys + 7) * PRZEW / 1000 * pr.waly), 0.13); vL.set(v.x, -6 * PRZEW / 1000, v.z); m4L.compose(vL, qL, sL); mWal.setMatrixAt(i, m4L); });      // wał rośnie do wysokości wyspy
-      mSzcz.instanceMatrix.needsUpdate = mWal.instanceMatrix.needsUpdate = true;
+      mSzcz.instanceMatrix.needsUpdate = mWal.instanceMatrix.needsUpdate = mPek.instanceMatrix.needsUpdate = mPekO.instanceMatrix.needsUpdate = true;
       const [a, b] = etPro, pd = (o, t, v) => { if (o.e.textContent !== t) o.e.textContent = t; o.v.copy(v); o.ukryj = false; };
       if (pr.krok === 1) { pd(a, 'lądolód · grubość: setki metrów (wiedza ogólna) · nie w skali', new THREE.Vector3(-0.2, yG + 0.02, Z_PN + MD.wys_m / 1000 * pr.adv * 0.55));
         if (pr.u > 0.55) pd(b, 'lododział lobów Odry i Wisły: wysoczyzna Bawernicy →', new THREE.Vector3(MD.szer_m / 2000, yG, 0.5)); }
@@ -1524,7 +1571,7 @@ button{font:inherit;color:inherit}
         if (tr && tr.object !== teren) { const w = tr.object === SC.mF ? SC.trafSzuflada(tr) : SC.trafSciana(tr);      // ściana przekroju: nazwa warstwy i wysokość
           if (w) tekst = w.w[1].nazwa + (tr.object === SC.mS && /^P_/.test(w.w[0]) ? ' · przekrój uproszczony' : '') + '\nok. ' + f1(w.z) + ' m n.p.m.' + (w.w[1].zrodlo ? ' · ' + w.w[1].zrodlo.split(',')[0] : ''); }
         else if (tr) { const k = Math.round(tr.uv.x * MD.w - 0.5), r = Math.round((1 - tr.uv.y) * MD.h - 0.5), [h, jez] = wysok(k, r), zn = LUSTRO + h;      // trzy liczby: głębokość, dno m n.p.m., do dna dawnej doliny
-          tekst = jez && wPrzesmyku(k, r) ? 'przesmyk pod mostem · głębokości tu nie zmierzono' : jez ? 'głębokość ' + f1(-h) + ' m · dno ' + f1(zn) + ' m n.p.m.' : (h < 10 ? f1(Math.max(0, h)) : h.toFixed(0)) + ' m nad jeziorem · ' + zn.toFixed(0) + ' m n.p.m.';      // nisko (wyspy, brzeg) z dokładnością 0,1 m
+          tekst = jez && wPrzesmyku(k, r) ? 'przesmyk pod mostem · ok. 30–40 cm (pomiar ekajaki.pl)' : jez ? 'głębokość ' + f1(-h) + ' m · dno ' + f1(zn) + ' m n.p.m.' : (h < 10 ? f1(Math.max(0, h)) : h.toFixed(0)) + ' m nad jeziorem · ' + zn.toFixed(0) + ' m n.p.m.';      // nisko (wyspy, brzeg) z dokładnością 0,1 m
           if (dolinaZ && (U.uPrzezr.value > 0.2 || CI.wl)) { const zg = dolinaZ(k, r); tekst += '\n' + (zg < 66 ? 'do dna dawnej doliny' : 'do stropu trzeciorzędu') + ' ok. ' + Math.max(5, Math.round((zn - zg) / 5) * 5) + ' m · schemat'; } }
         if (tekst) { pomiar.v.copy(tr.point); pomiar.e.hidden = false; pomiar.e.textContent = tekst; clearTimeout(pomiar.t); pomiar.t = setTimeout(() => { pomiar.e.hidden = true; }, 7000); O.ruszona = true; podp.hidden = true; } }
       start = null; };
@@ -1544,7 +1591,7 @@ button{font:inherit;color:inherit}
       sc.scale.y = 1; U.uFoto.value = 0; U.uPoziom.value = st.p; U.uPrzezr.value = st.pr; if (mDno) mDno.visible = st.dno; lasWoda(st.p, st.pr > 0.001); ren.setPixelRatio(st.r); rozmiar();
       return url;
     }
-    return {U, O, rysuj, rozmiar, epoka, pod, ciecie, ciecieKlatka, kameraCiecia, zdjecie, przekroje: !!PR};
+    return {U, O, rysuj, rozmiar, epoka, pod, ciecie, ciecieKlatka, kameraCiecia, zdjecie, dopasuj, kadr, LOD_GORA: LOD_DOL + LOD_WYS, LOD_DOL, przekroje: !!PR};
   }
   // Lot nad jeziorem: kamera przelatuje od południa na północ, a woda w tym czasie opada. Klatki: czas [s], cel (E, N), kąty, odległość [km], poziom wody [m].
   let lot = null;
@@ -1561,7 +1608,7 @@ button{font:inherit;color:inherit}
     if (lot) klatkaLotu(t);
     else if (podroz) krokPodrozy(t);
     else if (anim) { const u = Math.min(1, (t - anim.t0) / anim.czas), e = u * u * (3 - 2 * u); ustawPoziom(anim.od + (anim.doP - anim.od) * e, true); if (u >= 1) { anim = null; bSpusc.textContent = poziom > 1 ? '◀ Napełnij jezioro' : '▶ Spuść wodę'; } }
-    if (!S3.O.ruszona && !spokojnie && !lot && !podroz && !lotK) S3.O.th += 0.0012;
+    if (!S3.O.ruszona && !spokojnie && !lot && !podroz && !lotK) { const O = S3.O; O.th += 0.0012; const q = S3.kadr(O.th, O.ph); O.r += (q.r - O.r) * 0.08; O.cel.x += (q.x - O.cel.x) * 0.08; O.cel.z += (q.z - O.cel.z) * 0.08; }
     S3.epoka(czasLat == null ? null : {lod: lodCzas(czasLat), odp: odpCzas(czasLat), poz: poziom, dawne: czasLat >= 150});
     if (lotK) krokKamery(t);
     S3.pod(poziom); S3.ciecieKlatka(poziom);
@@ -1572,7 +1619,12 @@ button{font:inherit;color:inherit}
     document.getElementById('poziom-et').textContent = z < 0 ? 'Lustro wody podniesione o' : podDnem ? 'Pod dnem jeziora — głębokość pod dzisiejszym lustrem' : 'Lustro wody obniżone o';
     document.getElementById('poziom-wynik').textContent = a.toFixed(a % 1 ? 1 : 0).replace('.', ',') + ' m' + (podDnem ? ' (' + Math.round(DZIS - p) + ' m n.p.m.)' : '');
     const op = document.getElementById('pod-dnem-opis'); if (op.hidden === podDnem) op.hidden = !podDnem;
-    if (wLv) { const t = PROLOG && !(PROLOG.st && PROLOG.st.woda) ? 'lód' : podDnem ? 'pod dnem' : fmt(DZIS - p, 1) + ' m'; if (wLv.textContent !== t) wLv.textContent = t; }      // wstęga w rogu: zawsze bieżące lustro, także po „Spuść wodę” (recenzja C8)
+    if (wLv) {      // wstęga w rogu: zawsze bieżący stan modelu (recenzja C8); woda spuszczona suwakiem / „Spuść wodę” / lotem – podpisana wprost, żeby 86,7 m nie udawało epoki z krzywej
+      let lewy = 'poziom lustra', t = fmt(DZIS - p, 1) + ' m';
+      if (PROLOG && !(PROLOG.st && PROLOG.st.woda)) t = 'lód';
+      else if (podDnem) { lewy = 'pod dnem'; t = Math.round(DZIS - p) + ' m n.p.m.'; }
+      else if (czasLat == null && p > 0.05) lewy = 'spuszczona do';
+      if (wLv.textContent !== t) wLv.textContent = t; const sp = wLv.previousElementSibling; if (sp && sp.textContent !== lewy) sp.textContent = lewy; }
     const bp = document.getElementById('pod-dno'), tp = p > MD.gl_max + 1 ? '⬆ Wróć na powierzchnię' : '⬇ Zejdź pod dno'; if (bp.textContent !== tp) bp.textContent = tp; }
   async function widok3D(tak) {
     if (tak && !S3) { try { S3 = await (budowa3D = budowa3D || zbuduj3D()); window.jasien3D = S3; } catch (e) { S3 = null; tak = false; bWidok.hidden = true; bLot.hidden = true; document.getElementById('poziom-opis').textContent = 'Ta przeglądarka nie wyświetla modelu 3D — zostaje mapa płaska.'; } }
@@ -1656,7 +1708,9 @@ button{font:inherit;color:inherit}
   function czasRecznie(lat) { grajStop(); podroz = null; anim = null; lot = null; ustawCzas(lat); }
   // przelot do epoki: rok jedzie po krzywej (woda rośnie i opada po drodze), kamera leci do kadru sceny; ograniczony ruch = skok
   const kameraTeraz = () => ({x: S3.O.cel.x, z: S3.O.cel.z, th: S3.O.th, ph: S3.O.ph, r: S3.O.r});
-  function kameraSceny(s) { const k = KAMERA[s.klucz]; if (!k) return {x: 0, z: 0.2, th: 0.42, ph: 0.98, r: S3.O.rBaz}; const c = naModel(k[0], k[1], 0); return {x: c.x, z: c.z, th: k[2], ph: k[3], r: k[4] < 0 ? -k[4] * S3.O.rBaz : k[4]}; }
+  function kameraSceny(s) { const k = KAMERA[s.klucz]; if (!k) { const q = S3.kadr(0.42, 0.98); return {x: q.x, z: q.z, th: 0.42, ph: 0.98, r: q.r}; }
+    if (k[4] < 0) { const q = S3.kadr(k[2], k[3]); return {x: q.x, z: q.z, th: k[2], ph: k[3], r: -k[4] * q.r}; }      // kadr całego jeziora – dopasowany do proporcji ramki i wyśrodkowany
+    const c = naModel(k[0], k[1], 0); return {x: c.x, z: c.z, th: k[2], ph: k[3], r: k[4]}; }
   function ustawKamere(k) { const O = S3.O; O.cel.set(k.x, 0, k.z); O.th = k.th; O.ph = k.ph; O.r = k.r; }
   async function idzDoSceny(i, opc = {}) {
     if (!EP) return; if (!w3d) await widok3D(true); const s = SCENY[i]; anim = null; lot = null; lotK = null; bLot.textContent = '✈ Lot nad jeziorem';
@@ -1726,7 +1780,7 @@ button{font:inherit;color:inherit}
     const pierwszy = !PROLOG; PROLOG = {krok: k, t0: performance.now(), auto: !!opc.auto, szybko: !!opc.szybko, dalej: !!opc.dalej && !!odtwarzanie, poKoncu: opc.poKoncu, st: null};
     czasLat = LAT_MAX; scenaNa = -1; aktywna = -1; ustawPoziom(DZIS - 116, true);      // pod lodem wody nie rysujemy; po topnieniu – 116 m (scena 0)
     PROLOG.st = prologStan(performance.now());
-    if (pierwszy) { const O = S3.O, c = naModel(409350, 715900, 0), cel = {x: c.x, y: 0, z: c.z, th: 0.3, ph: 0.9, r: O.rBaz * 1.15}; O.ruszona = true; podp.hidden = true;      // kadr całego jeziora z lodem
+    if (pierwszy) { const O = S3.O, q = S3.kadr(0.3, 0.9, S3.LOD_GORA, S3.LOD_DOL), cel = {x: q.x, y: 0, z: q.z, th: 0.3, ph: 0.9, r: q.r}; O.ruszona = true; podp.hidden = true;      // kadr całego jeziora z lodem
       if (spokojnie) ustawKam(cel); else lotK = {t0: performance.now(), czas: 1500, od: {x: O.cel.x, y: O.cel.y, z: O.cel.z, th: O.th, ph: O.ph, r: O.r}, do: cel}; }
     bProlog.textContent = PROLOG.auto && !PROLOG.dalej ? '■ Zatrzymaj' : '❄ Jak powstała rynna'; podpP.hidden = false; pokazCzas(); ustawAdres('lod');
     if (!prologPetla) { prologPetla = true; requestAnimationFrame(prologKlatka); }
@@ -1955,7 +2009,8 @@ button{font:inherit;color:inherit}
   const POD = {rejs: 'osiem wysp, ' + M.toni_wszystkie + ' tonie rybackie (' + M.toni + ' ze znanymi nazwami), jedno jezioro do opłynięcia kajakiem', glebiny: 'co kryje dno: głębiny, górki i tonie rybackie', wyspy: 'osiem wysp liczonych od mostu'};
   function ustawTryb(t) {
     if (t === tryb) return; tryb = t;
-    if (t !== 'glebiny') { grajStop(); podroz = null; tnij(false); if ((location.hash || '').startsWith('#glebiny')) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+    if (t !== 'glebiny') { grajStop(); podroz = null; tnij(false);
+      wylaczCzas(); anim = null; lot = null; bLot.textContent = '✈ Lot nad jeziorem'; bSpusc.textContent = '▶ Spuść wodę'; ustawPoziom(0, true);      /* wyjście z Głębin: jezioro wraca do dziś (stan wstęgi = stan modelu) */ if ((location.hash || '').startsWith('#glebiny')) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
     document.querySelectorAll('.tryby button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tryb === t));
     ['rejs', 'glebiny', 'wyspy'].forEach(id => { document.getElementById(id).hidden = id !== t; });
     document.getElementById('pod').textContent = POD[t];

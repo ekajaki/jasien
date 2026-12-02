@@ -231,6 +231,68 @@ button{font:inherit;color:inherit}
   .wyspy{grid-template-columns:repeat(auto-fill,minmax(14rem,1fr))}
 }
 @media (prefers-reduced-motion:reduce){.przystanek,.przystanek .pokaz img{transition:none}}
+/* „Skąd to wiemy?” – przypisy naukowe domyślnie zwinięte (telefon i komputer), treść bez zmian */
+.skad{font-size:.88rem;color:var(--tekst2)}
+.skad>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;color:var(--woda)}
+.skad>summary::-webkit-details-marker{display:none}
+.skad>summary::after{content:"▸";font-size:.9em}
+.skad[open]>summary::after{content:"▾"}
+.skad[open]>summary{margin-bottom:4px}
+/* Głowa arkusza: uchwyt, skrót bieżącej karty (rejs, wyspy) i zakładki Głębin. Na komputerze widać tylko zakładki Głębin (przyklejone u góry kolumny). */
+.arkusz-glowa{position:sticky;top:0;z-index:3;background:var(--tlo)}
+.arkusz-glowa .uchwyt,.arkusz-glowa .pasek-karta{display:none}
+.zakladki{display:flex;flex-wrap:wrap;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0;max-width:38rem;margin-inline:auto}
+.zakladki::-webkit-scrollbar{display:none}
+.zakladki button{flex:none;min-height:44px;border:1px solid var(--linia);background:var(--karta);color:var(--atrament);border-radius:999px;padding:0 14px;cursor:pointer;font-weight:500;white-space:nowrap}
+.zakladki button[aria-current="true"]{background:var(--woda);border-color:var(--woda);color:var(--tlo)}
+.pasek-karta .wiersz{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px}
+.pasek-karta .strz{width:44px;height:44px;border-radius:50%;border:1px solid var(--linia);background:var(--karta);color:var(--atrament);font-size:1.5rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.pasek-karta .strz:disabled{opacity:.35;cursor:default}
+.pasek-karta .kto{display:grid;min-width:0;line-height:1.2}
+.pasek-karta .kto small{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--akcent);font-weight:700}
+.pasek-karta .kto b{font:700 1.12rem/1.2 var(--f-tytul);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pasek-karta .zajawka{font-size:.84rem;color:var(--tekst2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* TELEFON (< 900 px): mapa / model na cały ekran, treść w dolnym arkuszu (R-460; wzór: aplikacje mapowe) */
+@media (max-width:899.98px){
+  :root{--glowa:calc(56px + env(safe-area-inset-top,0px));--zw:clamp(178px,28svh,260px);--rozw:min(86svh,calc(100svh - var(--glowa) - 6px))}
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  .naglowek{position:fixed;top:0;left:0;right:0;z-index:30;height:var(--glowa);padding-top:env(safe-area-inset-top,0px);padding-bottom:0;flex-wrap:nowrap;align-items:center;gap:10px;background:var(--tlo)}
+  .naglowek>div{flex:none;width:4.2rem}
+  .naglowek h1{font-size:1.02rem;line-height:1.05}
+  .naglowek .pod{display:none}
+  .tryby{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;flex-wrap:nowrap}
+  .tryby button{min-height:44px;padding:2px 4px;border-radius:10px;font-size:.92rem;line-height:1.1;text-align:center}
+  .mapa-ramka,.mapa-ramka.trojwymiar{position:fixed;top:var(--glowa);left:0;right:0;bottom:calc(var(--zw) - 14px);height:auto;min-height:0;border:0;z-index:5}
+  #podpowiedz,#prolog-podp,#ciecie-podp{bottom:22px!important}
+  .tresc{position:fixed;left:0;right:0;bottom:0;z-index:20;height:var(--rozw);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    padding:0 0 calc(24px + env(safe-area-inset-bottom,0px));background:var(--tlo);border-radius:16px 16px 0 0;box-shadow:0 -3px 16px rgba(0,0,0,.22);
+    transform:translateY(calc(var(--rozw) - var(--zw)));transition:transform .32s cubic-bezier(.2,.8,.2,1);will-change:transform}
+  .tresc.rozwiniety{transform:none}
+  .tresc.ciagnie{transition:none}
+  .tresc:not(.rozwiniety){overflow-y:hidden}
+  .tresc:not(.rozwiniety),.tresc:not(.rozwiniety)>section{touch-action:pan-x pinch-zoom}
+  .tresc>section{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .tresc>section:first-of-type,.tresc>.arkusz-glowa+section{padding-top:4px}
+  .arkusz-glowa{border-radius:16px 16px 0 0;padding:0 max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--linia);margin-bottom:12px}
+  .arkusz-glowa .uchwyt{display:grid;place-items:center;width:100%;height:24px;border:0;background:none;padding:0;cursor:grab;touch-action:none}
+  .arkusz-glowa .uchwyt span{width:44px;height:5px;border-radius:3px;background:var(--tekst2);opacity:.55}
+  .arkusz-glowa .pasek-karta:not([hidden]){display:grid;gap:6px;touch-action:none}
+  .zakladki{flex-wrap:nowrap;padding:2px 0;touch-action:pan-x}
+  .zakladki button{min-height:42px;padding:0 12px;font-size:.92rem}
+  .pasek-karta .panel-rejsu{position:static;max-width:none;width:100%;box-shadow:none;border:0;border-radius:0;padding:0;background:transparent;justify-content:space-between;gap:4px 8px}
+  .pasek-karta .panel-rejsu button{height:40px;min-width:40px}
+  .przystanek{min-height:0;scroll-margin-top:var(--glowa-ark,120px)}
+  .wyspy{grid-template-columns:minmax(0,1fr)}
+  .suwak{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 10px;padding:12px}      /* w zwiniętym arkuszu napis, wynik, suwak i przyciski mieszczą się razem */
+  .suwak>*{flex:1 1 100%}.suwak>label{flex:0 1 auto}.suwak>output{flex:0 0 auto;font-size:1.7rem}
+  .zakladki button{font-size:.88rem;padding:0 11px}
+}
+@media (max-width:899.98px) and (max-height:520px){
+  :root{--zw:150px}
+  .pasek-karta .zajawka{display:none}
+}
+@media (max-width:360px){.pasek-karta #auto-km{display:none}.tryby button{font-size:.84rem}.naglowek>div{width:3.7rem}.naglowek h1{font-size:.95rem}}
+@media (prefers-reduced-motion:reduce){.tresc{transition:none}}
 /* niezbędne reguły Leafleta (arkusz biblioteki nie może być wczytany z zewnątrz) */
 .leaflet-pane,.leaflet-marker-icon,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-image-layer canvas,.leaflet-image-layer,.leaflet-layer,.leaflet-zoom-box{position:absolute;left:0;top:0}
 .leaflet-container{overflow:hidden;-webkit-tap-highlight-color:transparent;background:var(--woda-jasna);font:inherit}
@@ -257,9 +319,7 @@ button{font:inherit;color:inherit}
       <button type="button" data-tryb="rejs" aria-pressed="true">Rejs</button>
       <button type="button" data-tryb="glebiny" aria-pressed="false">Głębiny</button>
       <button type="button" data-tryb="wyspy" aria-pressed="false">Osiem wysp</button>
-      <!-- Andrzej 2.12.2026: „nie widzę przekroju” – skróty do przekroju geologicznego i prologu lodowego (te same adresy co kody QR) -->
-      <button type="button" data-adres="#glebiny?przekroj" class="skrot">✂ Przekrój</button>
-      <button type="button" data-adres="#glebiny?epoka=lod" class="skrot">❄ Zlodowacenie</button>
+      <!-- Andrzej 2.12.2026: w górnym menu tylko trzy kafle; „Przekrój” i „Zlodowacenie” są zakładkami na górze arkusza Głębin (adresy z kodów QR działają dalej) -->
     </nav>
   </header>
 
@@ -287,7 +347,26 @@ button{font:inherit;color:inherit}
       </div>
     </div>
 
-    <main class="tresc">
+    <main class="tresc" id="arkusz">
+      <!-- R-460 (Andrzej na iPhonie: „masz połowę ekranu to tekst”): na telefonie treść jest dolnym arkuszem nad mapą. Głowa arkusza zostaje
+           przyklejona u góry: uchwyt (zwiń/rozwiń) i pasek bieżącego trybu – w stanie zwiniętym to on jest „skrótem” treści. Na komputerze widać tylko zakładki Głębin. -->
+      <div class="arkusz-glowa" id="arkusz-glowa">
+        <button type="button" class="uchwyt" id="uchwyt" aria-expanded="false" aria-controls="arkusz" aria-label="Rozwiń treść"><span aria-hidden="true"></span></button>
+        <div class="pasek-trybu pasek-karta" data-dla="rejs">
+          <div class="wiersz"><button type="button" class="strz" id="rejs-wstecz" aria-label="Poprzedni przystanek">‹</button>
+            <div class="kto"><small id="rejs-etap">przystanek 1 z 16</small><b id="rejs-tyt"></b><span class="zajawka" id="rejs-opis"></span></div>
+            <button type="button" class="strz" id="rejs-dalej" aria-label="Następny przystanek">›</button></div>
+          <div id="panel-miejsce"></div>
+        </div>
+        <nav class="pasek-trybu zakladki" data-dla="glebiny" aria-label="Działy trybu Głębiny" hidden>
+          <button type="button" data-cel="maszyna">⏳ Maszyna czasu</button><button type="button" data-cel="zlodowacenie" data-adres="#glebiny?epoka=lod">❄ Zlodowacenie</button><button type="button" data-cel="przekroj" data-adres="#glebiny?przekroj">✂ Przekrój</button><button type="button" data-cel="dno">⬇ Pod dnem</button><button type="button" data-cel="tonie">Tonie</button>
+        </nav>
+        <div class="pasek-trybu pasek-karta" data-dla="wyspy" hidden>
+          <div class="wiersz"><button type="button" class="strz" id="wyspa-wstecz" aria-label="Poprzednia wyspa">‹</button>
+            <div class="kto"><small id="wyspa-etap">osiem wysp</small><b id="wyspa-tyt">Dotknij numeru wyspy na mapie</b><span class="zajawka" id="wyspa-wym"></span></div>
+            <button type="button" class="strz" id="wyspa-dalej" aria-label="Następna wyspa">›</button></div>
+        </div>
+      </div>
       <section id="rejs">
         <figure class="otwarcie" id="otwarcie"></figure>
         <p class="wstep">Przewijaj — kajak popłynie razem z Tobą: pętlą od przystani w Łupawsku obok wszystkich ośmiu wysp do zatoki przy toni Bunkier i z powrotem. Wyspy mijamy zawsze lewą burtą.</p>
@@ -313,8 +392,8 @@ button{font:inherit;color:inherit}
           <div class="skala"><span>13 tys. lat temu</span><span>dziś</span></div>
           <div class="guziki"><button type="button" id="czas-graj" class="graj">▶ 13 000 lat w pół minuty</button></div>
           <div class="liczby" id="czas-liczby"></div>
-          <article class="scena-opis" id="scena-opis" hidden><h3></h3><p class="okres"></p><p class="opis"></p><p class="zrodlo"></p></article>
-          <p class="uwaga">Rekonstrukcja uproszczona, poglądowa. Poziomy epok (przyciski i kółka na wykresie): Florek i Majewski 2008 [FM], ryc. 4, s. 40. Suwak lat i wykres w rogu modelu: krzywa [FM] ryc. 5, s. 40 – odczyt z wykresu, przybliżony; ryciny 4 i 5 różnią się miejscami do ok. 1 m. Lata to wiek radiowęglowy (BP), podawany jako „ok. X tys. lat temu”. Powierzchnia, objętość i liczba zbiorników (od 1 ha): nasze obliczenie z NMT GUGiK i batymetrii – woda rozlana po dzisiejszym dnie to uproszczenie, bo stożki napływowe i torfy narosły później, a we wczesnym holocenie w rynnie leżał jeszcze martwy lód ([FM] s. 36–38); dla 108 m ryc. 4 rysuje jeden zbiornik w osi rynny. Białe bryły martwego lodu w scenie sprzed ok. 10 tys. lat to wizualizacja poglądowa. Las na modelu jest dzisiejszy – roślinność była wtedy inna (wiedza ogólna); drzewa na zalanym gruncie chowamy.</p>
+          <article class="scena-opis" id="scena-opis" hidden><h3></h3><p class="okres"></p><p class="opis"></p><details class="skad"><summary>Skąd to wiemy?</summary><p class="zrodlo"></p></details></article>
+          <details class="skad"><summary>Skąd to wiemy?</summary><p class="uwaga">Rekonstrukcja uproszczona, poglądowa. Poziomy epok (przyciski i kółka na wykresie): Florek i Majewski 2008 [FM], ryc. 4, s. 40. Suwak lat i wykres w rogu modelu: krzywa [FM] ryc. 5, s. 40 – odczyt z wykresu, przybliżony; ryciny 4 i 5 różnią się miejscami do ok. 1 m. Lata to wiek radiowęglowy (BP), podawany jako „ok. X tys. lat temu”. Powierzchnia, objętość i liczba zbiorników (od 1 ha): nasze obliczenie z NMT GUGiK i batymetrii – woda rozlana po dzisiejszym dnie to uproszczenie, bo stożki napływowe i torfy narosły później, a we wczesnym holocenie w rynnie leżał jeszcze martwy lód ([FM] s. 36–38); dla 108 m ryc. 4 rysuje jeden zbiornik w osi rynny. Białe bryły martwego lodu w scenie sprzed ok. 10 tys. lat to wizualizacja poglądowa. Las na modelu jest dzisiejszy – roślinność była wtedy inna (wiedza ogólna); drzewa na zalanym gruncie chowamy.</p></details>
           <p class="ukryty" id="czas-ogl" aria-live="polite"></p>
         </div>
         <div class="suwak">
@@ -323,11 +402,11 @@ button{font:inherit;color:inherit}
           <input type="range" id="poziom" min="0" max="55" step="0.25" value="0" aria-describedby="poziom-opis">
           <div class="skala"><span>0</span><span>dno modelu ok. 30 m</span><span>pod dnem · 55 m</span></div>
           <div class="guziki"><button type="button" id="spusc" class="graj">▶ Spuść wodę</button><button type="button" id="pod-dno" class="graj drugi">⬇ Zejdź pod dno</button><button type="button" id="lot" class="graj drugi">✈ Lot nad jeziorem</button></div>
-          <p id="poziom-opis" class="pod" style="color:var(--tekst2);font-size:.9rem">Model jest przewyższony pięciokrotnie, żeby rzeźbę dna było widać. Model wygładza dno do ok. 30 m; najgłębszy pomiar to 32,2 m. Pod mostem jest tylko ok. 30–40 cm wody (pomiar ekajaki.pl) – przy obniżeniu o ok. 0,4 m przesmyk wysycha. Linie na dnie: co 2,5 m głębokości, grubsze co 10 m. Za dnem suwak schodzi głębiej: model jeziora robi się przezroczysty, a pod nim widać schemat dawnej doliny.</p>
+          <details class="skad"><summary>Skąd to wiemy?</summary><p id="poziom-opis" class="pod" style="color:var(--tekst2);font-size:.9rem">Model jest przewyższony pięciokrotnie, żeby rzeźbę dna było widać. Model wygładza dno do ok. 30 m; najgłębszy pomiar to 32,2 m. Pod mostem jest tylko ok. 30–40 cm wody (pomiar ekajaki.pl) – przy obniżeniu o ok. 0,4 m przesmyk wysycha. Linie na dnie: co 2,5 m głębokości, grubsze co 10 m. Za dnem suwak schodzi głębiej: model jeziora robi się przezroczysty, a pod nim widać schemat dawnej doliny.</p></details>
           <div class="pod-dnem" id="pod-dnem-opis" hidden>
             <b>Drugie dno: dolina z ciepłej przerwy między zlodowaceniami (interglacjał mazowiecki)</b>
             <p>Pod rynną jeziora leży kopalna dolina rzeczna o przebiegu północ–południe, z interglacjału mazowieckiego. Jej dno, wyścielone piaskami dawnej rzeki, leży na ok. 60 m n.p.m. — ok. 50 m pod dzisiejszym lustrem i ok. 20 m pod najgłębszym miejscem jeziora. Dolinę ograniczają krawędzie wysokie na ok. 40 m, wcięte w strop utworów trzeciorzędu (ok. 100 m n.p.m.): mioceńskie iły i drobne piaski z wkładkami węgla brunatnego.</p>
-            <p class="zrodlo">Źródło: Petelski 2008 [P], s. 140–141. Powierzchnia pod modelem to rekonstrukcja uproszczona, poglądowa: wysokości z tekstu [P], oś doliny poprowadzona pod najgłębszymi miejscami jeziora, szerokość przyjęta. Nie jest to mapa stropu.</p>
+            <details class="skad"><summary>Skąd to wiemy?</summary><p class="zrodlo">Źródło: Petelski 2008 [P], s. 140–141. Powierzchnia pod modelem to rekonstrukcja uproszczona, poglądowa: wysokości z tekstu [P], oś doliny poprowadzona pod najgłębszymi miejscami jeziora, szerokość przyjęta. Nie jest to mapa stropu.</p></details>
             <figure class="ryc-blok"><img src="img/blokdiagram.png" width="2181" height="1495" alt="Blokdiagram rynny Jeziora Jasień: jezioro na powierzchni, pod nim osady epoki lodowej i kopalna dolina wcięta w strop trzeciorzędu" loading="lazy"><figcaption>Ta sama rynna w przekroju – rycina z tablicy „Rynna wyryta pod lodem” (schemat uproszczony, przewyższony; [P] i [FM]).</figcaption></figure>
           </div>
         </div>
@@ -339,7 +418,7 @@ button{font:inherit;color:inherit}
           <dialog id="lupa-blok" aria-label="Blokdiagram: cała rynna w przekroju"><form method="dialog"><span>Rynna wyryta pod lodem – przekrój uproszczony wg [P] i [FM], przewyższenie 5× (przewiń lub rozsuń palcami)</span><button type="submit" class="graj drugi">✕ Zamknij</button></form><div class="ramka"><img src="img/blokdiagram.png" width="2181" height="1495" alt="Blokdiagram rynny Jeziora Jasień w powiększeniu" loading="lazy"></div></dialog>
         </div>
         <div class="liczby" id="liczby"></div>
-        <h2 style="font-size:1.4rem">Tonie rybackie</h2>
+        <h2 style="font-size:1.4rem" id="tonie-tyt">Tonie rybackie</h2>
         <p>Toń to miejsce połowu niewodem — dużą siecią ciągniętą przez jezioro. Rybacy nadawali toniom nazwy, często kaszubskie, od tego, co widać z wody: wyspy, lasu, mostu. Na rycinie rybackiej zaznaczono 52 tonie, z czego 28 ma znane nazwy — pozostałe 24 zaznaczamy na mapie małymi szarymi kropkami. Dotknij nazwy, żeby zobaczyć ją na mapie.</p>
         <div class="tonie" id="tonie"></div>
         <p class="uwaga">Głębokości są poglądowe: pochodzą z dawnych planów batymetrycznych i pomiarów echosondą, z dokładnością rzędu 1–2 m. Mapa nie służy do nawigacji.</p>
@@ -348,7 +427,7 @@ button{font:inherit;color:inherit}
       <section id="wyspy" hidden style="max-width:none">
         <p class="wstep" style="max-width:38rem">Osiem wysp liczonych od mostu: dwie na Jasieniu Północnym, sześć na Południowym. Wyspy oglądamy z wody — to ostoje ptaków, na jednej gniazduje kolonia kormoranów.</p>
         <div class="wyspy" id="karty"></div>
-        <div class="uwaga" style="max-width:38rem;display:grid;gap:6px"><p><b>Skąd się wzięły wyspy.</b> K. Petelski [P] opisuje je łącznie, nie każdą osobno: „Pośrodku rynny ciągną się formy szczelinowe, tworzące obecnie wyspy na jeziorze” ([P] s. 139). Formy szczelinowe to zwykle piasek i żwir usypane przez wody płynące szczelinami w lodzie – to wiedza ogólna, nie opis tych wysp. W. Florek i M. Majewski [FM] zaznaczają, że nie wiadomo, czy ozy – wały piasku i żwiru w osi rynny – powstały w martwym lodzie, czy jeszcze wcześniej ([FM] s. 37). Najniższe wyspy (nr 5, 6 i 8, ok. 0,5–0,6 m nad wodą) mogą być też łachami usypanymi przez samo jezioro – źródła tego nie rozstrzygają.</p><p>Dawne poziomy wody w metryczkach: [FM] ryc. 4, s. 40; lata to wiek radiowęglowy („ok. X tys. lat temu”). Wysokość wysp wobec dawnej wody liczymy z dzisiejszej rzeźby – to rekonstrukcja uproszczona, poglądowa. [P] = K. Petelski 2008, Landform Analysis 7: 138–142; [FM] = W. Florek, M. Majewski 2008, Landform Analysis 7: 35–42.</p></div>
+        <details class="skad" style="max-width:38rem"><summary>Skąd to wiemy?</summary><div class="uwaga" style="display:grid;gap:6px"><p><b>Skąd się wzięły wyspy.</b> K. Petelski [P] opisuje je łącznie, nie każdą osobno: „Pośrodku rynny ciągną się formy szczelinowe, tworzące obecnie wyspy na jeziorze” ([P] s. 139). Formy szczelinowe to zwykle piasek i żwir usypane przez wody płynące szczelinami w lodzie – to wiedza ogólna, nie opis tych wysp. W. Florek i M. Majewski [FM] zaznaczają, że nie wiadomo, czy ozy – wały piasku i żwiru w osi rynny – powstały w martwym lodzie, czy jeszcze wcześniej ([FM] s. 37). Najniższe wyspy (nr 5, 6 i 8, ok. 0,5–0,6 m nad wodą) mogą być też łachami usypanymi przez samo jezioro – źródła tego nie rozstrzygają.</p><p>Dawne poziomy wody w metryczkach: [FM] ryc. 4, s. 40; lata to wiek radiowęglowy („ok. X tys. lat temu”). Wysokość wysp wobec dawnej wody liczymy z dzisiejszej rzeźby – to rekonstrukcja uproszczona, poglądowa. [P] = K. Petelski 2008, Landform Analysis 7: 138–142; [FM] = W. Florek, M. Majewski 2008, Landform Analysis 7: 35–42.</p></div></details>
         <p class="uwaga" style="max-width:38rem">Paszport wysp z pieczątkami za podpłynięcie kajakiem jest w przygotowaniu.</p>
       </section>
 
@@ -464,7 +543,7 @@ button{font:inherit;color:inherit}
     if (cz) {
       const kiedy = cz.lat_napis || lataCzas(cz.lat), roz = cz.poziom - 112.7, rz = (roz > 0 ? '+' : '−') + Math.abs(roz).toFixed(1).replace('.', ',') + ' m';
       b.insertAdjacentHTML('beforeend', '<span class="tyt-czas">Rejs przez czas</span><figure class="przedpo"><img class="dzis" loading="lazy" width="1280" height="720"><img class="dawniej" loading="lazy" width="1280" height="720"><span class="kreska" aria-hidden="true"></span><span class="et et-l" aria-hidden="true"></span><span class="et et-p" aria-hidden="true">dziś</span></figure>'
-        + '<input type="range" min="0" max="100" step="1" value="50"><div class="skala" aria-hidden="true"><span></span><span>dziś</span></div><p class="podp-czas"></p><p class="zrodlo"></p>');
+        + '<input type="range" min="0" max="100" step="1" value="50"><div class="skala" aria-hidden="true"><span></span><span>dziś</span></div><p class="podp-czas"></p><details class="skad"><summary>Skąd to wiemy?</summary><p class="zrodlo"></p></details>');
       const [iD, iP] = b.querySelectorAll('.przedpo img'), fig = b.querySelector('.przedpo'), s = b.querySelector('input');
       [iD, iP].forEach(x => { x.draggable = false; });
       iD.src = cz.zdj; iD.alt = 'Dziś: zdjęcie z drona – ' + p.t; iP.src = cz.img; iP.alt = 'Render modelu z tego samego miejsca: woda na poziomie ' + String(cz.poziom).replace('.', ',') + ' m n.p.m., ' + kiedy;
@@ -508,6 +587,54 @@ button{font:inherit;color:inherit}
   M.galeria.forEach(g => { const f = document.createElement('figure'); f.innerHTML = '<img loading="lazy" width="' + g[1] + '" height="' + g[2] + '"><figcaption></figcaption>'; f.querySelector('img').src = g[0]; f.querySelector('img').alt = g[4];
     f.querySelector('figcaption').textContent = g[4] + (g[3] ? ' · ' + MIES[+g[3].slice(5, 7)] + ' ' + g[3].slice(0, 4) : ''); document.getElementById('galeria').appendChild(f); });
   let tryb = 'rejs', biezacy = -1;
+  // --- DOLNY ARKUSZ NA TELEFONIE (R-460, po zrzucie Andrzeja z iPhone'a: „masz połowę ekranu to tekst”) ---
+  // Mapa / model na cały ekran, treść trybu w arkuszu: zwinięty (głowa z paskiem trybu + kawałek treści) albo rozwinięty (ok. 85 % wysokości).
+  // Przeciąganie: za głowę zawsze, za treść tylko w stanie zwiniętym (wtedy treść nie przewija się sama, a gest w pionie ciągnie arkusz);
+  // w rozwiniętym treść przewija się natywnie. Arkusz łapie dotyk tylko na sobie – mapa i model 3D pod nim działają bez zmian.
+  const telefon = matchMedia('(max-width: 899.98px)'), arkusz = document.getElementById('arkusz'), glowaArk = document.getElementById('arkusz-glowa'), uchwyt = document.getElementById('uchwyt');
+  const miaraZw = document.createElement('div'); miaraZw.style.cssText = 'position:fixed;left:0;top:0;width:0;height:var(--zw);visibility:hidden;pointer-events:none'; document.body.appendChild(miaraZw);
+  let rozw = false, gest = null, poGescie = 0;
+  const przesuwMax = () => Math.max(0, arkusz.offsetHeight - miaraZw.offsetHeight);      // translateY stanu zwiniętego
+  function ustawArkusz(tak) {
+    rozw = !!tak; arkusz.classList.toggle('rozwiniety', rozw); arkusz.style.transform = '';
+    uchwyt.setAttribute('aria-expanded', rozw); uchwyt.setAttribute('aria-label', rozw ? 'Zwiń treść' : 'Rozwiń treść');
+  }
+  uchwyt.addEventListener('click', () => ustawArkusz(!rozw));
+  arkusz.addEventListener('keydown', e => { if (e.key === 'Escape' && rozw && telefon.matches) { ustawArkusz(false); uchwyt.focus(); } });
+  arkusz.addEventListener('focusin', e => {      // klawiatura: element w schowanej części arkusza – arkusz się rozwija
+    if (!telefon.matches || rozw || glowaArk.contains(e.target)) return; try { if (e.target.matches(':focus-visible')) ustawArkusz(true); } catch (er) {} });
+  arkusz.addEventListener('pointerdown', e => {
+    if (!telefon.matches || gest || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    const wGlowie = glowaArk.contains(e.target);
+    if (!wGlowie && rozw) return;
+    if (e.target.closest('input, select, textarea, .galeria, .pasek, .przedpo, .zakladki')) { if (!wGlowie || e.target.closest('input')) return; }
+    gest = {id: e.pointerId, y0: e.clientY, x0: e.clientX, p0: rozw ? 0 : przesuwMax(), ruszyl: false, t: 0, slad: [[e.clientY, performance.now()]]};
+  });
+  addEventListener('pointermove', e => {
+    const g = gest; if (!g || e.pointerId !== g.id) return; const dy = e.clientY - g.y0;
+    if (!g.ruszyl) { if (Math.abs(dy) < 8 || Math.abs(dy) < Math.abs(e.clientX - g.x0)) { if (Math.abs(e.clientX - g.x0) > 12) gest = null; return; }
+      g.ruszyl = true; arkusz.classList.add('ciagnie'); try { arkusz.setPointerCapture(e.pointerId); } catch (er) {} }
+    const max = przesuwMax(); let t = g.p0 + dy; if (t < 0) t /= 3; else if (t > max) t = max + (t - max) / 3;      // poza zakresem – opór
+    g.t = t; arkusz.style.transform = 'translateY(' + t.toFixed(1) + 'px)'; g.slad.push([e.clientY, performance.now()]); if (g.slad.length > 6) g.slad.shift();
+  });
+  function koniecGestu(e) {
+    const g = gest; if (!g || e.pointerId !== g.id) return; gest = null; if (!g.ruszyl) return;
+    arkusz.classList.remove('ciagnie'); poGescie = performance.now();
+    const a = g.slad[0], b = g.slad[g.slad.length - 1], v = (b[0] - a[0]) / Math.max(16, b[1] - a[1]);      // px/ms, + w dół
+    ustawArkusz(v < -0.35 ? true : v > 0.35 ? false : g.t < przesuwMax() / 2);
+  }
+  addEventListener('pointerup', koniecGestu); addEventListener('pointercancel', koniecGestu);
+  arkusz.addEventListener('click', e => { if (performance.now() - poGescie < 350) { e.stopPropagation(); e.preventDefault(); } }, true);      // po przeciągnięciu bez „kliknięcia”
+  // przewinięcie treści tak, żeby element stanął tuż pod przyklejoną głową arkusza (telefon) albo u góry okna (komputer)
+  function przewinTresc(el, zapas = 8, plynnie = false) {
+    if (!el) return; const gl = glowaArk.offsetHeight, zach = plynnie && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto';
+    if (telefon.matches) arkusz.scrollTo({top: Math.max(0, el.getBoundingClientRect().top - arkusz.getBoundingClientRect().top + arkusz.scrollTop - gl - zapas), behavior: zach});
+    else scrollTo({top: Math.max(0, el.getBoundingClientRect().top + scrollY - gl - zapas), behavior: zach});
+  }
+  // panel automatu rejsu: na telefonie w pasku arkusza (pod skrótem karty), na komputerze na mapie
+  const miejscePanelu = document.getElementById('panel-miejsce'), ramkaMapy = document.querySelector('.mapa-ramka');
+  function przeniesPanel() { const pn = document.getElementById('panel-rejsu'), cel = telefon.matches ? miejscePanelu : ramkaMapy; if (pn.parentNode !== cel) cel.appendChild(pn); if (!telefon.matches) ustawArkusz(false); }
+  przeniesPanel(); if (telefon.addEventListener) telefon.addEventListener('change', przeniesPanel); else telefon.addListener(przeniesPanel);
   // pokaz działa tylko w karcie aktywnej: przenikanie co 4,5 s; ręczny wybór kropką wstrzymuje automat na 10 s; ograniczony ruch – tylko kropki
   const spokojnieStrona = matchMedia('(prefers-reduced-motion: reduce)').matches, POKAZ_CO = 4500, POKAZ_PRZERWA = 10000;
   let pokazKarta = -1, pokazT = 0, pokazStopDo = 0;
@@ -539,8 +666,14 @@ button{font:inherit;color:inherit}
     if (+el.dataset.i === pokazKarta) pokazPlanuj();
   });
   function aktywuj(i) {      // karta i staje się aktywna (wyróżnienie, pokaz zdjęć)
-    biezacy = i; pojemnik.querySelectorAll('.przystanek').forEach((e, k) => e.classList.toggle('teraz', k === i)); pokazAktywny(i);
+    biezacy = i; pojemnik.querySelectorAll('.przystanek').forEach((e, k) => e.classList.toggle('teraz', k === i)); pokazAktywny(i); pasekRejsu(i);
   }
+  function pasekRejsu(i) {      // skrót bieżącej karty w głowie arkusza
+    const p = REJS[Math.max(0, i)]; document.getElementById('rejs-etap').textContent = 'przystanek ' + (Math.max(0, i) + 1) + ' z ' + REJS.length;
+    document.getElementById('rejs-tyt').textContent = p.t; document.getElementById('rejs-opis').textContent = p.tekst;
+    document.getElementById('rejs-wstecz').disabled = i <= 0; document.getElementById('rejs-dalej').disabled = i >= REJS.length - 1;
+  }
+  pasekRejsu(0);
   function doPrzystanku(i) {
     if (i === biezacy || tryb !== 'rejs') return;
     aktywuj(i); rejs.cel(i);
@@ -649,7 +782,7 @@ button{font:inherit;color:inherit}
       const r = mapa.getSize(), mx = Math.round(Math.max(24, r.x * 0.08)), my = Math.round(Math.max(24, r.y * 0.09)), mz = Math.min(16, REJS[i].z || 16);
       const k = mapa.getContainer().getBoundingClientRect(), b = przyciski.getBoundingClientRect(), jest = b.width > 0 && b.height > 0, pn = panelRejsu.getBoundingClientRect();
       const zx = jest ? Math.max(mx, Math.round(k.right - b.left) + 10) : mx, zy = jest ? Math.max(my, Math.round(b.bottom - k.top) + 10) : my;
-      const zp = pn.width > 0 && pn.height > 0 ? Math.max(my, Math.round(k.bottom - pn.top) + 10) : my;      // panel rejsu w lewym dolnym rogu
+      const zp = pn.width > 0 && pn.height > 0 && ramkaMapy.contains(panelRejsu) ? Math.max(my, Math.round(k.bottom - pn.top) + 10) : my;      // panel rejsu w lewym dolnym rogu
       return [{paddingTopLeft: [mx, my], paddingBottomRight: [zx, zp], maxZoom: mz}, {paddingTopLeft: [mx, zy], paddingBottomRight: [mx, zp], maxZoom: mz}];
     }
     function margines(b, i) {
@@ -1012,9 +1145,8 @@ button{font:inherit;color:inherit}
     bAuto.setAttribute('aria-pressed', auto.wl); bAuto.setAttribute('aria-label', auto.wl ? 'Pauza' : 'Start rejsu');
     bAuto.innerHTML = auto.wl ? '<span aria-hidden="true">❚❚</span><span class="slowo"> Pauza</span>' : '<span aria-hidden="true">▶</span><span class="slowo"> Start</span>';
   }
-  function przewinDo(i) {      // karta tuż pod mapą (telefon: mapa przyklejona u góry) albo u góry okna (szeroki ekran)
-    const r = document.querySelector('.mapa-ramka').getBoundingClientRect(), nad = r.width > innerWidth * 0.8 ? r.bottom + 12 : 24;
-    window.scrollTo({top: karta(i).getBoundingClientRect().top + scrollY - nad, behavior: spokojnieStrona ? 'auto' : 'smooth'});
+  function przewinDo(i) {      // karta tuż pod głową arkusza (telefon) albo u góry okna (szeroki ekran)
+    przewinTresc(karta(i), telefon.matches ? 8 : 24, true);
   }
   function nastepny(s) { const P = rejs.sPrz; for (let i = 0; i < P.length; i++) if (P[i] > s + 0.5) return i; return -1; }
   function autoIdz(i) { if (!auto.wl) return; if (i < 0) return autoStop(); auto.cel = i; rejs.cel(i); }
@@ -1041,6 +1173,7 @@ button{font:inherit;color:inherit}
   const KLAWISZE = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '];
   const recznie = e => {      // przewijanie przez użytkownika (nie programowe): pauza automatu, sterowanie wraca do przewijania
     if (!auto.wl) return;
+    if (e.type === 'touchmove' && telefon.matches && arkusz.contains(e.target) && (!rozw || glowaArk.contains(e.target))) return;      // to ciągnięcie arkusza, nie przewijanie
     if (e.type === 'keydown' && (!KLAWISZE.includes(e.key) || e.target.closest('button, input, a, select, textarea'))) return;
     autoStop(false); rejs.wstrzymaj(); biezacy = -1;
   };
@@ -1048,6 +1181,13 @@ button{font:inherit;color:inherit}
   function rejsTryb(tak) { rejs.pokaz(tak); panel.hidden = !tak; if (!tak) { if (auto.wl) autoStop(false); pokazAktywny(-1); } }
   const obs = new IntersectionObserver(wp => { if (auto.wl || performance.now() < ignorujDo) return; const widoczne = wp.filter(w => w.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]; if (widoczne) doPrzystanku(+widoczne.target.dataset.i); }, {threshold: [0.55, 0.8]});
   pojemnik.querySelectorAll('.przystanek').forEach(e => obs.observe(e));
+  // ‹ › w pasku arkusza: poprzedni / następny przystanek – kajak płynie, karta staje pod głową arkusza
+  function rejsKrok(d) {
+    if (tryb !== 'rejs') return; if (auto.wl) { autoStop(); rejs.wstrzymaj(); }
+    const i = Math.max(0, Math.min(REJS.length - 1, (biezacy < 0 ? 0 : biezacy) + d)); ignorujDo = performance.now() + 1200;
+    doPrzystanku(i); przewinDo(i);
+  }
+  document.getElementById('rejs-wstecz').onclick = () => rejsKrok(-1); document.getElementById('rejs-dalej').onclick = () => rejsKrok(1);
 
   // --- tryb GŁĘBINY ---
   // Model 3D: teren z naszą mapą, dno z rzeźbą i izobatami, woda opadająca z suwakiem. Dane: img/model.png (wysokości, siatka 5 m), img/teren.jpg.
@@ -1627,7 +1767,7 @@ button{font:inherit;color:inherit}
       if (wLv.textContent !== t) wLv.textContent = t; const sp = wLv.previousElementSibling; if (sp && sp.textContent !== lewy) sp.textContent = lewy; }
     const bp = document.getElementById('pod-dno'), tp = p > MD.gl_max + 1 ? '⬆ Wróć na powierzchnię' : '⬇ Zejdź pod dno'; if (bp.textContent !== tp) bp.textContent = tp; }
   async function widok3D(tak) {
-    if (tak && !S3) { try { S3 = await (budowa3D = budowa3D || zbuduj3D()); window.jasien3D = S3; } catch (e) { S3 = null; tak = false; bWidok.hidden = true; bLot.hidden = true; document.getElementById('poziom-opis').textContent = 'Ta przeglądarka nie wyświetla modelu 3D — zostaje mapa płaska.'; } }
+    if (tak && !S3) { try { S3 = await (budowa3D = budowa3D || zbuduj3D()); window.jasien3D = S3; } catch (e) { S3 = null; tak = false; bWidok.hidden = true; bLot.hidden = true; document.getElementById('poziom-opis').textContent = 'Ta przeglądarka nie wyświetla modelu 3D — zostaje mapa płaska.'; document.getElementById('poziom-opis').closest('details').open = true; } }
     w3d = tak; document.querySelector('.mapa-ramka').classList.toggle('trojwymiar', tak); scena.hidden = !tak; etyk.hidden = !tak; wstega.hidden = !tak || !EP; podp.hidden = !tak || (S3 && S3.O.ruszona); document.getElementById('mapa').style.visibility = tak ? 'hidden' : 'visible';
     ['plus', 'minus', 'cale', 'ruch'].forEach(id => { document.getElementById(id).hidden = tak; });
     bWidok.textContent = tak ? 'mapa płaska' : 'model 3D'; cancelAnimationFrame(klatka); if (!tak) { lot = null; if (ciecieWl) tnij(false); }
@@ -1920,16 +2060,16 @@ button{font:inherit;color:inherit}
       'Wyżej leżą gliny zwałowe oraz piaski i żwiry wód lodowcowych – osady lądolodów kolejnych zlodowaceń, warstwa na warstwie ([P] s. 141, ryc. 3).',
       'Na samej górze, przy wyspie nr 5, leżą osady jeziorne i torfy z ostatnich ok. 13 tys. lat ([FM] ryc. 2, s. 38).'];
     elPrz.innerHTML = `<h3>Dolne piętro: co leży pod rynną</h3>${svgP}
-      <p class="zrodlo" style="font-size:.8rem;color:var(--tekst2)">Przekrój uproszczony wg Petelskiego 2008 [P], ryc. 3, s. 141 (fragment Słupia – Chosnica), przewyższenie ok. 32×, wysokości w m n.p.m. Rekonstrukcja poglądowa. Dno kopalnej doliny: ok. 60 m n.p.m. według tekstu [P] s. 141 (na rycinie ok. 51 m); strop trzeciorzędu ok. 100 m n.p.m. ([P] s. 140).</p>
+      <details class="skad"><summary>Skąd to wiemy?</summary><p class="zrodlo" style="font-size:.8rem;color:var(--tekst2)">Przekrój uproszczony wg Petelskiego 2008 [P], ryc. 3, s. 141 (fragment Słupia – Chosnica), przewyższenie ok. 32×, wysokości w m n.p.m. Rekonstrukcja poglądowa. Dno kopalnej doliny: ok. 60 m n.p.m. według tekstu [P] s. 141 (na rycinie ok. 51 m); strop trzeciorzędu ok. 100 m n.p.m. ([P] s. 140).</p></details>
       ${leg(PG.warstwy.filter(w => w.klucz !== 'woda' && w.wielokat.some(q => q[0] > xa && q[0] < xb)).map(w => w.klucz))}
       <div class="co-widac"><b>Co widać na przekroju</b><ul>${coWidac.map(t => '<li>' + esc(t) + '</li>').join('')}</ul></div>
       <figure class="ryc-blok"><button type="button" class="powieksz" aria-label="Powiększ blokdiagram: cała rynna w przekroju"><img src="img/blokdiagram.png" width="2181" height="1495" alt="Blokdiagram „Rynna wyryta pod lodem”: rynna Jeziora Jasień z przednią ścianą przeciętą jak tort – osady epoki lodowej i kopalna dolina wcięta w strop trzeciorzędu" loading="lazy"></button><figcaption><b>Cała rynna w przekroju</b> – blokdiagram z tablicy „Rynna wyryta pod lodem” (dotknij, żeby powiększyć). Schemat uproszczony, przewyższony 5×; wg [P] i [FM].</figcaption></figure>
       <h3>Górne piętro: ostatnie 13 tys. lat przy wyspie nr 5 koło Łupawska</h3>${svgFM}
-      <p class="zrodlo" style="font-size:.8rem;color:var(--tekst2)">Przekrój uproszczony wg Florka i Majewskiego 2008 [FM], ryc. 2, s. 38. Zachód po lewej – jak na blokdiagramie z tablicy i na modelu (na rycinie wschód jest po lewej). Rycina nie ma podziałki poziomej — skala pozioma przybliżona (±30 %). Przewyższenie tego rysunku ok. ${przewRys}× (rycina i szuflada na modelu: ok. ${przewRyc}×). Lustro 108 m (ok. 10 tys. lat temu) leży poniżej całego przekroju: tu było wtedy sucho.</p>
+      <details class="skad"><summary>Skąd to wiemy?</summary><p class="zrodlo" style="font-size:.8rem;color:var(--tekst2)">Przekrój uproszczony wg Florka i Majewskiego 2008 [FM], ryc. 2, s. 38. Zachód po lewej – jak na blokdiagramie z tablicy i na modelu (na rycinie wschód jest po lewej). Rycina nie ma podziałki poziomej — skala pozioma przybliżona (±30 %). Przewyższenie tego rysunku ok. ${przewRys}× (rycina i szuflada na modelu: ok. ${przewRyc}×). Lustro 108 m (ok. 10 tys. lat temu) leży poniżej całego przekroju: tu było wtedy sucho.</p></details>
       <ol class="daty" aria-label="Daty radiowęglowe z przekroju">${daty.map((t, i) => li(t, i + 1)).join('')}</ol>
       ${inne.length ? `<p style="font-size:.85rem;color:var(--tekst2)">Z innych miejsc rynny (wstawki na rycinie):</p><ol class="daty">${inne.map((t, i) => li(t, daty.length + i + 1)).join('')}</ol>` : ''}
       ${leg(FM.warstwy.map(w => w.klucz))}
-      <p class="uwaga">Ściana cięcia na modelu 3D to przekrój uproszczony wg Petelskiego 2008 [P], ryc. 3. Rycina biegnie inną linią (Słupia – jez. Obrowo – Chosnica, na południe od cięcia), więc jej warstwy przenieśliśmy poglądowo: krawędzie i dno kopalnej doliny z ryciny położyliśmy pod najgłębszymi miejscami jeziora (jak „drugie dno” pod modelem), wysokości warstw zostały jak na rycinie. Nie jest to odczyt otworów wiertniczych. Ściana ma przewyższenie 5× – jak cały model. Wiek podajemy w latach radiowęglowych (BP), bez kalibracji — „ok. X tys. lat temu”. Artykuł [FM] mówi o wyspie „położonej koło Łupawska” bez współrzędnych: niewielkiej, niskiej (na rycinie ok. 0,5 m nad wodą). To nasza wyspa nr 5, Wyspa z ogonem (0,5 m nad wodą). Linia cięcia jest przybliżona: biegnie przez wyspę 5 na zachód-północny zachód, a skalę ryciny dopasowaliśmy do szerokości wyspy. Zachodni brzeg z ryciny wypada przez to w jeziorze, gdzie dno leży kilka metrów pod lustrem (na rycinie ok. 1 m) – prawdziwy brzeg jest ok. 0,7 km od wyspy. Daty pochodzą z otworów przy wysepce, większość z dna obok niej.</p>`;
+      <details class="skad"><summary>Skąd to wiemy?</summary><p class="uwaga">Ściana cięcia na modelu 3D to przekrój uproszczony wg Petelskiego 2008 [P], ryc. 3. Rycina biegnie inną linią (Słupia – jez. Obrowo – Chosnica, na południe od cięcia), więc jej warstwy przenieśliśmy poglądowo: krawędzie i dno kopalnej doliny z ryciny położyliśmy pod najgłębszymi miejscami jeziora (jak „drugie dno” pod modelem), wysokości warstw zostały jak na rycinie. Nie jest to odczyt otworów wiertniczych. Ściana ma przewyższenie 5× – jak cały model. Wiek podajemy w latach radiowęglowych (BP), bez kalibracji — „ok. X tys. lat temu”. Artykuł [FM] mówi o wyspie „położonej koło Łupawska” bez współrzędnych: niewielkiej, niskiej (na rycinie ok. 0,5 m nad wodą). To nasza wyspa nr 5, Wyspa z ogonem (0,5 m nad wodą). Linia cięcia jest przybliżona: biegnie przez wyspę 5 na zachód-północny zachód, a skalę ryciny dopasowaliśmy do szerokości wyspy. Zachodni brzeg z ryciny wypada przez to w jeziorze, gdzie dno leży kilka metrów pod lustrem (na rycinie ok. 1 m) – prawdziwy brzeg jest ok. 0,7 km od wyspy. Daty pochodzą z otworów przy wysepce, większość z dna obok niej.</p></details>`;
     { const bp = elPrz.querySelector('.powieksz'), dl = document.getElementById('lupa-blok');      // powiększenie blokdiagramu (okno dialogowe; Esc i przycisk zamykają)
       if (bp && dl && dl.showModal) bp.onclick = () => { dl.showModal(); }; else if (bp) bp.onclick = () => { window.open('img/blokdiagram.png', '_blank', 'noopener'); }; }
     const swiec = i => { elPrz.querySelectorAll('.daty li').forEach(l => l.classList.toggle('swieci', l.dataset.i === String(i))); const l = elPrz.querySelector('.daty li[data-i="' + i + '"]'); if (l) l.scrollIntoView({block: 'nearest', behavior: spokojnie ? 'auto' : 'smooth'}); };
@@ -1938,10 +2078,7 @@ button{font:inherit;color:inherit}
   }
   // Wejście z kodu QR (recenzja C1): sterowanie ma być widoczne. Na telefonie mapa (model) jest przyklejona u góry i zasłania treść, więc przewijamy tak,
   // żeby wskazany element stanął tuż pod nią; na szerokim ekranie – u góry kolumny treści.
-  function przewinPod(el, zapas = 8) {
-    if (!el) return; const ramka = document.querySelector('.mapa-ramka'), u = matchMedia('(min-width: 900px)').matches ? 0 : ramka.getBoundingClientRect().height;
-    const y = el.getBoundingClientRect().top + scrollY - u - zapas; scrollTo({top: Math.max(0, y), behavior: 'auto'});
-  }
+  function przewinPod(el, zapas = 8) { przewinTresc(el, zapas); }      // telefon: tuż pod głową arkusza (pokaż sterowanie w stanie zwiniętym)
   const poKlatce = () => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)));
   // parametr w adresie pod kody QR z tablicy: #glebiny, #glebiny?epoka=108 (poziom z ryc. 4 albo klucz epoki), #glebiny?epoka=lod (prolog lodowy), #glebiny?lat=7400, #glebiny?przekroj
   async function zAdresu() {
@@ -1950,7 +2087,7 @@ button{font:inherit;color:inherit}
     if (prz) { await widok3D(true); if (tryb === 'glebiny' && S3) await tnij(true, {bezAdresu: !!(ep || lat)}); await poKlatce(); if (tryb === 'glebiny') przewinPod(ciecieWl ? elPrz : bTnij, ciecieWl ? 56 : 8); }
     if (!(await EPp) || (!ep && !lat)) return;
     await widok3D(true); if (tryb !== 'glebiny' || !S3) return;
-    if (ep === 'lod') { await poKlatce(); przewinPod(document.getElementById('prolog')); prologStart(1, {auto: true}); return; }      // #glebiny?epoka=lod – prolog lodowy od kroku 1
+    if (ep === 'lod') { await poKlatce(); przewinPod(telefon.matches ? document.querySelector('#prolog .guziki') : document.getElementById('prolog')); prologStart(1, {auto: true}); return; }      // #glebiny?epoka=lod – prolog lodowy od kroku 1
     if (!prz) { await poKlatce(); przewinPod(elEpoki); }
     if (ep) { const v = parseFloat(ep.replace(',', '.')), i = SCENY.findIndex(s => s.klucz === ep || Math.abs(s.poziom - v) < 0.05); if (i >= 0) { grajStop(); if (prz) { podroz = null; anim = null; lot = null; ustawCzas(SCENY[i].lat, SCENY[i].poziom, i); ustawAdres(SCENY[i].poziom); } else idzDoSceny(i); } }
     else if (!isNaN(parseFloat(lat))) { czasRecznie(parseFloat(lat)); S3.O.ruszona = true; }
@@ -1999,11 +2136,18 @@ button{font:inherit;color:inherit}
     b.querySelector('.srodek').appendChild(metryka(w));
     karty.appendChild(b);
   });
+  let wyspaNr = 0;
   function wybierzWyspe(nr, przewin) {
     Object.entries(obrysy).forEach(([k, o]) => k == nr ? o.addTo(mapa) : o.remove());
     karty.querySelectorAll('.wyspa').forEach(k => k.classList.toggle('teraz', k.dataset.nr == nr));
-    plyn(W(nr).okno); if (przewin) karty.querySelector('[data-nr="' + nr + '"]').scrollIntoView({block: 'nearest', behavior: 'smooth'});
+    const k = karty.querySelector('[data-nr="' + nr + '"]');
+    plyn(W(nr).okno); if (przewin) { if (telefon.matches) przewinTresc(k, 8, true); else k.scrollIntoView({block: 'nearest', behavior: 'smooth'}); }
+    wyspaNr = nr; const w = W(nr); document.getElementById('wyspa-etap').textContent = 'wyspa ' + nr + ' z ' + D.wyspy.length;
+    document.getElementById('wyspa-tyt').textContent = w.nazwa || 'wyspa'; document.getElementById('wyspa-wym').textContent = k.querySelector('.wym').textContent;
   }
+  const kolejWysp = D.wyspy.map(w => w.nr).sort((a, b) => a - b);
+  const wyspaKrok = d => { const i = kolejWysp.indexOf(wyspaNr), n = i < 0 ? (d > 0 ? 0 : kolejWysp.length - 1) : (i + d + kolejWysp.length) % kolejWysp.length; wybierzWyspe(kolejWysp[n], true); };
+  document.getElementById('wyspa-wstecz').onclick = () => wyspaKrok(-1); document.getElementById('wyspa-dalej').onclick = () => wyspaKrok(1);
 
   // --- przełączanie trybów ---
   const POD = {rejs: 'osiem wysp, ' + M.toni_wszystkie + ' tonie rybackie (' + M.toni + ' ze znanymi nazwami), jedno jezioro do opłynięcia kajakiem', glebiny: 'co kryje dno: głębiny, górki i tonie rybackie', wyspy: 'osiem wysp liczonych od mostu'};
@@ -2019,11 +2163,31 @@ button{font:inherit;color:inherit}
     if (t !== 'wyspy') Object.values(obrysy).forEach(o => o.remove());
     rejsTryb(t === 'rejs');
     ruszanie(t !== 'rejs'); biezacy = -1; mapa.flyToBounds(jezioro, {duration: 0.8});
-    document.querySelector('.tresc').scrollIntoView({block: 'nearest'});
+    glowaArk.querySelectorAll('[data-dla]').forEach(e => { e.hidden = e.dataset.dla !== t; });
+    if (telefon.matches) { ustawArkusz(false); arkusz.scrollTop = 0; if (t === 'glebiny') requestAnimationFrame(() => { if (tryb === 'glebiny' && arkusz.scrollTop === 0) przewinTresc(elEpoki); }); }      // Głębiny: w zwiniętym arkuszu od razu epoki
+    else document.querySelector('.tresc').scrollIntoView({block: 'nearest'});
+    zakladkaSpy();
   }
-  document.querySelectorAll('.tryby button').forEach(b => b.onclick = () => {
-    if (b.dataset.adres) { if (location.hash === b.dataset.adres) zAdresu(); else location.hash = b.dataset.adres; return; }      // skrót: przekrój / zlodowacenie przez adres (hashchange → zAdresu)
-    ustawTryb(b.dataset.tryb);
+  document.querySelectorAll('.tryby button').forEach(b => b.onclick = () => ustawTryb(b.dataset.tryb));
+  // zakładki Głębin (Andrzej 2.12.2026: przekrój i zlodowacenie WEWNĄTRZ Głębin, łatwe do znalezienia na telefonie): przekrój i zlodowacenie
+  // idą przez adres – jak kody QR (hashchange → zAdresu), pozostałe przewijają treść do swojego sterowania
+  const zakladki = glowaArk.querySelector('.zakladki'), CELE_ZAK = [['maszyna', () => document.getElementById('maszyna')], ['zlodowacenie', () => document.getElementById('prolog')], ['maszyna', () => elEpoki],
+    ['dno', () => document.querySelector('.suwak')], ['przekroj', () => document.getElementById('przekroj')], ['tonie', () => document.getElementById('tonie-tyt')]];
+  function zaznaczZakladke(c) { zakladki.querySelectorAll('button').forEach(b => { if (b.dataset.cel === c) { b.setAttribute('aria-current', 'true'); if (telefon.matches) b.scrollIntoView({block: 'nearest', inline: 'nearest'}); } else b.removeAttribute('aria-current'); }); }
+  let zakRaf = 0;
+  function zakladkaSpy() {      // która zakładka odpowiada temu, co jest teraz pod głową arkusza
+    if (tryb !== 'glebiny') return; const lin = glowaArk.getBoundingClientRect().bottom + 40; let c = 'maszyna';
+    CELE_ZAK.forEach(([k, f]) => { const e = f(); if (e && e.offsetParent !== null && e.getBoundingClientRect().top <= lin) c = k; });
+    if (!zakladki.querySelector('[aria-current="true"][data-cel="' + c + '"]')) zaznaczZakladke(c);
+  }
+  const spyPozniej = () => { cancelAnimationFrame(zakRaf); zakRaf = requestAnimationFrame(zakladkaSpy); };
+  arkusz.addEventListener('scroll', spyPozniej, {passive: true}); addEventListener('scroll', spyPozniej, {passive: true});
+  zakladki.querySelectorAll('button').forEach(b => b.onclick = () => {
+    zaznaczZakladke(b.dataset.cel);
+    if (b.dataset.adres) { if (location.hash === b.dataset.adres) zAdresu(); else location.hash = b.dataset.adres; return; }
+    const el = b.dataset.cel === 'maszyna' ? elEpoki : CELE_ZAK.find(q => q[0] === b.dataset.cel)[1]();
+    przewinTresc(el, 8, true);
+    setTimeout(() => { const d = el.getBoundingClientRect().top - glowaArk.getBoundingClientRect().bottom; if (Math.abs(d - 8) > 24) przewinTresc(el, 8); }, 900);      // treść nad celem mogła urosnąć w trakcie (opis sceny, prolog)
   });
   ruszanie(false);
   zAdresu(); addEventListener('hashchange', zAdresu);

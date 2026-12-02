@@ -1,0 +1,513 @@
+{
+ "dzis": 112.7,
+ "lustro_modelu": 112.93,
+ "epoki": [
+  {
+   "klucz": "vistulian",
+   "poziom": 116.0,
+   "roznica": 3.3,
+   "nazwa": "Koniec epoki lodowej",
+   "lat": 13000,
+   "lat_napis": "ok. 13 tys. lat temu",
+   "opis": "Koniec epoki lodowej: woda ok. 3,3 m wyżej niż dziś, jezioro większe niż dziś. Nadmiar wody odpływa na północ koło Zawiat, tam gdzie dziś wypływa Łupawa. Na ryc. 4 autorów jezioro łączyło się wtedy z dzisiejszym jeziorem Obrowo; w modelu z dzisiejszego terenu tego połączenia nie widać, bo nasypy i osady powstały później.",
+   "ha": 754.4,
+   "mln_m3": 67.52,
+   "jeziorek": 1
+  },
+  {
+   "klucz": "preboreal",
+   "poziom": 108.0,
+   "roznica": -4.7,
+   "nazwa": "Jezioro bez odpływu",
+   "lat": 10000,
+   "lat_napis": "ok. 10 tys. lat temu",
+   "opis": "Wczesny holocen: lustro ok. 4,7 m niżej niż dziś. Jezioro mniejsze i bez odpływu – w osi rynny jeden węższy zbiornik, w zagłębieniach osobne jeziorka (np. Zawiaty), wśród brył martwego lodu.",
+   "ha": 388.1,
+   "mln_m3": 21.87,
+   "jeziorek": 2
+  },
+  {
+   "klucz": "atlantyk",
+   "poziom": 112.0,
+   "roznica": -0.7,
+   "nazwa": "Powrót wody",
+   "lat": 7400,
+   "lat_napis": "ok. 7,4 tys. lat temu",
+   "opis": "Okres atlantycki: martwy lód wytopiony, woda wraca prawie do dzisiejszego poziomu. Od połowy atlantyku jezioro znów jest przepływowe – Łupawa odpływa na północ.",
+   "ha": 549.3,
+   "mln_m3": 40.72,
+   "jeziorek": 2
+  },
+  {
+   "klucz": "subatlantyk",
+   "poziom": 113.5,
+   "roznica": 0.8,
+   "nazwa": "Wyżej niż dziś",
+   "lat": 1000,
+   "lat_napis": "pod koniec atlantyku i ok. 1–0,5 tys. lat temu",
+   "opis": "Wyżej niż dziś: pod koniec atlantyku i ok. 1–0,5 tys. lat temu lustro stało ok. 0,8 m wyżej niż dziś. Między tymi okresami woda bywała niżej niż dziś (np. ok. 2,5 tys. lat temu).",
+   "ha": 652.2,
+   "mln_m3": 49.64,
+   "jeziorek": 1
+  },
+  {
+   "klucz": "dzis",
+   "poziom": 112.7,
+   "roznica": 0.0,
+   "nazwa": "Dziś",
+   "lat": 0,
+   "lat_napis": "dziś",
+   "opis": "Dziś: lustro 112,7 m n.p.m. Prace regulacyjne w XX w. przyczyniły się do obniżenia lustra (szacunek autorów: do ok. 1 m; udziału przyczyn naturalnych nie da się oddzielić).",
+   "ha": 575.4,
+   "mln_m3": 44.66,
+   "jeziorek": 1
+  }
+ ],
+ "krzywa": [
+  [
+   13000,
+   116.87
+  ],
+  [
+   12750,
+   116.83
+  ],
+  [
+   12500,
+   116.49
+  ],
+  [
+   12250,
+   115.9
+  ],
+  [
+   12000,
+   114.57
+  ],
+  [
+   11750,
+   112.9
+  ],
+  [
+   11500,
+   111.7
+  ],
+  [
+   11250,
+   110.77
+  ],
+  [
+   11000,
+   109.89
+  ],
+  [
+   10750,
+   109.14
+  ],
+  [
+   10500,
+   108.52
+  ],
+  [
+   10250,
+   107.94
+  ],
+  [
+   10000,
+   107.67
+  ],
+  [
+   9750,
+   107.5
+  ],
+  [
+   9500,
+   107.58
+  ],
+  [
+   9250,
+   107.76
+  ],
+  [
+   9000,
+   108.31
+  ],
+  [
+   8750,
+   108.77
+  ],
+  [
+   8500,
+   109.18
+  ],
+  [
+   8250,
+   109.78
+  ],
+  [
+   8000,
+   110.46
+  ],
+  [
+   7750,
+   111.17
+  ],
+  [
+   7500,
+   111.73
+  ],
+  [
+   7250,
+   112.01
+  ],
+  [
+   7000,
+   112.43
+  ],
+  [
+   6750,
+   112.55
+  ],
+  [
+   6500,
+   112.96
+  ],
+  [
+   6250,
+   112.97
+  ],
+  [
+   6000,
+   112.42
+  ],
+  [
+   5750,
+   112.06
+  ],
+  [
+   5500,
+   112.05
+  ],
+  [
+   5250,
+   112.51
+  ],
+  [
+   5000,
+   112.55
+  ],
+  [
+   4750,
+   112.34
+  ],
+  [
+   4500,
+   112.1
+  ],
+  [
+   4250,
+   111.79
+  ],
+  [
+   4000,
+   111.82
+  ],
+  [
+   3750,
+   112.0
+  ],
+  [
+   3500,
+   111.97
+  ],
+  [
+   3250,
+   111.91
+  ],
+  [
+   3000,
+   111.7
+  ],
+  [
+   2750,
+   111.62
+  ],
+  [
+   2500,
+   111.54
+  ],
+  [
+   2250,
+   111.91
+  ],
+  [
+   2000,
+   112.28
+  ],
+  [
+   1750,
+   112.78
+  ],
+  [
+   1500,
+   113.04
+  ],
+  [
+   1250,
+   113.12
+  ],
+  [
+   1000,
+   112.54
+  ],
+  [
+   750,
+   112.51
+  ],
+  [
+   500,
+   112.94
+  ],
+  [
+   250,
+   112.92
+  ],
+  [
+   0,
+   112.7
+  ]
+ ],
+ "tabela": [
+  [
+   107.5,
+   368.5,
+   19.98,
+   2
+  ],
+  [
+   107.75,
+   377.5,
+   20.91,
+   2
+  ],
+  [
+   108.0,
+   388.1,
+   21.87,
+   2
+  ],
+  [
+   108.25,
+   400.6,
+   22.85,
+   2
+  ],
+  [
+   108.5,
+   411.6,
+   23.87,
+   2
+  ],
+  [
+   108.75,
+   421.8,
+   24.91,
+   2
+  ],
+  [
+   109.0,
+   431.5,
+   25.98,
+   2
+  ],
+  [
+   109.25,
+   440.9,
+   27.07,
+   2
+  ],
+  [
+   109.5,
+   450.6,
+   28.18,
+   2
+  ],
+  [
+   109.75,
+   460.3,
+   29.32,
+   2
+  ],
+  [
+   110.0,
+   470.4,
+   30.48,
+   2
+  ],
+  [
+   110.25,
+   482.7,
+   31.67,
+   3
+  ],
+  [
+   110.5,
+   493.7,
+   32.89,
+   2
+  ],
+  [
+   110.75,
+   503.4,
+   34.14,
+   2
+  ],
+  [
+   111.0,
+   513.0,
+   35.41,
+   2
+  ],
+  [
+   111.25,
+   522.2,
+   36.7,
+   2
+  ],
+  [
+   111.5,
+   531.1,
+   38.02,
+   2
+  ],
+  [
+   111.75,
+   540.2,
+   39.36,
+   2
+  ],
+  [
+   112.0,
+   549.3,
+   40.72,
+   2
+  ],
+  [
+   112.25,
+   558.4,
+   42.11,
+   2
+  ],
+  [
+   112.5,
+   567.0,
+   43.51,
+   2
+  ],
+  [
+   112.75,
+   576.3,
+   44.95,
+   1
+  ],
+  [
+   113.0,
+   614.7,
+   46.45,
+   1
+  ],
+  [
+   113.25,
+   637.0,
+   48.02,
+   1
+  ],
+  [
+   113.5,
+   652.2,
+   49.64,
+   1
+  ],
+  [
+   113.75,
+   665.1,
+   51.29,
+   1
+  ],
+  [
+   114.0,
+   682.2,
+   53.0,
+   1
+  ],
+  [
+   114.25,
+   691.6,
+   54.72,
+   1
+  ],
+  [
+   114.5,
+   701.0,
+   56.48,
+   1
+  ],
+  [
+   114.75,
+   709.2,
+   58.25,
+   1
+  ],
+  [
+   115.0,
+   716.2,
+   60.04,
+   1
+  ],
+  [
+   115.25,
+   723.5,
+   61.84,
+   1
+  ],
+  [
+   115.5,
+   734.2,
+   63.71,
+   1
+  ],
+  [
+   115.75,
+   747.2,
+   65.65,
+   1
+  ],
+  [
+   116.0,
+   754.4,
+   67.52,
+   1
+  ],
+  [
+   116.25,
+   763.1,
+   69.43,
+   1
+  ],
+  [
+   116.5,
+   774.2,
+   71.37,
+   1
+  ],
+  [
+   116.75,
+   782.9,
+   73.32,
+   1
+  ]
+ ],
+ "krzywa_zrodlo": "krzywa: [FM] ryc. 5, s. 40 – odczyt z wykresu, przybliżony; kółka: poziomy epok z [FM] ryc. 4 (ryciny różnią się miejscami do ok. 1 m)",
+ "zbiorniki_podpis": "liczba zbiorników – nasze obliczenie z dzisiejszego dna (uproszczenie)",
+ "zrodlo": "Florek W., Majewski M. 2008, Landform Analysis 7: 35–42, ryc. 4 (poziomy epok) i ryc. 5 (krzywa odczytana z wykresu, przybliżona); lata = radiowęglowe BP; powierzchnie, objętości i liczba zbiorników – nasze obliczenie z NMT GUGiK 2022 i batymetrii"
+}

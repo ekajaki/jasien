@@ -521,7 +521,7 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
     function lupaKadr(r, c) { const cw = scena.clientWidth, ch = Math.max(1, scena.clientHeight), mpx = 2000 * r * Math.tan(16 * Math.PI / 180) / ch, LU = SC.LU, FX = SC.FX, sSr = SC.sModelu(c), szer = Math.min(340, Math.max(200, cw * 0.7)) * mpx;
       const lo = sSr - cw / 2 * mpx + (cw < 600 ? 74 : 12) * mpx + szer / 2, hi = Math.min(sSr + cw / 2 * mpx - 10 * mpx, SC.sSkali() == null ? 1e9 : SC.sSkali() - 14 * mpx) - szer / 2;
       LU.k = szer / FX; LU.sC = lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, FX / 2)); LU.zB = SC.F1 + Math.min(30, ch * 0.06) * mpx / PRZEW; }
-    const rz = new THREE.Vector3();
+    const rz = new THREE.Vector3(); let lupaEkr = null;      // lupaEkr: prostokąt lupy na ekranie z ostatniej klatki (do testów)
     // Podpisy na modelu (po recenzji C1–C3): zachłanne rozmieszczanie według priorytetu. Podpis, który nachodzi na już postawiony (albo na wstęgę,
     // przyciski czy podpowiedź), znika – numer wyspy najpierw próbuje wersji krótkiej. Podpis wychodzący za kadr: ważne (prio ≤ 1) dosuwamy do krawędzi,
     // pozostałe chowamy. Wymiary podpisu mierzymy raz dla danego tekstu (bez odczytu układu w każdej klatce).
@@ -534,6 +534,7 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
       PRZESZK.forEach(e => { if (!e || e.hidden || !e.getClientRects().length) return; const r = e.getBoundingClientRect(); if (r.width && r.height) zaj.push([r.left - kr.left - 4, r.top - kr.top - 4, r.right - kr.left + 4, r.bottom - kr.top + 4]); });
       let lupaR = null;      // lupa [FM] na ekranie: obce podpisy pod nią znikają, jej własne (tytuł, chorągiewki dat) zostają
       if (CI.wl && SC && SC.mF.visible) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9, ok = true; SC.ROGI.forEach(v => { rz.copy(v).project(kam); if (rz.z >= 1) ok = false; const x = (rz.x + 1) / 2 * w, y = (1 - rz.y) / 2 * h; a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); }); if (ok) lupaR = [[a - 3, b - 3, c + 3, d + 3]]; }
+      lupaEkr = lupaR ? lupaR[0].map(Math.round) : null;
       const kand = [];
       ET.forEach(o => { if (o === pomiar && o.e.hidden) return; o.wid = false;
         if (o.ukryj || (o.dzis && dawne) || (bezWysp && o.pelny) || (!o.ciecie && odcieta(o.v))) return;
@@ -543,7 +544,8 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
       // wyspa niższa niż bieżące lustro (sceny 113,5 m i 116 m; poziom < 0 = woda wyżej niż dziś): sam numer z dopiskiem „pod wodą”, przyciemniony; pod lodem (prolog) wody nie ma
       kand.forEach(o => { o.zal = o.wys != null && !bezLasu && -K.poziom() > o.wys + 0.02; const warianty = o.pelny ? (o.zal ? [o.krotki + ' · pod wodą'] : daleko ? [o.krotki] : [o.pelny, o.krotki]) : [o.e.textContent];
         for (const t of warianty) { const [ww, hh] = wymiar(o, t); let x0 = o.lewo ? o.x + 9 : o.wlewo ? o.x + (o.pod ? 5 : -7) - ww : o.x - ww / 2, y0 = o.lewo ? o.y - hh / 2 : o.pod ? o.y : o.wlewo ? o.y - hh / 2 : o.y - 1.3 * hh;      // wlewo: chorągiewka daty – podpis po lewej stronie nóżki (pod: pod kotwicą)
-          if (x0 < 2 || y0 < 2 || x0 + ww > w - 2 || y0 + hh > h - 2) { if (o.prio > 1 && !o.geo) continue; x0 = Math.min(w - 2 - ww, Math.max(2, x0)); y0 = Math.min(h - 2 - hh, Math.max(2, y0)); }
+          const mg = o.lupa || o.geo ? 8 : 2;      // podpisy przekroju i lupy: co najmniej 8 px od krawędzi ekranu
+          if (x0 < mg || y0 < 2 || x0 + ww > w - mg || y0 + hh > h - 2) { if (o.prio > 1 && !o.geo) continue; x0 = Math.min(w - mg - ww, Math.max(mg, x0)); y0 = Math.min(h - 2 - hh, Math.max(2, y0)); }
           const r = [x0, y0, x0 + ww, y0 + hh]; if (o.prio > 0 && (zachodzi(r, zaj) || (lupaR && !o.lupa && zachodzi(r, lupaR)))) continue;
           zaj.push(r); o.wid = true; o.tx = t; o.x0 = x0; o.y0 = y0; break; } });
       ET.forEach(o => { if (o === pomiar && o.e.hidden) return; if (!o.wid) { if (o.e.style.display !== 'none') o.e.style.display = 'none'; return; }
@@ -591,5 +593,5 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
     const animuje = () => CI.wl && !spokojnie && performance.now() - CI.t0 < 2000;
     // zwolnij(): po utracie kontekstu WebGL strona buduje model od nowa na nowym płótnie (A15) – stary renderer oddaje zasoby
     const zwolnij = () => { try { obsRozm.disconnect(); clearTimeout(pomiar.t); ren.dispose(); } catch (e) {} };
-    return {U, O, rysuj, rozmiar, epoka, pod, ciecie, ciecieKlatka, kameraCiecia, zdjecie, dopasuj, kadr, animuje, zwolnij, LOD_GORA: LOD_DOL + LOD_WYS, LOD_DOL, przekroje: !!PR};
+    return {U, O, rysuj, rozmiar, epoka, pod, ciecie, ciecieKlatka, kameraCiecia, zdjecie, dopasuj, kadr, animuje, zwolnij, LOD_GORA: LOD_DOL + LOD_WYS, LOD_DOL, przekroje: !!PR, lupaEkran: () => lupaEkr};
 };

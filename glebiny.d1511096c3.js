@@ -160,7 +160,7 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
       return {x: cx, z: cz, r};
     }
     const dopasuj = (cx, cz, th, ph, gora, dol) => kadr(th, ph, gora, dol).r;      // zgodność wywołań: sama odległość
-    function rozmiar() { const w = scena.clientWidth, h = scena.clientHeight; if (!w || !h) return; ren.setSize(w, h, false); kam.aspect = w / h; kam.updateProjectionMatrix(); const k = kadr(0.42, 0.98); O.rBaz = k.r; if (!O.ruszona) { O.r = k.r; O.cel.set(k.x, 0, k.z); } }
+    function rozmiar() { const w = scena.clientWidth, h = scena.clientHeight; if (!w || !h) return; ren.setSize(w, h, false); kam.aspect = w / h; kam.updateProjectionMatrix(); const k = kadr(0.42, 0.98); O.rBaz = k.r; if (!O.ruszona) { O.r = k.r; O.cel.set(k.x, 0, k.z); } if (CI.wl && SC && CI.kadr) lupaKadr(CI.kadr[0], CI.kadr[1]); }
     // podpisy na modelu: wyspy, najgłębsze miejsca, wrak, przystań
     const ET = [];
     // prio: 0 pomiar, 1 podpisy przekroju i „pod dnem”, 2 numery wysp, 3 odpływ i lód, 4 wrak i przystań, 5 głębokości. Przy kolizji (recenzja C2)
@@ -320,7 +320,7 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
       etDno.ukryj = etStrop.ukryj = !mDno || p < 0.3 || CI.wl;
       // pod dnem (bez cięcia): w półprzezroczystym modelu stoi ta sama ściana z warstwami [P] na linii przekroju – te same barwy i podpisy co po „Przetnij jezioro”
       if (CI.wl) uCD.value.copy(U.uCiecie.value); else uCD.value.w = 0;
-      if (!CI.wl) { const g = p > 0.3 && !!PR; if (g) budujCiecie(); if (g && SC) uCD.value.set(SC.nx, SC.nz, SC.d0, 1); if (SC) { SC.mS.visible = g; SC.mF.visible = false; SC.GEO.concat(SC.SKALA).forEach(o => { o.ukryj = !g || !!o.lewo || !!o.brak; });
+      if (!CI.wl) { const g = p > 0.3 && !!PR; if (g) budujCiecie(); if (g && SC) uCD.value.set(SC.nx, SC.nz, SC.d0, 1); if (SC) { SC.mS.visible = g; SC.mF.visible = SC.mK.visible = false; SC.GEO.concat(SC.SKALA).forEach(o => { o.ukryj = !g || !!o.lewo || !!o.brak; });
         if (g) { const L = LUSTRO - poz; if (SC.ostL() == null || Math.abs(SC.ostL() - L) > 0.08) { SC.ustawL(L); SC.rysujSciane(L); } } } }
       lasWoda(poz, tr || bezLasu);      // pod lodem (prolog) i pod dnem bez lasu; przy wodzie wyższej niż dziś bez drzew na zalanym gruncie
     }
@@ -329,8 +329,8 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
     // i patrzymy z SW na NE – zachód (zachodni koniec przekroju) wypada po lewej, tak jak na blokdiagramie tablicy i w przekładańcu pod modelem.
     // Dowolnego cięcia celowo nie ma (plan R-460: poza dwoma przekrojami brak danych).
     const PRZEW_FM = PR && PR.lupawsko.skala_pozioma && PR.lupawsko.skala_pozioma.przewyzszenie || 12;      // przewyższenie ryciny = przewyższenie szuflady
-    const etFM = dodaj('przekrój [FM] ryc. 2 · przewyższenie ok. ' + Math.round(PRZEW_FM) + '×', new THREE.Vector3(), 'geo', 1), etDaty = [];
-    etFM.ukryj = true; etFM.ciecie = true;
+    const etFM = dodaj('pod lupą: [FM] ryc. 2 · przewyższenie ok. ' + Math.round(PRZEW_FM) + '×', new THREE.Vector3(), 'geo', 0.9), etDaty = [];
+    etFM.ukryj = true; etFM.ciecie = true; etFM.lupa = true;
     let SC = null;
     function budujCiecie() {
       if (SC || !PR) return SC; const LP = PR.lupawsko, [A, B] = LP.linia_pl1992.wspolrzedne, dl = Math.hypot(B[0] - A[0], B[1] - A[1]), uE = (B[0] - A[0]) / dl, uN = (B[1] - A[1]) / dl;
@@ -394,7 +394,7 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
       function rysujSciane(L) {      // ściana cięcia: warstwy [P] i [FM] (obraz stały) + woda do bieżącego lustra + podziałka wysokości
         cx.clearRect(0, 0, W, H); cx.drawImage(baza, 0, 0);
         KOLUMNY.forEach(([zT, , zF], i) => { const dol = Math.max(zT, zF == null ? -1e9 : zF); if (dol < L) { cx.fillStyle = KOL.W; cx.fillRect(i, Y(L), 1.2, Y(dol) - Y(L)); cx.fillStyle = '#1f5f99'; cx.fillRect(i, Y(L) - 2 * fW, 1.2, 4 * fW); } });
-        cx.setLineDash([10 * fW, 8 * fW]); cx.lineWidth = 3 * fW; cx.strokeStyle = 'rgba(200,80,30,.9)'; [0, LP.zakres_x[1]].forEach(x => { cx.beginPath(); cx.moveTo(X(x), Y(118.5)); cx.lineTo(X(x), Y(108)); cx.stroke(); }); cx.setLineDash([]);
+        cx.lineWidth = 7 * fW; cx.strokeStyle = '#c8501e'; cx.strokeRect(X(0), Y(F1), X(LP.zakres_x[1]) - X(0), Y(F0) - Y(F1));      // ramka: ten wycinek ściany pokazuje lupa
         if (sSkala != null) { const ix = X(sSkala);      // podziałka: listwa 0–160 m n.p.m., kreski co 10 m, dłuższe co 50 m (napisy – podpisy HTML obok)
           cx.fillStyle = 'rgba(255,255,255,.95)'; cx.fillRect(ix - 7 * fW, Y(160), 14 * fW, Y(Z0 + 2) - Y(160)); cx.fillStyle = '#14283f'; cx.fillRect(ix - 1.5 * fW, Y(160), 3 * fW, Y(0) - Y(160));
           for (let z = 0; z <= 160; z += 10) { const g = z % 50 === 0, d = (g ? 22 : 11) * fW; cx.fillRect(ix - d, Y(z) - (g ? 2.5 : 1.5) * fW, 2 * d, (g ? 5 : 3) * fW); } }
@@ -404,22 +404,51 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
       const kat = Math.atan2(-(-uN), uE);      // oś x płaszczyzny wzdłuż u (w modelu: (uE, −uN)); ścianę i szufladę oglądamy od tyłu (z SW), więc wschód jest po prawej
       const gS = new THREE.PlaneGeometry((s1 - s0) / 1000, (Z1 - Z0) * PRZEW / 1000), mS = new THREE.Mesh(gS, new THREE.MeshBasicMaterial({map: tSc, alphaTest: 0.5, side: THREE.DoubleSide}));
       const pSr = naS((s0 + s1) / 2), cS = naModel(pSr[0], pSr[1], (Z0 + Z1) / 2 - LUSTRO); mS.position.set(cS.x + nx * 0.0006, cS.y, cS.z + nz * 0.0006); mS.rotation.y = kat; mS.visible = false; sc.add(mS);
-      // szuflada: przekrój [FM] ryc. 2 wysuwa się ze ściany ku patrzącemu i rośnie do przewyższenia ryciny (PRZEW_FM, ok. 12×)
-      const F0 = 109.2, F1 = 118.3, FW = 1024, FH = 320, cf = document.createElement('canvas'); cf.width = FW; cf.height = FH; const xf = cf.getContext('2d', {willReadFrequently: true});
-      const XF = x => x / LP.zakres_x[1] * FW, YF = z => (F1 - z) / (F1 - F0) * FH;
+      // LUPA: górne piętro ([FM] ryc. 2) jest na ścianie w skali rzeczywistej – pasek 437 m × 9 m, za mały do czytania. Dlatego nad ścianą stoi jego powiększenie
+      // (przewyższenie ryciny PRZEW_FM, ok. 12×) z niebem i wodą w tle, a od ramki na ścianie prowadzi do niego klin. Do 3.12.2026 była to „szuflada” wielkości
+      // samego wycinka, z białym tłem – po przeniesieniu linii na Wyspę z kutrem wypadła na tle lądu i wyglądała jak błąd (zgłoszenie właściciela).
+      // Położenie i wielkość lupy ustala kameraCiecia() pod bieżący kadr (LU: k – powiększenie poziome, sC – środek wzdłuż linii, zB – spód w m n.p.m.).
+      const F0 = 109.2, F1 = 118.3, FX = LP.zakres_x[1], FW = 1536, FH = Math.round(FW * (F1 - F0) * PRZEW_FM / FX), cf = document.createElement('canvas'); cf.width = FW; cf.height = FH; const xf = cf.getContext('2d', {willReadFrequently: true});
+      const XF = x => x / FX * FW, YF = z => (F1 - z) / (F1 - F0) * FH, LU = {k: 3.6, sC: FX / 2, zB: 140};
       const tF = new THREE.CanvasTexture(cf); tF.minFilter = THREE.LinearFilter; tF.generateMipmaps = false; tF.anisotropy = tSc.anisotropy;
+      const zaokr = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+      // chorągiewki dat: najstarsza i najmłodsza próbka (pozostałe – kropki; opis pod modelem). Młodsza stoi nad wyspą (podpis na niebie, po zachodniej stronie nóżki), starsza wisi pod dolną krawędzią lupy – nie zasłaniają rysunku ani siebie.
+      const FLAGI = [[500, 116.6, false], [9200, F0 - 0.2, true]].map(([w, z, pod]) => ({t: LP.daty.find(q => q.wiek_bp === w && q.gdzie === 'przekrój'), z, pod})).filter(q => q.t);
       function rysujSzuflade(L) {
-        xf.fillStyle = 'rgba(251,250,245,.96)'; xf.fillRect(0, 0, FW, FH);
+        xf.clearRect(0, 0, FW, FH); xf.save(); zaokr(xf, 2, 2, FW - 4, FH - 4, 30); xf.clip();
+        const nb = xf.createLinearGradient(0, 0, 0, FH); nb.addColorStop(0, '#b9d5ea'); nb.addColorStop(1, '#e6f1f7'); xf.fillStyle = nb; xf.fillRect(0, 0, FW, FH);      // niebo jak nad modelem
+        xf.fillStyle = LEG.piasek_glacifluwialny.kolor; xf.beginPath(); xf.moveTo(0, FH); xf.lineTo(0, YF(fmT[0][1])); fmT.forEach(q => xf.lineTo(XF(q[0]), YF(q[1]))); xf.lineTo(FW, YF(fmT[fmT.length - 1][1])); xf.lineTo(FW, FH); xf.closePath(); xf.fill();      // podłoże do spodu lupy
         LP.warstwy.forEach(w => { xf.fillStyle = LEG[w.klucz].kolor; wielokat(xf, w.wielokat, XF, YF); });
-        xf.fillStyle = 'rgba(63,134,194,.85)'; for (let i = 0; i < FW; i++) { const z = fmTer(i / FW * LP.zakres_x[1]); if (z != null && z < L) xf.fillRect(i, YF(L), 1.2, YF(z) - YF(L)); }
-        xf.lineWidth = 3; xf.strokeStyle = '#3a2a1c'; xf.beginPath(); fmT.forEach((q, i) => (i ? xf.lineTo(XF(q[0]), YF(q[1])) : xf.moveTo(XF(q[0]), YF(q[1])))); xf.stroke();
-        LP.lustra.forEach(l => { if (l.poziom < F0) return; xf.strokeStyle = l.poziom > 113 ? '#a0522d' : '#1f5f99'; xf.setLineDash(l.poziom > 113 ? [14, 9] : []); xf.lineWidth = 3; l.odcinki.forEach(([a, b]) => { xf.beginPath(); xf.moveTo(XF(a), YF(l.poziom)); xf.lineTo(XF(b), YF(l.poziom)); xf.stroke(); }); }); xf.setLineDash([]);
-        PR.lupawsko.daty.forEach(t => { if (t.gdzie !== 'przekrój') return; xf.fillStyle = '#c8501e'; xf.strokeStyle = '#fff'; xf.lineWidth = 3; xf.beginPath(); xf.arc(XF(t.x), YF(t.z), 9, 0, 6.283); xf.fill(); xf.stroke(); });
-        xf.strokeStyle = '#c8501e'; xf.lineWidth = 6; xf.strokeRect(3, 3, FW - 6, FH - 6); tF.needsUpdate = true;
+        xf.fillStyle = 'rgba(63,134,194,.88)'; for (let i = 0; i < FW; i++) { const z = fmTer(i / FW * FX); if (z != null && z < L) xf.fillRect(i, YF(L), 1.2, YF(z) - YF(L)); }
+        xf.lineWidth = 4; xf.lineJoin = 'round'; xf.strokeStyle = '#3a2a1c'; xf.beginPath(); fmT.forEach((q, i) => (i ? xf.lineTo(XF(q[0]), YF(q[1])) : xf.moveTo(XF(q[0]), YF(q[1])))); xf.stroke();
+        LP.lustra.forEach(l => { if (l.poziom < F0) return; xf.strokeStyle = l.poziom > 113 ? '#a0522d' : '#1f5f99'; xf.setLineDash(l.poziom > 113 ? [16, 11] : []); xf.lineWidth = 4; l.odcinki.forEach(([a, b]) => { xf.beginPath(); xf.moveTo(XF(a), YF(l.poziom)); xf.lineTo(XF(b), YF(l.poziom)); xf.stroke(); }); }); xf.setLineDash([]);
+        FLAGI.forEach(g => { [['#fff', 9], ['#c8501e', 4]].forEach(([k, gr]) => { xf.strokeStyle = k; xf.lineWidth = gr; xf.beginPath(); xf.moveTo(XF(g.t.x), YF(g.t.z)); xf.lineTo(XF(g.t.x), YF(g.z)); xf.stroke(); }); });      // nóżka chorągiewki: od próbki do podpisu
+        LP.daty.forEach(t => { if (t.gdzie !== 'przekrój') return; const gl = FLAGI.some(g => g.t === t); xf.fillStyle = '#c8501e'; xf.strokeStyle = '#fff'; xf.lineWidth = gl ? 4 : 3; xf.beginPath(); xf.arc(XF(t.x), YF(t.z), gl ? 13 : 8, 0, 6.283); xf.fill(); xf.stroke(); });
+        xf.restore(); xf.strokeStyle = '#c8501e'; xf.lineWidth = 8; zaokr(xf, 5, 5, FW - 10, FH - 10, 27); xf.stroke(); tF.needsUpdate = true;
       }
-      const FWm = LP.zakres_x[1] / 1000, FHm = (F1 - F0) * PRZEW / 1000, gF = new THREE.PlaneGeometry(FWm, FHm); gF.translate(0, FHm / 2, 0);
-      const mF = new THREE.Mesh(gF, new THREE.MeshBasicMaterial({map: tF, side: THREE.DoubleSide})), pF = naS(LP.zakres_x[1] / 2), cF = naModel(pF[0], pF[1], F0 - LUSTRO);
-      mF.rotation.y = kat; mF.visible = false; sc.add(mF);
+      const FWm = FX / 1000, FHm = (F1 - F0) * PRZEW / 1000, gF = new THREE.PlaneGeometry(FWm, FHm); gF.translate(0, FHm / 2, 0);
+      const mF = new THREE.Mesh(gF, new THREE.MeshBasicMaterial({map: tF, alphaTest: 0.5, side: THREE.DoubleSide}));
+      mF.rotation.y = kat; mF.visible = false; mF.renderOrder = 21; sc.add(mF);
+      // klin od ramki na ścianie do spodu lupy (półprzezroczysty; rysowany raz na ustawienie lupy)
+      const ck = document.createElement('canvas'); ck.width = 512; ck.height = 128; const xk = ck.getContext('2d'), tK = new THREE.CanvasTexture(ck); tK.minFilter = THREE.LinearFilter; tK.generateMipmaps = false;
+      const gK = new THREE.PlaneGeometry(1, 1); gK.translate(0, 0.5, 0);
+      const mK = new THREE.Mesh(gK, new THREE.MeshBasicMaterial({map: tK, transparent: true, depthWrite: false, side: THREE.DoubleSide})); mK.rotation.y = kat; mK.visible = false; mK.renderOrder = 20; sc.add(mK);
+      let klinKlucz = '';
+      const yM = z => (z - LUSTRO) * PRZEW / 1000, ROGI = [0, 1, 2, 3].map(() => new THREE.Vector3());
+      function ustawLupe(f) {      // f = 0: lupa leży na swoim wycinku ściany (skala rzeczywista); f = 1: stoi powiększona nad ścianą
+        const sx = 1 + (LU.k - 1) * f, sy = 1 + (LU.k * PRZEW_FM / PRZEW - 1) * f, sC = FX / 2 + (LU.sC - FX / 2) * f, zB = F0 + (LU.zB - F0) * f, p2 = naS(sC), v = naModel(p2[0], p2[1], 0), od = 0.006;
+        mF.position.set(v.x + nx * od, yM(zB), v.z + nz * od); mF.scale.set(sx, sy, 1);
+        const wys = yM(zB) - yM(F1), u0 = 0.5 + (0 - sC) / (FX * sx), u1 = 0.5 + (FX - sC) / (FX * sx); mK.visible = f >= 1 && wys > 0.002;
+        if (mK.visible) { mK.position.set(v.x + nx * (od - 0.001), yM(F1), v.z + nz * (od - 0.001)); mK.scale.set(FWm * sx, wys, 1);
+          const kl = [u0, u1, wys / (FWm * sx)].map(q => q.toFixed(4)).join(); if (kl !== klinKlucz) { klinKlucz = kl; 
+            xk.clearRect(0, 0, 512, 128); xk.beginPath(); xk.moveTo(4, 0); xk.lineTo(508, 0); xk.lineTo(u1 * 512, 128); xk.lineTo(u0 * 512, 128); xk.closePath(); xk.fillStyle = 'rgba(200,80,30,.16)'; xk.fill();
+            xk.strokeStyle = 'rgba(200,80,30,.95)'; xk.lineWidth = 9; [[4, u0], [508, u1]].forEach(([a, b]) => { xk.beginPath(); xk.moveTo(a, 0); xk.lineTo(b * 512, 128); xk.stroke(); }); tK.needsUpdate = true; } }
+        const hw = FWm * sx / 2, ux = Math.cos(kat), uz = -Math.sin(kat), y1 = mF.position.y + FHm * sy;      // rogi lupy w scenie – dla układacza podpisów
+        ROGI.forEach((r, i) => r.set(mF.position.x + (i % 2 ? hw : -hw) * ux, i < 2 ? mF.position.y : y1, mF.position.z + (i % 2 ? hw : -hw) * uz));
+        return {sx, sy, sC, zB};
+      }
+      // punkt lupy w scenie: x [m wzdłuż ryciny], z [m n.p.m. wg osi ryciny]
+      const naLupie = (st, x, z, cel) => { const p2 = naS(st.sC + (x - FX / 2) * st.sx), v = naModel(p2[0], p2[1], 0); return cel.set(v.x + nx * 0.009, yM(st.zB) + (z - F0) * PRZEW / 1000 * st.sy, v.z + nz * 0.009); };
       // podpisy warstw na ścianie – HTML nad modelem (teksturę oglądamy od tyłu, napis w niej byłby lustrzany); krótkie, kolizje rozstrzyga podpisy()
       const sMin = sM, naSc = (s, z) => { const p2 = naS(s), v = naModel(p2[0], p2[1], z - LUSTRO); return v.set(v.x + nx * 0.004, v.y, v.z + nz * 0.004); };
       const plat = (k, iA, iB, pref) => {      // najgrubszy w pionie płat warstwy k między kolumnami iA–iB (bliższe pref ważniejsze) → [s, z środka płata]
@@ -441,39 +470,38 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
       kotwice(sE - 200, sZ + 200);
       const SKALA = [0, 50, 100, 150].map(z => { const o = dodaj(z ? z + ' m' : '0 m n.p.m.', new THREE.Vector3(), 'skala', 1.01); o.ukryj = true; o.ciecie = true; o.geo = true; o.lewo = true; o.z = z; return o; });
       const ustawSkale = s => { sSkala = s; SKALA.forEach(o => o.v.copy(naSc(s, o.z))); ostL = null; };
-      // dwie daty na szufladzie – najstarsza i najmłodsza (pozostałe w opisie pod modelem); dz = podniesienie podpisu nad próbkę [m wg osi ryciny], żeby się nie nakładały
-      [[9200, 0], [500, 2.2]].forEach(([w, dz]) => { const t = PR.lupawsko.daty.find(q => q.wiek_bp === w && q.gdzie === 'przekrój'); if (t) { const o = dodaj('', new THREE.Vector3(), 'data', 1); o.t = t; o.dz = dz; o.ukryj = true; o.ciecie = true; etDaty.push(o); } });
+      FLAGI.forEach(g => { const o = dodaj(dataTekst(g.t), new THREE.Vector3(), 'data', 0.9); o.g = g; o.pod = g.pod; o.wlewo = true; o.lupa = true; o.ukryj = true; o.ciecie = true; etDaty.push(o); });
       const wybierz = (tr, cvs, map) => {      // nazwa warstwy z barwy piksela tekstury (najbliższa barwa z legendy)
         const [px, py] = map(tr.uv), d = cvs.getContext('2d').getImageData(Math.max(0, Math.min(cvs.width - 1, Math.round(px))), Math.max(0, Math.min(cvs.height - 1, Math.round(py))), 1, 1).data;
         if (d[3] < 128) return null; const hx = c => [1, 3, 5].map(i => parseInt(c.substr(i, 2), 16)); let naj = null, dn = 1e9;
         Object.entries(LEG).concat([['_woda', {kolor: KOL.W, nazwa: 'Woda jeziora'}], ['_wodaF', {kolor: '#5795c6', nazwa: 'Woda jeziora'}]]).forEach(([k, v]) => { const c = hx(v.kolor), q = (c[0] - d[0]) ** 2 + (c[1] - d[1]) ** 2 + (c[2] - d[2]) ** 2; if (q < dn) { dn = q; naj = [k, v]; } });
         return dn < 2200 ? naj : null; };
-      SC = {nx, nz, d0, dMax: Math.max(...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => a * MD.szer_m / 2000 * nx + b * MD.wys_m / 2000 * nz)) - d0 + 0.05, mS, mF, cF, cv, rysujSciane, rysujSzuflade,
-            sSr: LP.zakres_x[1] / 2, naS, Z0, Z1, F0, F1, pF: cF, kat, s0, s1, sMin, naSc,
+      SC = {LU, FX, sModelu: v => ((v.x - aM.x) * uE - (v.z - aM.z) * uN) * 1000, sSkali: () => sSkala, ustawLupe, naLupie, ROGI, nx, nz, d0, dMax: Math.max(...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => a * MD.szer_m / 2000 * nx + b * MD.wys_m / 2000 * nz)) - d0 + 0.05, mS, mF, mK, cv, rysujSciane, rysujSzuflade,
+            naS, Z0, Z1, F0, F1, kat, s0, s1, sMin, naSc,
             trafSciana: tr => { const i = Math.min(W - 1, Math.max(0, Math.floor(tr.uv.x * W))), j = Math.min(H - 1, Math.max(0, Math.floor((1 - tr.uv.y) * H))), z = Z0 + tr.uv.y * (Z1 - Z0), [zT, , zF] = KOLUMNY[i], dol = Math.max(zT, zF == null ? -1e9 : zF);
               if (ostL != null && z > dol && z < ostL) return {w: ['woda', {nazwa: 'Woda jeziora', zrodlo: ''}], z};      // woda – do bieżącego lustra
               const k = KW[j * W + i]; return k === 255 ? null : {w: [KL[k], LEG[KL[k]]], z}; },
             GEO, SKALA, ustawSkale, kotwice, sE, sM, sZ,
-            trafSzuflada: tr => { const w = wybierz(tr, cf, uv => [uv.x * FW, (1 - uv.y) * FH]); return w && {w, z: F0 + tr.uv.y * (F1 - F0)}; },
+            trafSzuflada: tr => { const z = F0 + tr.uv.y * (F1 - F0), zT = fmTer(tr.uv.x * FX); if (zT == null || z > zT) return ostL != null && zT != null && z < ostL ? {w: ['woda', {nazwa: 'Woda jeziora', zrodlo: ''}], z} : null;      // nad terenem ryciny: woda albo niebo
+              const w = wybierz(tr, cf, uv => [uv.x * FW, (1 - uv.y) * FH]); return w && {w, z}; },
             ostL: () => ostL, ustawL: L => { ostL = L; }};
       return SC;
     }
     function ciecie(wl) {      // włącz / wyłącz przekrój; zwraca false, gdy brak danych
       if (wl && !budujCiecie()) return false; CI.wl = wl; CI.t0 = performance.now(); CI.koniec = false;
       DO_CIECIA.forEach(m => { m.clippingPlanes = wl ? [CI.plaszcz] : null; m.needsUpdate = true; }); ren.localClippingEnabled = wl;
-      if (SC) { SC.mS.visible = SC.mF.visible = wl; if (wl) SC.ustawL(null); }
+      if (SC) { SC.mS.visible = SC.mF.visible = wl; if (!wl) SC.mK.visible = false; if (wl) SC.ustawL(null); }
       if (!wl) { U.uCiecie.value.w = 0; etFM.ukryj = true; etDaty.forEach(o => { o.ukryj = true; }); if (SC) SC.GEO.concat(SC.SKALA).forEach(o => { o.ukryj = true; }); }
       return true;
     }
     const wF = new THREE.Vector3();
-    function ciecieKlatka(poz) {      // animacja: płaszczyzna przesuwa się od NE do linii przekroju (0,9 s), potem wysuwa się szuflada [FM] (0,9 s); ograniczony ruch = od razu
+    function ciecieKlatka(poz) {      // animacja: płaszczyzna przesuwa się od NE do linii przekroju (0,9 s), potem z ramki na ścianie rośnie lupa [FM] (0,9 s); ograniczony ruch = od razu
       if (!CI.wl || !SC) return; const t = (performance.now() - CI.t0) / 900, p = spokojnie ? 1 : Math.min(1, t), q = spokojnie ? 1 : Math.min(1, Math.max(0, t - 1)), e = p * p * (3 - 2 * p), f = q * q * (3 - 2 * q);
       const d = SC.d0 + (1 - e) * SC.dMax; U.uCiecie.value.set(SC.nx, SC.nz, d, 1); CI.plaszcz.normal.set(-SC.nx, 0, -SC.nz); CI.plaszcz.constant = d; CI.d = d;
       const L = LUSTRO - poz; if (SC.ostL() == null || Math.abs(SC.ostL() - L) > 0.08) { SC.ustawL(L); SC.rysujSciane(L); SC.rysujSzuflade(L); }      // woda na ścianie i w szufladzie = bieżące lustro (maszyna czasu, spuszczanie)
-      const wys = 0.11 * f, skala = 1 + (PRZEW_FM / PRZEW - 1) * f; SC.mF.position.set(SC.pF.x + SC.nx * wys, SC.pF.y, SC.pF.z + SC.nz * wys); SC.mF.scale.set(1, skala, 1); SC.mF.visible = q > 0.02;
-      const naF = (x, z) => { const p2 = SC.naS(x), v = naModel(p2[0], p2[1], 0); return wF.set(v.x + SC.nx * (wys + 0.003), SC.pF.y + (z - SC.F0) * PRZEW / 1000 * skala, v.z + SC.nz * (wys + 0.003)); };
-      etFM.v.copy(naF(SC.sSr, SC.F1 + 0.4)); etFM.ukryj = q < 1; SC.GEO.concat(SC.SKALA).forEach(o => { o.ukryj = p < 1 || !!o.brak; });
-      etDaty.forEach(o => { o.v.copy(naF(o.t.x, o.t.z + o.dz)); o.ukryj = q < 1; const tx = (dataTekst(o.t)); if (o.e.textContent !== tx) o.e.textContent = tx; });
+      const st = SC.ustawLupe(f); SC.mF.visible = q > 0.02;
+      SC.naLupie(st, SC.FX / 2, SC.F1 + 0.35, etFM.v); etFM.ukryj = q < 1; SC.GEO.concat(SC.SKALA).forEach(o => { o.ukryj = p < 1 || !!o.brak; });
+      etDaty.forEach(o => { SC.naLupie(st, o.g.t.x, o.g.z, o.v); o.ukryj = q < 1; });
     }
     const dataTekst = t => { const l = t.wiek_bp; return l < 1000 ? 'ok. ' + l + ' lat temu' : 'ok. ' + (Math.round(l / 100) / 10).toFixed(1).replace('.', ',') + ' tys. lat temu'; };
     const odcieta = v => CI.wl && CI.d != null && v.x * U.uCiecie.value.x + v.z * U.uCiecie.value.y > CI.d;
@@ -483,10 +511,16 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
       const sA = tel ? SC.sM - 250 : SC.sE - 200, sB = Math.max(SC.sZ, LP_X1()) + (tel ? 120 : 250), pol = (sB - sA) / 2000, zc = tel ? 108 : 205;      // cel nad środkiem ściany: ściana w dolnej części kadru, nad nią model (jak blokdiagram)
       const p2 = SC.naS((sA + sB) / 2), c = naModel(p2[0], p2[1], zc - LUSTRO), wysPol = 0.5 * 175 * PRZEW / 1000;
       const r = Math.min(6, Math.max(1.2, Math.max(pol * 1.04 / (tg * w), wysPol * 1.12 / tg)));
-      SC.ustawSkale(sB - (sB - sA) * (tel ? 0.06 : 0.035)); SC.kotwice(sA, sB);      // podziałka m n.p.m. przy lewym brzegu kadru (zachód)
+      SC.ustawSkale(sB - (sB - sA) * (tel ? 0.06 : 0.035)); SC.kotwice(sA, sB);
+      CI.kadr = [r, c]; lupaKadr(r, c);
       return {x: c.x, y: c.y, z: c.z, th: Math.atan2(SC.nx, SC.nz), ph: tel ? 1.3 : 1.24, r};
     }
     const LP_X1 = () => PR.lupawsko.zakres_x[1];
+    // lupa [FM] pod kadr (kamera w odległości r od celu c, patrzy prostopadle na ścianę): ok. 70 % szerokości płótna, najwyżej 340 px; środek nad swoim wycinkiem ściany,
+    // dosunięty tak, by nie wyjść za kadr, na podziałkę ani (telefon) pod słupek przycisków; spód do 30 px nad ścianą (na niskim płótnie mniej – tytuł ma się zmieścić pod wykresem lustra). Wołane przy wejściu w przekrój i po zmianie rozmiaru płótna (pokaz pełnoekranowy).
+    function lupaKadr(r, c) { const cw = scena.clientWidth, ch = Math.max(1, scena.clientHeight), mpx = 2000 * r * Math.tan(16 * Math.PI / 180) / ch, LU = SC.LU, FX = SC.FX, sSr = SC.sModelu(c), szer = Math.min(340, Math.max(200, cw * 0.7)) * mpx;
+      const lo = sSr - cw / 2 * mpx + (cw < 600 ? 74 : 12) * mpx + szer / 2, hi = Math.min(sSr + cw / 2 * mpx - 10 * mpx, SC.sSkali() == null ? 1e9 : SC.sSkali() - 14 * mpx) - szer / 2;
+      LU.k = szer / FX; LU.sC = lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, FX / 2)); LU.zB = SC.F1 + Math.min(30, ch * 0.06) * mpx / PRZEW; }
     const rz = new THREE.Vector3();
     // Podpisy na modelu (po recenzji C1–C3): zachłanne rozmieszczanie według priorytetu. Podpis, który nachodzi na już postawiony (albo na wstęgę,
     // przyciski czy podpowiedź), znika – numer wyspy najpierw próbuje wersji krótkiej. Podpis wychodzący za kadr: ważne (prio ≤ 1) dosuwamy do krawędzi,
@@ -498,6 +532,8 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
       const kr = etyk.getBoundingClientRect(), zaj = [];
       // widoczność przeszkody sprawdzamy przez getClientRects, nie offsetParent: stos przycisków na telefonie jest position:fixed
       PRZESZK.forEach(e => { if (!e || e.hidden || !e.getClientRects().length) return; const r = e.getBoundingClientRect(); if (r.width && r.height) zaj.push([r.left - kr.left - 4, r.top - kr.top - 4, r.right - kr.left + 4, r.bottom - kr.top + 4]); });
+      let lupaR = null;      // lupa [FM] na ekranie: obce podpisy pod nią znikają, jej własne (tytuł, chorągiewki dat) zostają
+      if (CI.wl && SC && SC.mF.visible) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9, ok = true; SC.ROGI.forEach(v => { rz.copy(v).project(kam); if (rz.z >= 1) ok = false; const x = (rz.x + 1) / 2 * w, y = (1 - rz.y) / 2 * h; a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); }); if (ok) lupaR = [[a - 3, b - 3, c + 3, d + 3]]; }
       const kand = [];
       ET.forEach(o => { if (o === pomiar && o.e.hidden) return; o.wid = false;
         if (o.ukryj || (o.dzis && dawne) || (bezWysp && o.pelny) || (!o.ciecie && odcieta(o.v))) return;
@@ -506,9 +542,9 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
       kand.sort((a, b) => a.prio - b.prio);
       // wyspa niższa niż bieżące lustro (sceny 113,5 m i 116 m; poziom < 0 = woda wyżej niż dziś): sam numer z dopiskiem „pod wodą”, przyciemniony; pod lodem (prolog) wody nie ma
       kand.forEach(o => { o.zal = o.wys != null && !bezLasu && -K.poziom() > o.wys + 0.02; const warianty = o.pelny ? (o.zal ? [o.krotki + ' · pod wodą'] : daleko ? [o.krotki] : [o.pelny, o.krotki]) : [o.e.textContent];
-        for (const t of warianty) { const [ww, hh] = wymiar(o, t); let x0 = o.lewo ? o.x + 9 : o.x - ww / 2, y0 = o.lewo ? o.y - hh / 2 : o.y - 1.3 * hh;
+        for (const t of warianty) { const [ww, hh] = wymiar(o, t); let x0 = o.lewo ? o.x + 9 : o.wlewo ? o.x + (o.pod ? 5 : -7) - ww : o.x - ww / 2, y0 = o.lewo ? o.y - hh / 2 : o.pod ? o.y : o.wlewo ? o.y - hh / 2 : o.y - 1.3 * hh;      // wlewo: chorągiewka daty – podpis po lewej stronie nóżki (pod: pod kotwicą)
           if (x0 < 2 || y0 < 2 || x0 + ww > w - 2 || y0 + hh > h - 2) { if (o.prio > 1 && !o.geo) continue; x0 = Math.min(w - 2 - ww, Math.max(2, x0)); y0 = Math.min(h - 2 - hh, Math.max(2, y0)); }
-          const r = [x0, y0, x0 + ww, y0 + hh]; if (o.prio > 0 && zachodzi(r, zaj)) continue;
+          const r = [x0, y0, x0 + ww, y0 + hh]; if (o.prio > 0 && (zachodzi(r, zaj) || (lupaR && !o.lupa && zachodzi(r, lupaR)))) continue;
           zaj.push(r); o.wid = true; o.tx = t; o.x0 = x0; o.y0 = y0; break; } });
       ET.forEach(o => { if (o === pomiar && o.e.hidden) return; if (!o.wid) { if (o.e.style.display !== 'none') o.e.style.display = 'none'; return; }
         if (o.e.textContent !== o.tx) o.e.textContent = o.tx; if (o.e.style.display) o.e.style.display = ''; const op = o.zal ? '0.55' : ''; if (o.e.style.opacity !== op) o.e.style.opacity = op; o.e.style.transform = 'translate(' + o.x0.toFixed(1) + 'px,' + o.y0.toFixed(1) + 'px)'; }); }

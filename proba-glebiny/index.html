@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Głębiny – opowieść (prototyp R-460)</title>
+<!-- R-460 PROTOTYP: „Głębiny jako story” na telefon. Samodzielna próba – nie rusza strona/index.html ani glebiny.js.
+     Dane i zdania czyta z ../../strona/dane/*.json (teksty_epok, epoki, przekroje, jasien) oraz z ../../strona/img/ (model.png, epoki.png, teren.jpg).
+     PRAWDZIWE: zdania (teksty_epok.json i teksty strony), poziomy i krzywa (epoki.json), zalew liczony z danych wysokości modelu, oba przekroje (przekroje.json),
+     tonie, głębie, wyspy (jasien.json). MAKIETA: widok z góry zamiast modelu 3D (docelowo rozdziały sterują modelem z glebiny.js), rysunek lądolodu
+     (uproszczony – w stronie jest pełny, z podziałką), bryły martwego lodu (plama w osi rynny). Opis: status/watki/R-460-glebiny-story.md -->
+<style>
+@font-face{font-family:"Alegreya";src:url(kroje/alegreya.woff2) format("woff2");font-weight:500 800;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(kroje/alegreya-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(kroje/alegreya-sans-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--tlo:#f3f6f4;--karta:#fff;--atrament:#14283f;--tekst2:#4a5d70;--woda:#2f6fa8;--woda-jasna:#dcebf6;--akcent:#bb4a1c;--linia:#cfd9df;--lad:#e3ecdf;
+  --f-tytul:"Alegreya",Georgia,"Times New Roman",serif;--f-tekst:"Alegreya Sans","Segoe UI",system-ui,sans-serif;
+  --gora:env(safe-area-inset-top,0px);--dol:env(safe-area-inset-bottom,0px);--lewo:env(safe-area-inset-left,0px);--prawo:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--tlo);color:var(--atrament);font:400 1rem/1.4 var(--f-tekst);-webkit-text-size-adjust:100%;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ukryty{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- EKRAN KAFELKÓW ---------- */
+#kafle{max-width:34rem;margin:0 auto;padding:calc(10px + var(--gora)) max(16px,var(--prawo)) calc(24px + var(--dol)) max(16px,var(--lewo))}
+#kafle header{display:flex;align-items:baseline;gap:10px;justify-content:space-between}
+#kafle h1{font:800 1.75rem/1.1 var(--f-tytul);margin:6px 0 2px}
+#kafle .wstecz{font-size:.9375rem;color:var(--woda);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+#kafle .lead{margin:0 0 12px;font-size:1.0625rem;color:var(--tekst2)}
+.calosc{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 16px;border:0;border-radius:16px;background:var(--akcent);color:#fff;text-align:left;box-shadow:0 3px 10px rgba(187,74,28,.28)}
+.calosc .ik{flex:none;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:1.1rem;padding-left:3px}
+.calosc b{display:block;font:700 1.125rem/1.2 var(--f-tekst)}
+.calosc span span{display:block;font-size:.9375rem;opacity:.95}
+.stan{display:flex;align-items:center;gap:10px;margin:10px 0 4px;font-size:.9375rem;color:var(--tekst2);min-height:44px}
+.stan .pasek{flex:1;height:6px;border-radius:3px;background:var(--linia);overflow:hidden}
+.stan .pasek i{display:block;height:100%;width:0;background:var(--woda);border-radius:3px;transition:width .4s}
+.stan button{border:0;background:none;color:var(--woda);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 4px;font-size:.9375rem}
+.stan button[hidden]{display:none}
+h2.dzial{font:700 .9375rem/1.2 var(--f-tekst);letter-spacing:.04em;text-transform:uppercase;color:var(--tekst2);margin:14px 0 8px;display:flex;align-items:center;gap:8px}
+h2.dzial::after{content:"";flex:1;height:1px;background:var(--linia)}
+.siatka{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.kafel{position:relative;display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:1px solid var(--linia);border-radius:14px;background:var(--karta);overflow:hidden;text-align:left;box-shadow:0 1px 4px rgba(20,40,63,.08)}
+.kafel:active{transform:scale(.97)}
+.kafel .min{position:relative;display:block;aspect-ratio:4/3;background:var(--lad)}
+.kafel canvas{display:block;width:100%;height:100%}
+.kafel .nr{position:absolute;left:6px;top:6px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:rgba(20,40,63,.82);color:#fff;font:700 .875rem/24px var(--f-tekst);text-align:center}
+.kafel .ok{position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:50%;background:#2e7d4f;color:#fff;font:700 .875rem/24px var(--f-tekst);text-align:center;display:none}
+.kafel.obejrzany .ok{display:block}
+.kafel.obejrzany .min canvas{filter:saturate(.75)}
+.kafel.dalej{border-color:var(--akcent);box-shadow:0 0 0 2px var(--akcent)}
+.kafel .op{display:block;padding:7px 8px 8px;flex:1}
+.kafel b{display:block;font:700 .9375rem/1.15 var(--f-tekst);hyphens:auto;overflow-wrap:anywhere}
+.kafel small{display:block;margin-top:3px;font-size:.875rem;line-height:1.15;color:var(--tekst2)}
+.kafel .czas{display:block;margin-top:4px;font-size:.875rem;color:var(--woda);font-weight:700}
+.sam{display:flex;gap:12px;align-items:center;margin-top:16px;padding:12px 14px;border-radius:16px;background:var(--atrament);color:#fff;text-decoration:none;min-height:72px}
+.sam .ik{flex:none;width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:1.5rem}
+.sam b{display:block;font:700 1.125rem/1.2 var(--f-tekst)}
+.sam span span{display:block;font-size:.9375rem;opacity:.9}
+.sam .str{margin-left:auto;font-size:1.5rem;opacity:.8}
+.nota{margin:14px 0 0;font-size:.875rem;color:var(--tekst2)}
+
+/* ---------- ODTWARZACZ ---------- */
+#odtw{position:fixed;inset:0;z-index:50;background:var(--lad);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;transform-origin:50% 100%}
+#odtw[hidden]{display:none}
+#podklad{position:fixed;inset:0;z-index:49;background:#0d1a28}
+#podklad[hidden]{display:none}
+#kadr{position:absolute;inset:0;will-change:transform}
+#plotno{position:absolute;inset:0;width:100%;height:100%;display:block}
+#gesty{position:absolute;inset:0;z-index:2;touch-action:none}
+#gora{position:absolute;left:0;right:0;top:0;z-index:3;padding:calc(8px + var(--gora)) max(10px,var(--prawo)) 18px max(10px,var(--lewo));background:linear-gradient(rgba(255,255,255,.96) 55%,rgba(255,255,255,0));pointer-events:none}
+#segmenty{display:flex;gap:4px;height:4px}
+#segmenty i{flex:1;border-radius:2px;background:rgba(20,40,63,.2);overflow:hidden}
+#segmenty i b{display:block;height:100%;width:0;background:var(--atrament);border-radius:2px}
+#gora .wiersz{display:flex;align-items:center;gap:8px;margin-top:2px;min-height:44px}
+#gora .ktory{flex:none;padding:2px 9px;border-radius:12px;background:var(--atrament);color:#fff;font:700 .875rem/1.4 var(--f-tekst)}
+#gora .tyt{flex:1;min-width:0;font:700 1.0625rem/1.15 var(--f-tytul);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#zamknij{pointer-events:auto;flex:none;width:44px;height:44px;margin-right:-4px;border:0;border-radius:50%;background:rgba(255,255,255,.9);font-size:1.25rem;line-height:1;box-shadow:0 1px 4px rgba(20,40,63,.2)}
+#pauza{position:absolute;z-index:4;left:50%;top:calc(124px + var(--gora));transform:translateX(-50%);padding:5px 14px;border-radius:16px;background:rgba(20,40,63,.86);color:#fff;font:700 .9375rem/1.3 var(--f-tekst);pointer-events:none;opacity:0;transition:opacity .15s}
+#pauza.wl{opacity:1}
+#dane{position:absolute;z-index:3;left:max(10px,var(--lewo));right:max(10px,var(--prawo));top:calc(60px + var(--gora));height:52px;display:flex;align-items:center;gap:10px;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,.94);border:1px solid var(--linia);pointer-events:none}
+#dane[hidden],#krzywa[hidden]{display:none}
+#krzywa{flex:none;width:122px;font-size:.875rem;line-height:1}
+#krzywa svg{display:block;width:100%;height:30px}
+#krzywa .os{display:flex;justify-content:space-between;color:var(--tekst2);font-size:.875rem;margin-top:1px}
+#odczyt{flex:1;min-width:0}
+#odczyt b{display:block;font:800 1.25rem/1.1 var(--f-tytul);color:var(--woda);white-space:nowrap}
+#odczyt span{display:block;font-size:.875rem;line-height:1.2;color:var(--atrament);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#napis{position:absolute;left:0;right:0;bottom:0;z-index:3;min-height:calc(168px + var(--dol));padding:12px max(16px,var(--prawo)) calc(8px + var(--dol)) max(16px,var(--lewo));background:var(--karta);border-radius:18px 18px 0 0;box-shadow:0 -3px 14px rgba(20,40,63,.16);display:flex;flex-direction:column;pointer-events:none}
+#napis .kicker{margin:0 0 3px;font:700 .875rem/1.2 var(--f-tekst);letter-spacing:.03em;text-transform:uppercase;color:var(--akcent)}
+#napis .zd{margin:0;font:400 1.0625rem/1.33 var(--f-tekst);flex:1}
+#napis .dol{display:flex;align-items:center;gap:8px;margin-top:4px;min-height:44px}
+#napis .podp{flex:1;font-size:.875rem;color:var(--tekst2);line-height:1.2}
+#wiecej{pointer-events:auto;flex:none;min-height:44px;padding:0 16px;border:1px solid var(--linia);border-radius:22px;background:var(--woda-jasna);font:700 1rem/1 var(--f-tekst)}
+/* arkusz „Więcej” */
+#arkusz{position:absolute;inset:0;z-index:6;background:rgba(13,26,40,.45);display:flex;align-items:flex-end;touch-action:none}
+#arkusz[hidden]{display:none}
+#arkusz .karta{width:100%;max-height:82%;display:flex;flex-direction:column;background:var(--karta);border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.3)}
+#arkusz .glowa{flex:none;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 16px;border-bottom:1px solid var(--linia);touch-action:none}
+#arkusz .glowa::before{content:"";position:absolute;left:50%;margin-left:-20px;margin-top:-34px;width:40px;height:4px;border-radius:2px;background:var(--linia)}
+#arkusz h2{flex:1;margin:0;font:700 1.25rem/1.2 var(--f-tytul)}
+#arkusz .glowa button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--woda-jasna);font-size:1.125rem}
+#arkusz .tresc{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:10px max(16px,var(--prawo)) calc(18px + var(--dol)) max(16px,var(--lewo))}
+#arkusz h3{margin:14px 0 2px;font:700 1rem/1.25 var(--f-tekst);color:var(--akcent)}
+#arkusz h3:first-child{margin-top:2px}
+#arkusz p{margin:0 0 6px;font-size:1.0625rem;line-height:1.4}
+#arkusz p.zr{font-size:.9375rem;color:var(--tekst2)}
+#arkusz p.mk{font-size:.9375rem;color:var(--tekst2);border-left:3px solid var(--linia);padding-left:8px;margin-top:12px}
+
+@media (orientation:landscape) and (max-height:500px){
+  #napis{left:auto;top:0;width:38%;min-height:0;border-radius:18px 0 0 18px;padding-top:calc(64px + var(--gora));box-shadow:-3px 0 14px rgba(20,40,63,.16)}
+  #gora{background:linear-gradient(rgba(255,255,255,.96) 55%,rgba(255,255,255,0));z-index:4}
+  #dane{right:calc(38% + 10px)}
+  #pauza{left:31%}
+  #arkusz .karta{max-height:94%}
+  .siatka{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media (min-width:560px){.siatka{gap:12px}}
+@media (prefers-reduced-motion:reduce){.stan .pasek i{transition:none}}
+</style>
+</head>
+<body>
+
+<main id="kafle">
+  <header><h1>Głębiny</h1><a class="wstecz" href="../">‹ mapa jeziora</a></header>
+  <p class="lead">Od lądolodu do dziś – dziewięć krótkich rozdziałów. Dotknij kafla albo obejrzyj wszystko po kolei.</p>
+  <button type="button" class="calosc" id="calosc"><span class="ik" aria-hidden="true">▶</span><span><b>Obejrzyj całość</b><span id="calosc-opis">od zlodowacenia do dziś</span></span></button>
+  <div class="stan"><span id="stan-napis">obejrzane 0 z 9</span><span class="pasek" aria-hidden="true"><i id="stan-pasek"></i></span><button type="button" id="stan-dalej" hidden>Dalej ›</button><button type="button" id="stan-czysc" hidden>Od nowa</button></div>
+  <h2 class="dzial">Opowieść: od lodu do dziś</h2>
+  <ol class="siatka" id="siatka-a"></ol>
+  <h2 class="dzial">Dno dziś i pod dnem</h2>
+  <ol class="siatka" id="siatka-b" start="7"></ol>
+  <a class="sam" id="sam" href="../#glebiny"><span class="ik" aria-hidden="true">🧭</span><span><b>Obejrzyj dno sam</b><span>model 3D do obracania, suwak wody, lista 28 toni</span></span><span class="str" aria-hidden="true">›</span></a>
+  <p class="nota">Prototyp R-460. Rekonstrukcje uproszczone, poglądowe – źródła pod „Więcej” w każdym rozdziale.</p>
+</main>
+
+<div id="podklad" hidden></div>
+<section id="odtw" hidden role="dialog" aria-modal="true" aria-label="Opowieść o Głębinach">
+  <div id="kadr">
+    <canvas id="plotno" role="img" aria-label="Animacja rozdziału"></canvas>
+    <div id="gesty"></div>
+    <div id="gora">
+      <div id="segmenty" aria-hidden="true"></div>
+      <div class="wiersz"><span class="ktory" id="ktory">1/9</span><span class="tyt" id="tyt"></span><button type="button" id="zamknij" aria-label="Zamknij i wróć do rozdziałów">✕</button></div>
+    </div>
+    <div id="dane" hidden><div id="krzywa"><svg viewBox="0 0 140 44" preserveAspectRatio="none" aria-hidden="true"><path id="krz-pole" fill="#dcebf6"/><line id="krz-dzis" x1="0" x2="140" stroke="#8aa0b3" stroke-width=".7" stroke-dasharray="3 2"/><path id="krz-linia" fill="none" stroke="#2f6fa8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><circle id="krz-kropka" r="4" fill="#bb4a1c" stroke="#fff" stroke-width="1.2"/></svg><div class="os"><span>13 tys. lat</span><span>dziś</span></div></div><div id="odczyt"><b id="od-1"></b><span id="od-2"></span></div></div>
+    <div id="pauza" aria-hidden="true">❚❚ pauza</div>
+    <div id="napis">
+      <p class="kicker" id="kicker"></p>
+      <p class="zd" id="zd" aria-live="polite"></p>
+      <div class="dol"><span class="podp" id="podp"></span><button type="button" id="wiecej">Więcej ›</button></div>
+    </div>
+  </div>
+  <button type="button" class="ukryty" id="kl-wstecz">Poprzedni krok</button><button type="button" class="ukryty" id="kl-dalej">Następny krok</button><button type="button" class="ukryty" id="kl-pauza">Pauza albo odtwarzanie</button>
+  <div id="arkusz" hidden><div class="karta" role="document"><div class="glowa"><h2 id="ark-tyt"></h2><button type="button" id="ark-zamknij" aria-label="Zamknij opis">✕</button></div><div class="tresc" id="ark-tresc"></div></div></div>
+</section>
+
+<script>
+(async function () {
+'use strict';
+const BAZA = 's/', KLUCZ = 'jasien-glebiny-story', $ = id => document.getElementById(id);
+const spokojnie = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ss = x => { x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); }, lerp = (a, b, t) => a + (b - a) * t, ogr = (x, a, b) => Math.min(b, Math.max(a, x));
+const fmt = (v, n) => v.toFixed(n).replace('.', ',').replace('-', '−');
+const json = s => fetch(BAZA + s).then(r => { if (!r.ok) throw new Error('nie wczytano ' + s); return r.json(); });
+const obraz = s => new Promise((ok, zle) => { const o = new Image(); o.onload = () => ok(o); o.onerror = () => zle(new Error('nie wczytano ' + s)); o.src = BAZA + s; });
+
+// ---------- DANE ----------
+let TX, EP, PR, D;
+try { [TX, EP, PR, D] = await Promise.all([json('dane/teksty_epok.json'), json('dane/epoki.json'), json('dane/przekroje.json'), json('dane/jasien.json')]); }
+catch (e) { document.querySelector('#kafle .lead').textContent = 'Nie udało się wczytać danych opowieści. Sprawdź połączenie i odśwież stronę.'; return; }
+const MD = D.meta.model, DZIS = EP.dzis;
+const T = k => TX[k].tekst, ZR = k => TX[k].zrodlo;
+// zdania tekstu z danych – bez dopisywania własnych słów; „np.” nie kończy zdania
+const zdania = t => t.replace(/(np|ok)\. /g, '$1.\u0001').split(/([.!?])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ])/).reduce((a, x, i) => { if (i % 2) a[a.length - 1] += x; else a.push(x); return a; }, []).map(z => z.replace(/\.\u0001/g, '. '));
+const zd = (k, a, b) => zdania(T(k)).slice(a, b).join(' ');
+// odwzorowanie PUWG 1992 (GRS80, południk 19°, skala 0,9993) – tonie i wyspy są w danych jako szer./dł. geogr.
+function pl92(lat, lon) { const a = 6378137, f = 1 / 298.257222101, e2 = f * (2 - f), k0 = 0.9993, p = lat * Math.PI / 180, l = lon * Math.PI / 180 - 19 * Math.PI / 180;
+  const ep2 = e2 / (1 - e2), N = a / Math.sqrt(1 - e2 * Math.sin(p) ** 2), Tt = Math.tan(p) ** 2, C = ep2 * Math.cos(p) ** 2, A = l * Math.cos(p);
+  const M = a * ((1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * e2 ** 3 / 256) * p - (3 * e2 / 8 + 3 * e2 * e2 / 32 + 45 * e2 ** 3 / 1024) * Math.sin(2 * p) + (15 * e2 * e2 / 256 + 45 * e2 ** 3 / 1024) * Math.sin(4 * p) - (35 * e2 ** 3 / 3072) * Math.sin(6 * p));
+  return [k0 * N * (A + (1 - Tt + C) * A ** 3 / 6 + (5 - 18 * Tt + Tt * Tt + 72 * C - 58 * ep2) * A ** 5 / 120) + 500000,
+          k0 * (M + N * Math.tan(p) * (A * A / 2 + (5 - Tt + 9 * C + 4 * C * C) * A ** 4 / 24 + (61 - 58 * Tt + Tt * Tt + 600 * C - 330 * ep2) * A ** 6 / 720)) - 5300000]; }
+const naPx = (e, n) => [(e - MD.x0) / MD.krok, (MD.y1 - n) / MD.krok];      // współrzędne → piksel siatki modelu (640 × 1760, krok 5 m)
+const TONIE = D.tonie.map(t => ({n: t.nazwa, p: naPx(...pl92(t.p[0], t.p[1]))})), TONIE_BEZ = D.meta.tonie_bez.map(p => naPx(...pl92(p[0], p[1])));
+const WYSPA3 = naPx(...pl92(...D.wyspy.find(w => w.nr === 3).srodek)), MOST = naPx(409574, 715079), ODP = [naPx(410050, 719180), naPx(410300, 719720)];
+const krzywaW = lat => { const K = EP.krzywa; for (let i = 1; i < K.length; i++) if (lat >= K[i][0]) { const [a, b] = [K[i - 1], K[i]]; return lerp(b[1], a[1], (lat - b[0]) / (a[0] - b[0])); } return K[K.length - 1][1]; };
+const haDla = poz => { const Tb = EP.tabela; if (poz < Tb[0][0] - 0.01 || poz > Tb[Tb.length - 1][0] + 0.01) return null; for (let i = 1; i < Tb.length; i++) if (poz <= Tb[i][0]) return lerp(Tb[i - 1][1], Tb[i][1], ogr((poz - Tb[i - 1][0]) / (Tb[i][0] - Tb[i - 1][0]), 0, 1)); return Tb[Tb.length - 1][1]; };
+
+// ---------- MAPA Z DANYCH WYSOKOŚCI (widok z góry; makieta w miejscu modelu 3D) ----------
+const MAPA = {w: MD.w, h: MD.h, ok: false, L: null, lod: null};
+async function mapaLaduj() {
+  const [mod, epo, ter] = await Promise.all(['img/model.png', 'img/epoki.png', 'img/teren.jpg'].map(obraz)), w = MD.w, h = MD.h, n = w * h;
+  const pl = (o) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(o, 0, 0, w, h); return x.getImageData(0, 0, w, h).data; };
+  const pm = pl(mod), pe = pl(epo), pt = pl(ter), H = new Float32Array(n), typ = new Uint8Array(n), lad = new Uint32Array(n), dno = new Uint32Array(n), lod = new Uint32Array(n);
+  for (let i = 0; i < n; i++) { H[i] = (pm[i * 4] * 256 + pm[i * 4 + 2]) / 100 - MD.przes; typ[i] = (pm[i * 4 + 1] > 127 ? 1 : 0) | (pe[i * 4] > 127 ? 2 : 0); }
+  const rgb = (r, g, b) => (255 << 24) | (ogr(b, 0, 255) << 16) | (ogr(g, 0, 255) << 8) | ogr(r, 0, 255) | 0;
+  const pal = (P, v) => { let i = 1; while (i < P.length - 1 && v > P[i][0]) i++; const a = P[i - 1], b = P[i], t = ogr((v - a[0]) / (b[0] - a[0]), 0, 1); return [lerp(a[1], b[1], t), lerp(a[2], b[2], t), lerp(a[3], b[3], t)]; };
+  const P_DNO = [[0, 236, 224, 186], [6, 219, 197, 150], [14, 190, 160, 112], [22, 150, 120, 86], [30, 108, 86, 66]], P_WODA = [[0, 190, 224, 242], [1.5, 150, 202, 234], [6, 96, 164, 216], [14, 56, 120, 180], [30, 24, 66, 112]];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x, xl = x > 0 ? i - 1 : i, xr = x < w - 1 ? i + 1 : i, yu = y > 0 ? i - w : i, yd = y < h - 1 ? i + w : i;
+    lad[i] = rgb(pt[i * 4], pt[i * 4 + 1], pt[i * 4 + 2]);
+    if (typ[i] & 1) { const gl = -H[i], cien = ogr(1 + 0.11 * ((H[xl] - H[xr]) + (H[yu] - H[yd])), 0.62, 1.28);      // światło z północnego zachodu
+      let [r, g, b] = pal(P_DNO, gl); const iz = Math.floor(gl / 2.5), izo = iz !== Math.floor(-H[xr] / 2.5) || iz !== Math.floor(-H[yd] / 2.5), gr = Math.floor(gl / 10) !== Math.floor(-H[xr] / 10) || Math.floor(gl / 10) !== Math.floor(-H[yd] / 10);
+      const k = cien * (gr ? 0.62 : izo ? 0.84 : 1); dno[i] = rgb(r * k | 0, g * k | 0, b * k | 0);
+      const kl = ogr(0.9 + 0.05 * ((H[xl] - H[xr]) + (H[yu] - H[yd])), 0.8, 1.06); const pr = (x + y) % 7 === 0 ? 0.86 : 1; lod[i] = rgb(244 * kl * pr | 0, 250 * kl * pr | 0, 255 * kl | 0); } }
+  const WL = new Uint32Array(360); for (let j = 0; j < 360; j++) { const [r, g, b] = pal(P_WODA, j / 10); WL[j] = rgb(r | 0, g | 0, b | 0); }
+  const pc = document.createElement('canvas'); pc.width = w; pc.height = h; const px = pc.getContext('2d'), img = px.createImageData(w, h), out = new Uint32Array(img.data.buffer);
+  // dzisiejszy brzeg (do porównań z dawnymi poziomami): osobne, przezroczyste płótno
+  const bc = document.createElement('canvas'); bc.width = w; bc.height = h; { const bx = bc.getContext('2d'), bi = bx.createImageData(w, h), bo = new Uint32Array(bi.data.buffer), kol = rgb(20, 40, 63);
+    for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; if ((typ[i] & 1) && !((typ[i - 1] & 1) && (typ[i + 1] & 1) && (typ[i - w] & 1) && (typ[i + w] & 1))) bo[i] = kol; } bx.putImageData(bi, 0, 0); }
+  Object.assign(MAPA, {H, typ, lad, dno, lod, WL, plotno: pc, px, img, out, brzeg: bc, ok: true});
+}
+function mapaLicz(L, lodGl) {      // L – lustro względem dziś [m]; lodGl – martwy lód tam, gdzie dzisiejsze dno leży głębiej niż lodGl [m] (wizualizacja poglądowa)
+  L = Math.round(L * 50) / 50; lodGl = Math.round(lodGl * 10) / 10; if (MAPA.L === L && MAPA.lod === lodGl) return; MAPA.L = L; MAPA.lod = lodGl;
+  const {H, typ, lad, dno, lod, WL, out} = MAPA, n = out.length;
+  for (let i = 0; i < n; i++) { const t = typ[i]; if (!t) { out[i] = lad[i]; continue; } const h = H[i];
+    if (t & 1) { if (-h > lodGl) out[i] = lod[i]; else if (h < L) { const d = (L - h) * 10 | 0; out[i] = WL[d > 359 ? 359 : d]; } else out[i] = dno[i]; }
+    else if (h < L) { const d = (L - h) * 10 | 0; out[i] = WL[d > 359 ? 359 : d]; } else out[i] = lad[i]; }
+  MAPA.px.putImageData(MAPA.img, 0, 0);
+}
+const KOL = {atr: '#14283f', akc: '#bb4a1c', woda: '#2f6fa8', t2: '#4a5d70'};
+const KROJ = (w, r) => w + ' ' + r + 'px "Alegreya Sans","Segoe UI",system-ui,sans-serif';
+// podpis w pigułce; kot: 'l' | 'p' | 's' (zaczepienie w poziomie), ogr: prostokąt, w którym ma się zmieścić
+function pigulka(c, x, y, tekst, o) { o = o || {}; const a = o.a == null ? 1 : o.a; if (a < 0.03) return; c.save(); c.globalAlpha = a; c.font = KROJ(o.w || 700, o.r || 14); const sz = c.measureText(tekst).width + 14, wys = (o.r || 14) + 9;
+  let x0 = o.kot === 'p' ? x - sz : o.kot === 's' ? x - sz / 2 : x; const G = o.ogr; if (G) { x0 = ogr(x0, G.x + 2, Math.max(G.x + 2, G.x + G.w - sz - 2)); y = ogr(y, G.y + wys / 2 + 2, G.y + G.h - wys / 2 - 2); }
+  c.fillStyle = o.tlo || 'rgba(255,255,255,.93)'; c.strokeStyle = o.obw || 'rgba(20,40,63,.25)'; c.lineWidth = 1; c.beginPath(); c.roundRect(x0, y - wys / 2, sz, wys, wys / 2); c.fill(); c.stroke();
+  c.fillStyle = o.kol || KOL.atr; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText(tekst, x0 + 7, y + 0.5); c.restore(); return {x: x0, y: y - wys / 2, w: sz, h: wys}; }
+function strzalka(c, x0, y0, x1, y1, kol, a, gr) { if (a < 0.03) return; const k = Math.atan2(y1 - y0, x1 - x0), g = gr || 5, d = Math.hypot(x1 - x0, y1 - y0); c.save(); c.globalAlpha = a; c.translate(x0, y0); c.rotate(k);
+  c.beginPath(); c.moveTo(0, -g / 2); c.lineTo(d - g * 2.4, -g / 2); c.lineTo(d - g * 2.4, -g * 1.5); c.lineTo(d, 0); c.lineTo(d - g * 2.4, g * 1.5); c.lineTo(d - g * 2.4, g / 2); c.lineTo(0, g / 2); c.closePath();
+  c.lineJoin = 'round'; c.strokeStyle = '#fff'; c.lineWidth = 3; c.stroke(); c.fillStyle = kol; c.fill(); c.restore(); }
+
+// widoki mapy: prostokąty w pikselach siatki modelu [x0, y0, x1, y1]
+const V = {cale: [22, 12, 606, 1574], polnoc: [300, 0, 640, 470], srodek: [250, 480, 620, 1000], poludnie: [10, 1010, 520, 1580], wyspa3: [WYSPA3[0] - 110, WYSPA3[1] - 120, WYSPA3[0] + 110, WYSPA3[1] + 110], most: [MOST[0] - 95, MOST[1] - 90, MOST[0] + 95, MOST[1] + 90]};
+function rysMapa(c, R, s) {
+  if (!MAPA.ok) { c.fillStyle = KOL.t2; c.font = KROJ(400, 16); c.textAlign = 'center'; c.fillText('Wczytuję mapę dna…', R.x + R.w / 2, R.y + R.h / 2); return; }
+  mapaLicz(s.L, s.lod);
+  const [x0, y0, x1, y1] = s.v, ob = !s.bezObr && R.w > R.h * 1.25, ax = s.ax == null ? 0.5 : s.ax, mx = (x0 + x1) / 2, my = (y0 + y1) / 2;      // ob: ekran poziomy – mapa obrócona o 90°, północ po lewej
+  const k = ob ? Math.min(R.w / (y1 - y0), R.h / (x1 - x0)) : Math.min(R.w / (x1 - x0), R.h / (y1 - y0)), sx = R.x + R.w * (ob ? 0.5 : ax), sy = R.y + R.h / 2;
+  const P = p => (ob ? [sx + (p[1] - my) * k, sy - (p[0] - mx) * k] : [sx + (p[0] - mx) * k, sy + (p[1] - my) * k]), o0 = P([0, 0]);
+  const obraz = (pl, alfa) => { c.save(); c.globalAlpha = alfa; if (ob) c.transform(0, -k, k, 0, o0[0], o0[1]); else c.transform(k, 0, 0, k, o0[0], o0[1]); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(pl, 0, 0); c.restore(); };
+  obraz(MAPA.plotno, 1); if (s.brzeg > 0.02) obraz(MAPA.brzeg, s.brzeg * 0.85);
+  if (ob) pigulka(c, R.x + 8, R.y + R.h - 16, '← północ', {w: 400});
+  const G = s.ekran || R;      // podpisy mogą wyjść poza kadr mapy, ale nie poza ekran
+  if (s.brzegEt > 0.02) pigulka(c, ...P([330, 1370]), 'cienka linia: brzeg dziś', {a: s.brzegEt, w: 400, ogr: G, kot: 's'});
+  if (s.odp > 0.02) { const a = P(ODP[0]), b = P(ODP[1]), d = Math.max(34, Math.hypot(b[0] - a[0], b[1] - a[1])), kt = Math.atan2(b[1] - a[1], b[0] - a[0]); strzalka(c, a[0], a[1], a[0] + Math.cos(kt) * d, a[1] + Math.sin(kt) * d, KOL.akc, s.odp, 6); pigulka(c, a[0] - 8, a[1] + 16, 'odpływ Łupawy · Zawiaty', {a: s.odp, kot: 'p', ogr: G}); }
+  if (s.bezodp > 0.02) pigulka(c, ...P([ODP[0][0], ODP[0][1] + 20]), 'jezioro bez odpływu', {a: s.bezodp, kot: 'p', ogr: G});
+  if (s.lodEt > 0.02 && s.lod < 28) { const q = [[442, 690], [455, 330], [330, 1250]].map(P).find(q => q[0] > R.x + 20 && q[0] < R.x + R.w - 20 && q[1] > R.y + 20 && q[1] < R.y + R.h - 20); if (q) pigulka(c, q[0], q[1], 'martwy lód · poglądowo', {a: s.lodEt, kot: 's', ogr: G, w: 400}); }
+  if (s.zaw > 0.02) pigulka(c, ...P([420, 150]), 'Zawiaty', {a: s.zaw, kot: 'p', ogr: G, w: 400});
+  if (s.glebie > 0.02) MD.glebie.slice(0, 5).forEach((g, i) => { const q = P(naPx(g.xy[0], g.xy[1])); c.save(); c.globalAlpha = s.glebie; c.beginPath(); c.arc(q[0], q[1], 5, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 2.5; c.strokeStyle = KOL.akc; c.stroke(); c.restore();
+    pigulka(c, q[0] + (i % 2 ? -10 : 10), q[1], (i ? '' : 'najgłębiej w modelu: ') + fmt(g.gl, 1) + ' m', {a: s.glebie, kot: i % 2 ? 'p' : 'l', ogr: G, w: i ? 400 : 700}); });
+  if (s.tonie > 0.02) { c.save(); c.globalAlpha = s.tonie; TONIE_BEZ.forEach(p => { const q = P(p); c.beginPath(); c.arc(q[0], q[1], 3, 0, 7); c.fillStyle = 'rgba(90,100,110,.85)'; c.fill(); });
+    TONIE.forEach(t => { const q = P(t.p); c.beginPath(); c.arc(q[0], q[1], 4.5, 0, 7); c.fillStyle = KOL.akc; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#fff'; c.stroke(); }); c.restore(); }
+  if (s.tonieEt > 0.02) { const zaj = []; TONIE.forEach(t => { const q = P(t.p); if (q[0] < G.x + 10 || q[0] > G.x + G.w - 10 || q[1] < R.y + 10 || q[1] > R.y + R.h - 10) return; c.font = KROJ(400, 14); const sz = c.measureText(t.n).width + 14, lewo = q[0] + 8 + sz > G.x + G.w - 2, b = {x: lewo ? q[0] - 8 - sz : q[0] + 8, y: q[1] - 12, w: sz, h: 24};
+      if (b.x < G.x + 2 || zaj.some(z => b.x < z.x + z.w + 3 && z.x < b.x + b.w + 3 && b.y < z.y + z.h + 2 && z.y < b.y + b.h + 2)) return; zaj.push(b); pigulka(c, b.x, q[1], t.n, {a: s.tonieEt, w: 400}); }); }
+  if (s.linia > 0.02) { const L1 = PR.lupawsko.linia_pl1992.wspolrzedne, a = P(naPx(...L1[0])), b = P(naPx(...L1[1])); c.save(); c.globalAlpha = s.linia; c.lineCap = 'round'; c.strokeStyle = '#fff'; c.lineWidth = 6; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); c.strokeStyle = KOL.akc; c.lineWidth = 3; c.stroke(); c.restore();
+    pigulka(c, b[0] - 6, b[1] - 14, 'linia przekroju „Łupawsko”', {a: s.linia, kot: 'p', ogr: G}); pigulka(c, ...P([WYSPA3[0] + 24, WYSPA3[1] - 30]), 'Wyspa z kutrem (nr 3)', {a: s.linia, kot: 'l', ogr: G, w: 400}); }
+  if (s.most > 0.02) { const q = P(MOST); c.save(); c.globalAlpha = s.most; c.beginPath(); c.arc(q[0], q[1], 16, 0, 7); c.lineWidth = 3; c.strokeStyle = '#fff'; c.stroke(); c.lineWidth = 1.6; c.strokeStyle = KOL.akc; c.stroke(); c.restore(); pigulka(c, q[0] + 22, q[1] - 4, 'przesmyk pod mostem', {a: s.most, kot: 'l', ogr: G}); }
+}
+
+// ---------- LĄDOLÓD: przekrój poglądowy (makieta uproszczona wg rysunku ze strony) ----------
+const GL = 42, PW = 78, WAL = 37;
+const ksz = x => (Math.abs(x) < PW ? Math.pow(1 - (x / PW) * (x / PW), 1.25) : 0), baza = x => 1.6 * Math.sin(x / 55) + x * 0.006;
+function rysLod(c, R, s) {
+  const k1 = R.h / 470, k2 = Math.min(R.w / 176, R.h / 118), k = 1 / lerp(1 / k1, 1 / k2, s.zb), y0 = lerp(-34, -52, s.zb), CX = R.x + R.w / 2, X = x => CX + x * k, Y = y => R.y + R.h - (y - y0) * k;
+  const dno0 = x => baza(x) - GL * s.ryn * ksz(x), dno = x => dno0(x) + WAL * s.wal * Math.exp(-(x / 17) * (x / 17));
+  const xl = -R.w / 2 / k - 4, xr = R.w / 2 / k + 4, dx = Math.max(1, 2.5 / k), Px = []; for (let x = xl; x <= xr + dx; x += dx) Px.push(x);
+  const dol = R.y + R.h + 2, sciezka = (fn, Q) => { c.beginPath(); Q.forEach((x, i) => { const a = X(x), b = Y(fn(x)); i ? c.lineTo(a, b) : c.moveTo(a, b); }); };
+  c.save(); c.beginPath(); c.rect(R.x, R.y, R.w, R.h); c.clip();
+  const nb = c.createLinearGradient(0, R.y, 0, R.y + R.h); nb.addColorStop(0, '#9cc7e6'); nb.addColorStop(1, '#dcebf3'); c.fillStyle = nb; c.fillRect(R.x, R.y, R.w, R.h);
+  if (s.sl > 0.02) { c.globalAlpha = s.sl; c.fillStyle = '#f6c343'; c.beginPath(); c.arc(R.x + R.w - 46, R.y + 54, 20, 0, 7); c.fill(); c.globalAlpha = 1; }
+  // sosny (30 m) – stoją, dopóki nie nakryje ich czoło lodu
+  const xf = s.nas >= 0.999 ? 1e9 : xl + (xr - xl + 420) * s.nas;
+  const sosna = (x, y, h, kol) => { c.fillStyle = kol || '#6b5237'; c.fillRect(X(x) - h * k * 0.035, Y(y + h * 0.45), h * k * 0.07, h * k * 0.45); c.fillStyle = kol || '#3f7a44'; c.beginPath(); c.moveTo(X(x), Y(y + h)); c.lineTo(X(x) + h * k * 0.26, Y(y + h * 0.3)); c.lineTo(X(x) - h * k * 0.26, Y(y + h * 0.3)); c.fill(); };
+  if (s.drz > 0.02) for (let i = -16; i <= 16; i++) { const x = i * 39 + 9 * Math.sin(i * 2.3); if (Math.abs(x) > PW + 14 && x > xf + 6) sosna(x, dno0(x), 22 + 8 * Math.abs(Math.sin(i * 1.7))); }
+  // podłoże
+  c.fillStyle = '#b89f77'; sciezka(x => baza(x) * 2 - GL - 9 - 5 * Math.cos(x / 70), Px); c.lineTo(X(xr), dol); c.lineTo(X(xl), dol); c.fill();
+  // woda pod lodem
+  const dnoMin = -GL * s.ryn, yW = s.tun > 0.001 ? dnoMin + (-1.5 - dnoMin) * s.tun : null, Pr = Px.filter(x => Math.abs(x) < PW + 4);
+  // lód
+  const pelny = s.nas >= 0.999 && s.pod >= 0.999, yMax = y0 + (R.h + 30) / k, spod = x => Math.max(dno(x), yW != null && Math.abs(x) < PW ? yW : -1e9);
+  const gora = x => Math.min(yMax, pelny ? s.lodG : Math.min(s.lodG, 13 * Math.sqrt(Math.max(0, xf - x)) + 420 * s.pod));
+  const gl = c.createLinearGradient(0, R.y, 0, R.y + R.h); gl.addColorStop(0, '#ffffff'); gl.addColorStop(1, '#e3f0f8');
+  if (s.lodG > 3 && s.nas > 0.001) { const Q = Px.filter(x => x < xf); if (Q.length > 1) { c.fillStyle = gl; c.beginPath(); Q.forEach((x, i) => { const a = X(x), b = Y(spod(x)); i ? c.lineTo(a, b) : c.moveTo(a, b); }); for (let i = Q.length - 1; i >= 0; i--) c.lineTo(X(Q[i]), Y(Math.max(gora(Q[i]), spod(Q[i])))); c.closePath(); c.fill(); c.strokeStyle = '#7fa9c6'; c.lineWidth = 1.5; c.stroke(); c.save(); c.clip(); c.strokeStyle = 'rgba(127,169,198,.35)'; c.lineWidth = 1; c.beginPath(); for (let q = R.x - R.h; q < R.x + R.w; q += 26) { c.moveTo(q, R.y + R.h); c.lineTo(q + R.h * 0.5, R.y); } c.stroke(); c.restore(); } }
+  // szczelina (otwiera się od góry) – nad środkiem rynny
+  if (s.szcz > 0.02 && s.lodG > 3) { const p = 5.5 * s.szcz; c.fillStyle = '#a9cfe9'; c.beginPath(); c.moveTo(X(-p * 1.5), R.y - 2); c.lineTo(X(p * 1.5), R.y - 2); c.lineTo(X(p), Y(dno(0) - 2)); c.lineTo(X(-p), Y(dno(0) - 2)); c.fill(); }
+  // grunt z rynną
+  c.fillStyle = '#d9c7a0'; sciezka(dno0, Px); c.lineTo(X(xr), dol); c.lineTo(X(xl), dol); c.fill(); c.strokeStyle = '#8f7b55'; c.lineWidth = 1.2; sciezka(dno0, Px); c.stroke();
+  if (yW != null) { c.fillStyle = '#4f9bd3'; c.beginPath(); let st = false; Pr.forEach(x => { if (dno(x) < yW) { const a = X(x); st ? c.lineTo(a, Y(yW)) : c.moveTo(a, Y(yW)); st = true; } }); for (let i = Pr.length - 1; i >= 0; i--) if (dno(Pr[i]) < yW) c.lineTo(X(Pr[i]), Y(dno(Pr[i]))); c.fill(); }
+  // martwy lód w rynnie (po stopieniu lądolodu) i przykrycie piaskiem
+  if (s.lodG <= 3 && s.lodG > dnoMin + 0.5) { c.fillStyle = gl; c.beginPath(); let st = false; Pr.forEach(x => { if (dno(x) < s.lodG) { st ? c.lineTo(X(x), Y(s.lodG + 1.2 * Math.sin(x / 9))) : c.moveTo(X(x), Y(s.lodG)); st = true; } }); for (let i = Pr.length - 1; i >= 0; i--) if (dno(Pr[i]) < s.lodG) c.lineTo(X(Pr[i]), Y(dno(Pr[i]))); c.fill(); c.strokeStyle = '#9dbdd3'; c.stroke();
+    if (s.pias > 0.02) { c.fillStyle = '#c9a15a'; c.beginPath(); let st2 = false; Pr.forEach(x => { if (dno(x) < s.lodG) { st2 ? c.lineTo(X(x), Y(s.lodG + 1.2 * Math.sin(x / 9) + 4.5 * s.pias)) : c.moveTo(X(x), Y(s.lodG)); st2 = true; } }); for (let i = Pr.length - 1; i >= 0; i--) if (dno(Pr[i]) < s.lodG) c.lineTo(X(Pr[i]), Y(s.lodG + 1.2 * Math.sin(Pr[i] / 9))); c.fill(); } }
+  // wał w szczelinie – przyszła wyspa
+  if (s.wal > 0.02) { const Q = Px.filter(x => Math.abs(x) < 46); c.fillStyle = '#c9a15a'; sciezka(dno, Q); for (let i = Q.length - 1; i >= 0; i--) c.lineTo(X(Q[i]), Y(dno0(Q[i]) - 1)); c.fill(); c.strokeStyle = '#8f6b2c'; c.lineWidth = 1; sciezka(dno, Q); c.stroke(); }
+  // wzorce wysokości (krok 1): sosna 30 m i Pałac Kultury i Nauki 237 m – decyzja Andrzeja 03.12.2026 „pałac kultury zostaw”
+  if (s.wz > 0.02) { c.globalAlpha = s.wz; const kol = '#34465a', px = -R.w / 2 / k + 52 / k, bx = X(px), zb = baza(px), pr = (sz, a, b) => c.fillRect(bx - sz * k / 2, Y(zb + b), sz * k, (b - a) * k); c.fillStyle = kol;
+    pr(110, 0, 42); pr(62, 42, 120); pr(34, 120, 168); pr(16, 168, 196); c.beginPath(); c.moveTo(bx - 4 * k, Y(zb + 196)); c.lineTo(bx, Y(zb + 237)); c.lineTo(bx + 4 * k, Y(zb + 196)); c.fill();
+    const sx = px + 105; sosna(sx, baza(sx), 30, kol); c.globalAlpha = 1;
+    pigulka(c, bx, Y(zb + 237) - 16, 'Pałac Kultury · 237 m', {a: s.wz, kot: 's', ogr: R, w: 400}); pigulka(c, X(sx), Y(baza(sx) + 30) - 16, 'sosna · 30 m', {a: s.wz, kot: 's', ogr: R, w: 400});
+    pigulka(c, R.x + R.w / 2, R.y + 16, '↑ lód sięgał wyżej, niż mieści rysunek', {a: s.wz, kot: 's', ogr: R, w: 400}); }
+  c.restore();
+  if (s.e1 > 0.02) pigulka(c, X(40), Y(60), 'lądolód', {a: s.e1 * (1 - s.e3), kot: 'l', ogr: R});
+  if (s.e2 > 0.02) pigulka(c, X(0), Y(dnoMin * 0.5) , 'woda pod ciśnieniem', {a: s.e2, kot: 's', ogr: R, kol: '#fff', tlo: 'rgba(31,95,153,.92)', obw: 'rgba(255,255,255,.6)'});
+  if (s.e3 > 0.02) { pigulka(c, X(10), Y(48), 'szczelina w lodzie', {a: s.e3, kot: 'l', ogr: R}); pigulka(c, X(0), Y(dno(0) + 9), 'wał piasku i żwiru', {a: s.e3, kot: 's', ogr: R}); }
+  if (s.e4 > 0.02) { pigulka(c, X(-38), Y(-16), 'martwy lód', {a: s.e4, kot: 's', ogr: R}); pigulka(c, X(34), Y(13), 'piasek', {a: s.e4 * s.pias, kot: 'l', ogr: R, w: 400}); pigulka(c, X(0), Y(-24), 'wał – dziś wyspa', {a: s.e4, kot: 's', ogr: R, w: 400}); }
+}
+
+// ---------- PRZEKROJE Z DANYCH (przekroje.json) ----------
+function rysPrzekroj(c, R, s, ktory) {
+  const S = PR[ktory], [xa, xb, za, zb] = s.px, X = x => R.x + (x - xa) / (xb - xa) * R.w, Z = z => R.y + (zb - z) / (zb - za) * R.h, LEG = PR.legenda;
+  c.save(); c.beginPath(); c.roundRect(R.x, R.y, R.w, R.h, 10); c.clip();
+  const nb = c.createLinearGradient(0, R.y, 0, R.y + R.h); nb.addColorStop(0, '#d6e7f3'); nb.addColorStop(1, '#f1f5f2'); c.fillStyle = nb; c.fillRect(R.x, R.y, R.w, R.h);
+  const n = S.warstwy.length; S.warstwy.forEach((w, i) => { const a = ogr(s.war * (n + 2) - i, 0, 1); if (a < 0.02) return; c.globalAlpha = a; c.fillStyle = (LEG[w.klucz] || {}).kolor || '#ccc'; c.beginPath(); w.wielokat.forEach((p, j) => (j ? c.lineTo(X(p[0]), Z(p[1])) : c.moveTo(X(p[0]), Z(p[1])))); c.closePath(); c.fill(); c.strokeStyle = 'rgba(60,45,25,.35)'; c.lineWidth = 0.7; c.stroke(); });
+  c.globalAlpha = 1;
+  if (ktory === 'lupawsko') {
+    const dz = S.lustra.find(l => l.poziom === DZIS), te = S.teren, wT = x => { for (let i = 1; i < te.length; i++) if (x <= te[i][0]) return lerp(te[i - 1][1], te[i][1], (x - te[i - 1][0]) / (te[i][0] - te[i - 1][0])); return te[te.length - 1][1]; };
+    if (dz && s.wodaD > 0.02) { c.globalAlpha = 0.55 * s.wodaD; c.fillStyle = '#6fb1e0'; dz.odcinki.forEach(([a, b]) => { c.beginPath(); c.moveTo(X(a), Z(DZIS)); c.lineTo(X(b), Z(DZIS)); for (let x = b; x >= a; x -= 3) c.lineTo(X(x), Z(Math.min(DZIS, wT(x)))); c.closePath(); c.fill(); }); c.globalAlpha = s.wodaD; c.strokeStyle = '#1f5f99'; c.lineWidth = 2; dz.odcinki.forEach(([a, b]) => { c.beginPath(); c.moveTo(X(a), Z(DZIS)); c.lineTo(X(b), Z(DZIS)); c.stroke(); }); c.globalAlpha = 1; }
+    c.strokeStyle = '#3c2d19'; c.lineWidth = 1.6; c.beginPath(); te.forEach((p, j) => (j ? c.lineTo(X(p[0]), Z(p[1])) : c.moveTo(X(p[0]), Z(p[1])))); c.stroke();
+    if (s.l116 > 0.02) { c.globalAlpha = s.l116; c.setLineDash([7, 5]); c.strokeStyle = '#a0522d'; c.lineWidth = 2; c.beginPath(); c.moveTo(X(0), Z(116)); c.lineTo(X(399.6), Z(116)); c.stroke(); c.setLineDash([]); c.globalAlpha = 1; }
+  } else {
+    c.strokeStyle = '#3c2d19'; c.lineWidth = 1.6; c.beginPath(); S.teren.forEach((p, j) => (j ? c.lineTo(X(p[0]), Z(p[1])) : c.moveTo(X(p[0]), Z(p[1])))); c.stroke();
+    if (s.strop > 0.02) { c.globalAlpha = s.strop; c.setLineDash([6, 4]); c.strokeStyle = '#2f3b22'; c.lineWidth = 2; c.beginPath(); S.strop_trzeciorzedu.forEach((p, j) => (j ? c.lineTo(X(p[0]), Z(p[1])) : c.moveTo(X(p[0]), Z(p[1])))); c.stroke(); c.setLineDash([]); c.globalAlpha = 1; }
+  }
+  c.restore();
+  const G = s.ekran || R;
+  if (ktory === 'lupawsko') {
+    if (!s.bezEt) { pigulka(c, R.x + 6, R.y + R.h - 16, 'E · jezioro', {w: 400, a: s.war}); pigulka(c, R.x + R.w - 6, R.y + R.h - 16, 'W · brzeg', {w: 400, kot: 'p', a: s.war}); }
+    if (s.l116 > 0.02) pigulka(c, X(lerp(xa, xb, 0.03)), Z(116) + 16, 'ok. 13 tys. lat temu · 116 m', {a: s.l116, kol: '#8a3d17', ogr: R, w: 400});
+    if (s.wodaD > 0.02 && !s.bezEt) pigulka(c, X(lerp(xa, xb, 0.97)), Z(DZIS) - 15, 'dziś · 112,7 m', {a: s.wodaD, kol: '#1f5f99', kot: 'p', ogr: R, w: 400});
+    if (s.wysEt > 0.02) pigulka(c, X(105), Z(113.2) - 30, 'wysepka', {a: s.wysEt, kot: 's', ogr: R});
+    // daty 14C: chorągiewki; podpisy w trzech rzędach nad przekrojem, od najstarszej
+    const daty = S.daty.filter(d => d.gdzie === 'przekrój').slice().sort((a, b) => b.wiek_bp - a.wiek_bp), nd = daty.length, rz = [0, 0, 0];
+    daty.forEach((d, i) => { const a = ogr(s.daty * (nd + 1) - i, 0, 1) * (s.jedna ? (d.wiek_bp === s.jedna ? 1 : 0.25) : 1); if (a < 0.02) return; const x = X(d.x), z = Z(d.z); if (x < R.x - 4 || x > R.x + R.w + 4) return;
+      c.save(); c.globalAlpha = a; c.beginPath(); c.arc(x, z, 4.5, 0, 7); c.fillStyle = KOL.akc; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#fff'; c.stroke(); c.restore(); });
+    if (s.datyEt > 0.02) { const zaj = []; daty.forEach(d => { if (s.jedna ? d.wiek_bp !== s.jedna : ![9200, 7410, 500].includes(d.wiek_bp)) return; const x = X(d.x), z = Z(d.z); if (x < R.x || x > R.x + R.w) return; const t = d.wiek_bp + '±' + d.blad + ' BP'; c.font = KROJ(700, 14); const sz = c.measureText(t).width + 14;
+        const b = [[x - sz / 2, z - 34], [x + 10, z - 12], [x - sz - 10, z - 12], [x - sz / 2, z + 12], [x - sz / 2, z - 62]].map(q => ({x: ogr(q[0], R.x + 2, R.x + R.w - sz - 2), y: q[1], w: sz, h: 23})).find(k => !zaj.some(q => k.x < q.x + q.w + 3 && q.x < k.x + k.w + 3 && k.y < q.y + q.h + 3 && q.y < k.y + k.h + 3)); if (!b) return; zaj.push(b); pigulka(c, b.x, b.y + 11.5, t, {a: s.datyEt, kol: '#8a3d17'}); }); }
+  } else {
+    if (!s.bezEt) S.miejscowosci.forEach(m => { const x = X(m.x); if (x < R.x + 20 || x > R.x + R.w - 20 || !['Łupawsko', 'Słupia', 'Chosnica', 'Bytów', 'Pomysk Wlk.', 'Nowy Folwark'].includes(m.nazwa)) return; pigulka(c, x, R.y + 16, m.nazwa, {kot: 's', ogr: R, w: 400, a: s.war}); });
+    const dd = S.punkty[0];
+    if (s.e60 > 0.02) { const x = X(dd.x), z = Z(dd.z_rycina); c.save(); c.globalAlpha = s.e60; c.beginPath(); c.arc(x, z, 5, 0, 7); c.fillStyle = KOL.akc; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#fff'; c.stroke(); c.restore(); pigulka(c, x, z + 20, 'dno dawnej doliny · ok. 60 m n.p.m.', {a: s.e60, kot: 's', ogr: R});
+      const xm = X(dd.x - 500), g = Z(DZIS), d = Z(60); strzalka(c, xm, g + 2, xm, d, KOL.woda, s.e60, 3); strzalka(c, xm, d - 2, xm, g, KOL.woda, s.e60, 3); pigulka(c, xm - 8, (g + d) / 2 + 10, 'ok. 50 m', {a: s.e60, kot: 'p', ogr: R, kol: '#1f5f99'}); pigulka(c, xm, g - 15, 'lustro Jasienia 112,7 m', {a: s.e60, kot: 's', ogr: R, w: 400, kol: '#1f5f99'}); }
+    if (s.eTr > 0.02) { pigulka(c, X(14400), Z(97) + 34, 'strop trzeciorzędu · ok. 100 m', {a: s.eTr, kot: 'p', ogr: R}); pigulka(c, X(9998), Z(114) - 16, 'jez. Obrowo', {a: s.eTr, kot: 's', ogr: R, w: 400, kol: '#1f5f99'}); }
+    if (s.eDol > 0.02) pigulka(c, X(dd.x), Z(76), 'kopalna dolina', {a: s.eDol * (1 - s.e60), kot: 's', ogr: R});
+  }
+}
+
+// ---------- ROZDZIAŁY ----------
+// Stan sceny to płaski zestaw liczb; krok podaje wartości końcowe („do”), animacja płynie od stanu końca poprzedniego kroku.
+// okna: {parametr: [od, do]} – w której części ruchu dany parametr się zmienia (rzeczy dzieją się po kolei, nie naraz).
+const M0 = {L: 0, lod: 99, v: V.cale, ax: 0.5, brzeg: 0, brzegEt: 0, odp: 0, bezodp: 0, lodEt: 0, zaw: 0, glebie: 0, tonie: 0, tonieEt: 0, linia: 0, most: 0, lat: -1, odcz: 0};
+const R_CALY = [0, 16710, -10, 220], R_JAS = [7700, 14500, 20, 200], L_CALY = [0, 437, 109.4, 117.6];
+const PAGE = {      // zdania przeniesione dosłownie z dzisiejszej strony (strona/index.html, tryb Głębiny)
+  oddech: 'Przez 13 tys. lat lustro Jasienia podnosiło się i opadało: od ok. 3,3 m wyżej (116 m n.p.m.) do ok. 4,7 m niżej (108 m n.p.m.) niż dziś (112,7 m n.p.m.).',
+  most: 'Pod mostem jest tylko ok. 30–40 cm wody (pomiar ekajaki.pl) – przy obniżeniu o ok. 0,4 m przesmyk wysycha.',
+  dno: 'Odsłonięte dno pokazuje górki, stoki i misy, których z kajaka nie widać.',
+  linie: 'Linie na dnie: co 2,5 m głębokości, grubsze co 10 m.',
+  puste: 'Dno odsłonięte: woda zeszła o ' + fmt(MD.gl_max, 1) + ' m, do najgłębszego miejsca modelu.',
+  model: 'Model wygładza dno do ok. 30 m; najgłębszy pomiar to 32,2 m.',
+  glebie: 'Największa głębokość: ' + fmt(D.meta.gl_max, 1) + ' m. Średnio ' + fmt(D.meta.sr_pn, 1) + ' m w Jasieniu Północnym i ' + fmt(D.meta.sr_pd, 1) + ' m w Południowym.',
+  ton1: 'Toń to miejsce połowu niewodem — dużą siecią ciągniętą przez jezioro.',
+  ton2: 'Rybacy nadawali toniom nazwy, często kaszubskie, od tego, co widać z wody: wyspy, lasu, mostu.',
+  ton3: 'Na rycinie rybackiej zaznaczono ' + D.meta.toni_wszystkie + ' tonie, z czego ' + D.meta.toni + ' ma znane nazwy — pozostałe ' + (D.meta.toni_wszystkie - D.meta.toni) + ' zaznaczamy na mapie małymi szarymi kropkami.',
+  ton4: 'Głębokości są poglądowe: pochodzą z dawnych planów batymetrycznych i pomiarów echosondą, z dokładnością rzędu 1–2 m. Mapa nie służy do nawigacji.',
+  pod1: 'Pod rynną jeziora leży kopalna dolina rzeczna o przebiegu północ–południe, z interglacjału mazowieckiego.',
+  pod2: 'Jej dno, wyścielone piaskami dawnej rzeki, leży na ok. 60 m n.p.m. — ok. 50 m pod dzisiejszym lustrem i ok. 20 m pod najgłębszym miejscem jeziora.',
+  pod3: 'Dolinę ograniczają krawędzie wysokie na ok. 40 m, wcięte w strop utworów trzeciorzędu (ok. 100 m n.p.m.): mioceńskie iły i drobne piaski z wkładkami węgla brunatnego.',
+  podZr: 'Źródło: Petelski 2008 [P], s. 140–141. Przekrój uproszczony wg Petelskiego 2008, ryc. 3 (linia Bytów – Łupawsko – Nowy Folwark, biegnie na południe od jeziora). Rekonstrukcja poglądowa; dno doliny ok. 60 m n.p.m. wg tekstu, na rycinie wypada ok. 51 m.',
+  przek: 'Przebieg linii jest przybliżony. Dowolnego cięcia nie ma, bo poza dwoma opublikowanymi przekrojami nikt nie zna warstw.',
+  maszZr: 'Rekonstrukcja uproszczona, poglądowa. Poziomy epok: Florek i Majewski 2008 [FM], ryc. 4, s. 40. Lata to wiek radiowęglowy (BP), podawany jako „ok. X tys. lat temu”. Powierzchnia: nasze obliczenie z NMT GUGiK i batymetrii – woda rozlana po dzisiejszym dnie to uproszczenie, bo stożki napływowe i torfy narosły później, a we wczesnym holocenie w rynnie leżał jeszcze martwy lód ([FM] s. 36–38).'};
+const skrot = t => t.split(';')[0].replace(/[.,]$/, '') + '.';      // zdanie z danych ucięte na średniku (reszta w „Więcej”)
+const epoka = k => EP.epoki.find(e => e.klucz === k), kick = k => epoka(k).lat_napis + ' · ' + fmt(epoka(k).poziom, 1) + ' m n.p.m.';
+const ROZDZ = [
+ {id: 'lod', tyt: 'Lądolód i rynna', kiedy: 'zlodowacenie', scena: 'lod', nota: 'rysunek poglądowy · makieta uproszczona',
+  s0: {nas: 0, pod: 0, ryn: 0.12, tun: 0, szcz: 0, wal: 0, pias: 0, drz: 1, wz: 0, sl: 0, zb: 0, lodG: 640, e1: 0, e2: 0, e3: 0, e4: 0},
+  kroki: [
+   {k: 'Lądolód', t: T('prolog_krok_1'), ms: 8000, do: {nas: 1, pod: 1, wz: 1, e1: 1}, okna: {nas: [0, 0.62], pod: [0.5, 0.92], wz: [0.8, 1], e1: [0.5, 0.8]}, w: [T('prolog_skad_1'), ZR('prolog_krok_1')]},
+   {k: 'Woda pod lodem', t: T('prolog_krok_2'), ms: 8000, do: {zb: 1, wz: 0, tun: 1, ryn: 1, e2: 1}, okna: {zb: [0, 0.4], wz: [0, 0.2], tun: [0.3, 0.55], ryn: [0.35, 1], e2: [0.6, 1]}, w: [T('prolog_skad_2') + ' ' + T('blokdiagram_rynna'), ZR('prolog_krok_2')]},
+   {k: 'Szczelina i wał', t: T('prolog_krok_3'), ms: 8000, do: {tun: 0.42, szcz: 1, wal: 1, e2: 0, e3: 1}, okna: {szcz: [0, 0.5], wal: [0.35, 1], e2: [0, 0.2], e3: [0.5, 1]}, w: [T('prolog_skad_3'), ZR('prolog_krok_3')]},
+   {k: 'Martwy lód', t: T('prolog_krok_4'), ms: 8000, do: {lodG: -2, tun: 0, szcz: 0, pias: 1, sl: 1, e3: 0, e1: 0, e4: 1}, okna: {pias: [0.55, 1], sl: [0, 0.5], e3: [0, 0.2], e4: [0.6, 1], lodG: [0, 0.6], szcz: [0, 0.3]}, w: [T('prolog_skad_4'), ZR('prolog_krok_4')]}]},
+ {id: 'j116', tyt: 'Pierwsze jezioro', kiedy: T('wiek_vistulian'), scena: 'mapa', nota: 'widok z góry z danych modelu · lód poglądowo',
+  s0: Object.assign({}, M0, {L: -31, lod: 0.3, lat: 13000, v: V.cale, ax: 0.34}),
+  kroki: [
+   {k: kick('vistulian'), t: T('prolog_krok_5'), ms: 9000, do: {L: 3.3, lod: 10, lodEt: 1, odcz: 1}, okna: {lod: [0, 0.5], L: [0.25, 1], lodEt: [0.7, 1]}, w: [T('prolog_skad_5'), ZR('prolog_krok_5')]},
+   {k: kick('vistulian'), t: zd('epoka_vistulian', 0, 1), ms: 7000, do: {v: V.poludnie, ax: 0.5, brzeg: 1, brzegEt: 1, lodEt: 0}, w: [zd('epoka_vistulian', 2, 3), ZR('epoka_vistulian')]},
+   {k: kick('vistulian'), t: zd('epoka_vistulian', 1, 2), ms: 7000, do: {v: V.polnoc, odp: 1, brzegEt: 0, zaw: 1}, okna: {odp: [0.6, 1], zaw: [0.6, 1]}, w: [PAGE.maszZr, '[FM] s. 37, ryc. 4 (s. 40)']}]},
+ {id: 'j108', tyt: 'Niska woda', kiedy: T('wiek_preboreal'), scena: 'mapa', nota: 'widok z góry z danych modelu · lód poglądowo',
+  s0: Object.assign({}, M0, {L: 3.3, lod: 10, lat: 13000, v: V.cale, ax: 0.34, odcz: 1, brzeg: 1}),
+  kroki: [
+   {k: kick('preboreal'), t: zd('epoka_preboreal', 0, 1), ms: 8000, do: {L: -4.7, lat: 10000}, w: [T('krzywa_minimum').replace(/^./, m => m.toUpperCase()) + '.', ZR('krzywa_minimum')]},
+   {k: kick('preboreal'), t: T('preboreal_jezioro'), ms: 8000, do: {v: V.polnoc, ax: 0.5, bezodp: 1, zaw: 1, lodEt: 1}, okna: {bezodp: [0.6, 1], zaw: [0.6, 1], lodEt: [0.6, 1]}, w: [T('licznik_zbiornikow').replace(/^./, m => m.toUpperCase()) + '. ' + T('legenda_108').replace(/^./, m => m.toUpperCase()) + '.', ZR('preboreal_jezioro')]},
+   {k: kick('preboreal'), t: skrot(T('preboreal_pierwsze_torfy')), ms: 7000, do: {v: V.poludnie, bezodp: 0, zaw: 0, lodEt: 0}, w: [T('preboreal_pierwsze_torfy'), ZR('preboreal_pierwsze_torfy')]}]},
+ {id: 'j112', tyt: 'Woda wraca', kiedy: T('wiek_atlantyk'), scena: 'mapa', nota: 'widok z góry z danych modelu',
+  s0: Object.assign({}, M0, {L: -4.7, lod: 10, lat: 10000, v: V.cale, ax: 0.34, odcz: 1, brzeg: 1}),
+  kroki: [
+   {k: kick('atlantyk'), t: zd('epoka_atlantyk', 0, 1), ms: 8000, do: {L: -0.7, lod: 99, lat: 7400}, okna: {lod: [0, 0.6]}, w: [T('epoka_atlantyk'), ZR('epoka_atlantyk')]},
+   {k: kick('atlantyk'), t: zd('epoka_atlantyk', 1, 2), ms: 7000, do: {v: V.polnoc, ax: 0.5, odp: 1, zaw: 1}, okna: {odp: [0.6, 1], zaw: [0.6, 1]}, w: [T('terasa_1440'), ZR('terasa_1440')]},
+   {k: 'ok. 1–0,5 tys. lat temu · ' + fmt(epoka('subatlantyk').poziom, 1) + ' m n.p.m.', t: T('epoka_subatlantyk'), ms: 9000, do: {v: V.poludnie, L: 0.8, lat: 1000, odp: 0, zaw: 0, brzegEt: 1}, w: ['Datowanie: ' + T('subatlantyk_datowanie') + '.', ZR('epoka_subatlantyk')]}]},
+ {id: 'torf', tyt: 'Torf i wyspa', kiedy: 'przekrój „Łupawsko”', scena: 'przekroj', ktory: 'lupawsko', nota: 'przekrój uproszczony wg [FM] 2008 · wiek w latach BP',
+  s0: Object.assign({}, M0, {v: V.poludnie, tryb: 0, px: L_CALY, war: 0, wodaD: 0, l116: 0, daty: 0, datyEt: 0, wysEt: 0, jedna: 0}),
+  kroki: [
+   {k: 'przekrój „Łupawsko”', t: zd('wyspa_profil', 0, 1), ms: 9000, scena: 'mapa', do: {v: V.wyspa3, linia: 1}, okna: {linia: [0.5, 1]}, w: [PAGE.przek, ZR('wyspa_profil')]},
+   {k: '9 dat radiowęglowych', t: zd('wyspa_profil', 1, 2), ms: 9000, do: {tryb: 1, war: 1, wodaD: 1, l116: 1, daty: 1, datyEt: 1}, okna: {war: [0, 0.4], wodaD: [0.3, 0.5], l116: [0.4, 0.55], daty: [0.5, 1], datyEt: [0.85, 1]}, w: [PR.lupawsko.podpis + ' ' + PR.lupawsko.lustra[1].uwaga, PR.lupawsko.zrodlo]},
+   {k: 'ok. 500 lat temu', t: zd('wyspa_lupawsko', 0, 1), ms: 9000, do: {px: [40, 200, 110.6, 114.6], l116: 0, datyEt: 0, wysEt: 1}, okna: {wysEt: [0.6, 1]}, w: [TX.wyspa_lupawsko.uwaga, ZR('wyspa_lupawsko')]},
+   {k: '500±80 BP', t: zd('wyspa_lupawsko', 1, 2), ms: 8000, do: {jedna: 500, datyEt: 1, wysEt: 0}, w: [PR.lupawsko.daty[0].opis, PR.lupawsko.daty[0].zrodlo]}]},
+ {id: 'dzis', tyt: 'Jezioro dziś', kiedy: T('wiek_dzis') + ' · 112,7 m', scena: 'mapa', nota: 'widok z góry z danych modelu · krzywa: odczyt z wykresu',
+  s0: Object.assign({}, M0, {L: krzywaW(13000) - DZIS, lod: 10, lat: 13000, v: V.cale, ax: 0.34, odcz: 1, brzeg: 1}),
+  kroki: [
+   {k: '13 000 lat w 16 sekund', t: PAGE.oddech, ms: 16000, klatka(u, s) { const lat = 13000 * (1 - Math.min(1, u / 0.9)); s.lat = lat; s.L = krzywaW(lat) - DZIS; s.lod = lat > 10000 ? 10 : lat > 7400 ? lerp(10, 31, (10000 - lat) / 2600) : 99; s.odp = lat > 11500 ? 1 : lat > 11000 ? (lat - 11000) / 500 : lat < 7400 ? 1 : lat < 7900 ? (7900 - lat) / 500 : 0; s.bezodp = 1 - Math.min(1, s.odp * 3); }, do: {L: 0, lod: 99, lat: 0, odp: 1, bezodp: 0}, w: [T('krzywa_podpis').replace(/^./, m => m.toUpperCase()) + '. ' + T('licznik_zbiornikow').replace(/^./, m => m.toUpperCase()) + '.', EP.zrodlo]},
+   {k: kick('dzis'), t: T('epoka_dzis'), ms: 9000, do: {v: V.polnoc, ax: 0.5, zaw: 1, brzeg: 0}, w: [T('dzis_czlowiek_krotko') + '.', ZR('dzis_czlowiek')]}]},
+ {id: 'dno', tyt: 'Dno dziś', kiedy: 'głębie i tonie', scena: 'mapa', nota: 'widok z góry z danych modelu',
+  s0: Object.assign({}, M0, {v: V.cale, ax: 0.5}),
+  kroki: [
+   {k: 'głębie', t: PAGE.glebie, ms: 8000, do: {v: V.srodek, glebie: 1}, okna: {glebie: [0.6, 1]}, w: [PAGE.model + ' ' + PAGE.ton4, 'batymetria i model strony (strona/dane/jasien.json)']},
+   {k: 'tonie rybackie', t: PAGE.ton1 + ' ' + PAGE.ton2, ms: 9000, do: {v: V.cale, glebie: 0, tonie: 1}, okna: {glebie: [0, 0.2], tonie: [0.5, 1]}, w: [PAGE.ton3, 'rycina rybacka – opis na stronie (tryb Głębiny, „Tonie rybackie”)']},
+   {k: D.meta.toni + ' nazw', t: PAGE.ton3, ms: 9000, do: {v: V.poludnie, tonieEt: 1}, okna: {tonieEt: [0.7, 1]}, w: ['Znane nazwy: ' + D.tonie.map(t => t.nazwa).join(', ') + '.', 'lista toni: strona/dane/jasien.json']}]},
+ {id: 'spusc', tyt: 'Spuść wodę', kiedy: 'co kryje dno', scena: 'mapa', nota: 'widok z góry z danych modelu',
+  s0: Object.assign({}, M0, {v: V.most, odcz: 2}),
+  kroki: [
+   {k: 'pod mostem', t: PAGE.most, ms: 8000, do: {L: -1, most: 1}, okna: {L: [0.45, 1], most: [0, 0.3]}, w: ['Głębokość w najwęższym miejscu – pomiar ekajaki.pl, 2.12.2026.', 'pomiar ekajaki.pl']},
+   {k: 'woda opada', t: PAGE.dno, ms: 8000, do: {v: V.cale, L: -12, most: 0}, okna: {most: [0, 0.2], L: [0.2, 1]}, w: [PAGE.model, 'model dna strony']},
+   {k: 'woda opada', t: PAGE.linie, ms: 8000, do: {v: V.srodek, L: -22}, w: ['Model jest w stronie przewyższony pięciokrotnie, żeby rzeźbę dna było widać – tu oglądamy to samo dno z góry.', 'model dna strony']},
+   {k: 'jezioro bez wody', t: PAGE.puste, ms: 8000, do: {v: V.cale, L: -MD.gl_max - 0.1}, w: [PAGE.model + ' ' + PAGE.ton4, 'model dna strony']}]},
+ {id: 'pod', tyt: 'Pod dnem', kiedy: 'drugie dno', scena: 'przekroj', ktory: 'rynna_gleboka', nota: 'przekrój uproszczony wg [P] 2008 · rekonstrukcja poglądowa',
+  s0: {px: R_CALY, war: 0, strop: 0, e60: 0, eTr: 0, eDol: 0},
+  kroki: [
+   {k: 'drugie dno', t: PAGE.pod1, ms: 9000, do: {war: 1, px: R_JAS, eDol: 1}, okna: {war: [0, 0.5], px: [0.45, 1], eDol: [0.8, 1]}, w: [T('drugie_dno_naglowek') + '.', ZR('drugie_dno_naglowek')]},
+   {k: 'ok. 60 m n.p.m.', t: PAGE.pod2, ms: 9000, do: {e60: 1}, w: [PR.rynna_gleboka.punkty[0].opis, PR.rynna_gleboka.punkty[0].zrodlo]},
+   {k: 'strop trzeciorzędu', t: PAGE.pod3, ms: 9000, do: {strop: 1, eTr: 1}, okna: {strop: [0, 0.5], eTr: [0.5, 1]}, w: [PAGE.podZr, PR.rynna_gleboka.zrodlo]}]}];
+const NR = ROZDZ.length, N_OPOW = 6;
+ROZDZ.forEach((r, i) => { r.nr = i + 1; r.kroki.forEach(k => { k.ms = Math.max(k.ms, 6500, 3000 + 380 * k.t.split(/\s+/).length); }); r.ms = r.kroki.reduce((a, k) => a + k.ms, 0); let s = Object.assign({}, r.s0); r.kroki.forEach(k => { k.od = s; s = Object.assign({}, s, k.do); k.kon = s; }); });
+const mieszaj = (a, b, t, okna) => { const o = {}; for (const n in b) { const x = a[n], y = b[n], w = okna && okna[n], e = w ? ss((t - w[0]) / (w[1] - w[0])) : ss(t); o[n] = Array.isArray(y) ? y.map((q, j) => lerp(x[j], q, e)) : typeof y === 'number' && typeof x === 'number' ? lerp(x, y, e) : (e > 0.5 ? y : x); } return o; };
+function stanKroku(r, i, u) { const k = r.kroki[i]; if (spokojnie) u = 1; const s = mieszaj(k.od, k.kon, Math.min(1, u / 0.62), k.okna); if (k.klatka && u < 1) k.klatka(u, s); return s; }
+function rysujScene(c, W, H, R, r, i, s) {      // R – pole, w którym ma się zmieścić treść (między paskiem u góry a napisem)
+  const sc = r.scena === 'przekroj' ? (r.kroki[i].scena === 'mapa' ? 0 : s.tryb == null ? 1 : s.tryb) : null; s.ekran = R;
+  if (r.scena === 'lod') rysLod(c, R, s);
+  else if (r.scena === 'mapa') rysMapa(c, R, s);
+  else if (r.id === 'torf') { if (sc < 0.99) rysMapa(c, R, s); if (sc > 0.01) { c.save(); c.globalAlpha = sc; rysPrzekroj(c, {x: R.x + 8, y: R.y + 4, w: R.w - 16, h: R.h - 8}, s, r.ktory); c.restore(); } }
+  else rysPrzekroj(c, {x: R.x + 8, y: R.y + 4, w: R.w - 16, h: R.h - 8}, s, r.ktory);
+}
+
+// ---------- KAFELKI ----------
+let obejrzane = {}; try { obejrzane = JSON.parse(localStorage.getItem(KLUCZ) || '{}') || {}; } catch (e) {}
+const zapisz = () => { try { localStorage.setItem(KLUCZ, JSON.stringify(obejrzane)); } catch (e) {} };
+const czasNapis = ms => { const s = Math.round(ms / 1000); return s < 60 ? s + ' s' : Math.floor(s / 60) + ' min' + (s % 60 >= 8 ? ' ' + Math.round(s % 60 / 5) * 5 + ' s' : ''); };
+const KAFLE = ROZDZ.map((r, i) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.className = 'kafel';
+  b.innerHTML = '<span class="min"><canvas width="216" height="162"></canvas><span class="nr"></span><span class="ok" aria-hidden="true">✓</span></span><span class="op"><b></b><small></small><span class="czas"></span></span>';
+  b.querySelector('.nr').textContent = r.nr; b.querySelector('b').textContent = r.tyt; b.querySelector('small').textContent = r.kiedy; b.querySelector('.czas').textContent = '▶ ' + czasNapis(r.ms);
+  b.onclick = () => otworz(i, 0, false); li.appendChild(b); $(i < N_OPOW ? 'siatka-a' : 'siatka-b').appendChild(li); return b; });
+$('siatka-b').setAttribute('start', N_OPOW + 1);
+const MIN = [[3, 0.9], [0, 1], [0, 1], [2, 1], [1, 1], [1, 1], [1, 1], [1, 1], [2, 1]];      // który krok i chwila kroku trafia na miniaturę
+function miniatury() { KAFLE.forEach((b, i) => { const cv = b.querySelector('canvas'), c = cv.getContext('2d'), r = ROZDZ[i], W = 108, H = 81; c.setTransform(2, 0, 0, 2, 0, 0); c.fillStyle = '#e3ecdf'; c.fillRect(0, 0, W, H);
+    const s = Object.assign({}, r.kroki[MIN[i][0]].kon); ['brzegEt', 'lodEt', 'zaw', 'odp', 'bezodp', 'tonieEt', 'linia', 'most', 'e1', 'e2', 'e3', 'e4', 'wz', 'datyEt', 'wysEt', 'e60', 'eTr', 'eDol', 'l116', 'wodaD'].forEach(n => { if (n in s) s[n] = 0; }); s.bezEt = 1; if (i === 4) s.wodaD = 1; if (s.glebie) s.glebie = 0;
+    if (r.scena === 'mapa') { s.bezObr = 1; s.v = i === 6 ? [60, 1040, 500, 1370] : i === 7 ? [150, 520, 640, 890] : [40, 1050, 500, 1395]; s.ax = 0.5; if (i === 7) s.L = -14; }
+    c.save(); try { rysujScene(c, W, H, {x: 0, y: 0, w: W, h: H}, r, MIN[i][0], s); } catch (e) {} c.restore(); }); MAPA.L = null; }
+function stanKafli() { const ile = ROZDZ.filter(r => obejrzane[r.id]).length, nast = ROZDZ.findIndex(r => !obejrzane[r.id]);
+  KAFLE.forEach((b, i) => { const ok = !!obejrzane[ROZDZ[i].id]; b.classList.toggle('obejrzany', ok); b.classList.toggle('dalej', ile > 0 && i === nast); b.setAttribute('aria-label', 'Rozdział ' + (i + 1) + ': ' + ROZDZ[i].tyt + ', ' + ROZDZ[i].kiedy + ', ' + czasNapis(ROZDZ[i].ms) + (ok ? ', obejrzany' : '')); });
+  $('stan-napis').textContent = 'obejrzane ' + ile + ' z ' + NR; $('stan-pasek').style.width = (100 * ile / NR) + '%';
+  $('stan-dalej').hidden = !(ile > 0 && nast >= 0); if (nast >= 0) $('stan-dalej').textContent = 'Dalej: ' + (nast + 1) + ' ›'; $('stan-czysc').hidden = ile === 0 || !$('stan-dalej').hidden;
+  $('calosc-opis').textContent = 'od zlodowacenia do dziś · ok. ' + czasNapis(ROZDZ.reduce((a, r) => a + r.ms, 0)); }
+$('calosc').onclick = () => otworz(0, 0, true);
+$('stan-dalej').onclick = () => { const n = ROZDZ.findIndex(r => !obejrzane[r.id]); otworz(Math.max(0, n), 0, true); };
+$('stan-czysc').onclick = () => { obejrzane = {}; zapisz(); stanKafli(); };
+miniatury(); stanKafli();
+mapaLaduj().then(() => { miniatury(); brudne = true; }).catch(() => {});
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { miniatury(); brudne = true; });
+
+// ---------- ODTWARZACZ ----------
+const odtw = $('odtw'), kadr = $('kadr'), plotno = $('plotno'), ctx = plotno.getContext('2d'), gesty = $('gesty'), segm = $('segmenty'), arkusz = $('arkusz');
+let otwarty = false, rozdz = 0, krok = 0, tKroku = 0, calosc = false, pauzy = {trzymam: false, arkusz: false, reka: false, karta: false}, tOst = 0, raf = 0, brudne = true, wHist = false, przejscie = false, podpWidziana = false;
+try { podpWidziana = !!localStorage.getItem(KLUCZ + '-podp'); } catch (e) {}
+const pauza = () => pauzy.trzymam || pauzy.arkusz || pauzy.reka || pauzy.karta;
+function rozmiar() { const d = Math.min(2, devicePixelRatio || 1), w = odtw.clientWidth, h = odtw.clientHeight; if (!w || !h) return; if (plotno.width !== Math.round(w * d) || plotno.height !== Math.round(h * d)) { plotno.width = Math.round(w * d); plotno.height = Math.round(h * d); } brudne = true; }
+function poleSceny() { const W = odtw.clientWidth, H = odtw.clientHeight, g = $('gora').getBoundingClientRect(), n = $('napis').getBoundingClientRect(), o = odtw.getBoundingClientRect(), poziomo = n.top - o.top < H * 0.3;
+  const dn = $('dane'), y = dn.hidden ? g.bottom - o.top - 8 : dn.getBoundingClientRect().bottom - o.top + 6; return poziomo ? {x: 0, y, w: n.left - o.left, h: H - y - 6} : {x: 0, y, w: W, h: n.top - o.top - y - 6}; }
+function ustawKrok(r, k, zachowajCzas) { rozdz = r; krok = k; if (!zachowajCzas) tKroku = 0; const R = ROZDZ[r], K = R.kroki[k];
+  if (segm.childElementCount !== R.kroki.length || segm.dataset.r !== String(r)) { segm.innerHTML = R.kroki.map(() => '<i><b></b></i>').join(''); segm.dataset.r = r; }
+  $('ktory').textContent = R.nr + '/' + NR; $('tyt').textContent = R.tyt; $('kicker').textContent = K.k; $('zd').textContent = K.t;
+  $('podp').textContent = podpWidziana ? (R.nota || '') : 'dotknij z prawej – dalej · przytrzymaj – pauza';
+  plotno.setAttribute('aria-label', 'Rozdział ' + R.nr + ' z ' + NR + ': ' + R.tyt + '. ' + K.k + '.'); brudne = true; adres(); }
+function adres() { try { history.replaceState(history.state, '', '#rozdzial-' + (rozdz + 1) + (krok ? '-' + (krok + 1) : '')); } catch (e) {} }
+function klatka(t) { raf = 0; if (!otwarty) return; const dt = Math.min(100, t - (tOst || t)); tOst = t; const R = ROZDZ[rozdz], K = R.kroki[krok];
+  if (!pauza() && !przejscie && !spokojnie) { tKroku += dt; brudne = true; if (tKroku >= K.ms) { dalej(true); raf = requestAnimationFrame(klatka); return; } }
+  if (brudne) { brudne = false; rysuj(); }
+  raf = requestAnimationFrame(klatka); }
+let odczytKl = '';
+function rysuj() { const R = ROZDZ[rozdz], K = R.kroki[krok], u = spokojnie ? 1 : Math.min(1, tKroku / K.ms), d = plotno.width / odtw.clientWidth, W = odtw.clientWidth, H = odtw.clientHeight, s = stanKroku(R, krok, u), zMapy = R.scena === 'mapa' && s.lat >= 0, dn = $('dane'); dn.hidden = !(R.scena === 'mapa' && (zMapy || s.odcz > 0.5)); $('krzywa').hidden = !zMapy; const P = poleSceny();
+  ctx.setTransform(d, 0, 0, d, 0, 0); ctx.fillStyle = '#e3ecdf'; ctx.fillRect(0, 0, W, H);
+  rysujScene(ctx, W, H, P, R, krok, s);
+  segm.childNodes.forEach((e, i) => { e.firstChild.style.width = (i < krok ? 100 : i > krok ? 0 : 100 * u) + '%'; });
+  if (!dn.hidden) { if (zMapy) { const poz = DZIS + s.L; $('krz-kropka').setAttribute('cx', (140 * (1 - s.lat / 13000)).toFixed(1)); $('krz-kropka').setAttribute('cy', KY(ogr(poz, 107, 117.3)).toFixed(1)); }
+    const poz = DZIS + s.L, ha = haDla(poz), ep = s.odcz < 1.5, a = ep ? fmt(poz, 1) + ' m n.p.m.' : 'woda niżej o ' + fmt(Math.max(0, -s.L), 1) + ' m', b = ep ? (Math.abs(s.L) < 0.05 ? 'jak dziś' : (s.L > 0 ? '+' : '−') + fmt(Math.abs(s.L), 1) + ' m wobec dziś') + (ha != null ? ' · ' + (Math.abs(s.L) < 0.05 ? D.meta.pow_ha : Math.round(ha)) + ' ha' : '') : 'lustro dziś: ' + fmt(DZIS, 1) + ' m n.p.m.', kl = a + b;
+    if (kl !== odczytKl) { odczytKl = kl; $('od-1').textContent = a; $('od-2').textContent = b; } }
+}
+const KY = p => 42 - (p - 107) / (117.3 - 107) * 40;
+{ const K = EP.krzywa, X = l => 140 * (1 - l / 13000), d = K.map((q, i) => (i ? 'L' : 'M') + X(q[0]).toFixed(1) + ' ' + KY(q[1]).toFixed(1)).join(' '); $('krz-linia').setAttribute('d', d); $('krz-pole').setAttribute('d', d + ' L140 44 L0 44Z'); $('krz-dzis').setAttribute('y1', KY(DZIS)); $('krz-dzis').setAttribute('y2', KY(DZIS)); }
+
+function otworz(r, k, wszystko) { if (otwarty) return; otwarty = true; calosc = !!wszystko; pauzy = {trzymam: false, arkusz: false, reka: false, karta: document.hidden}; przejscie = false; odtw.hidden = false; $('podklad').hidden = false; odtw.style.transform = ''; odtw.style.opacity = ''; kadr.style.transform = ''; document.documentElement.style.overflow = 'hidden';
+  try { if (!(history.state && history.state.story)) history.pushState({story: 1}, '', location.href); wHist = true; } catch (e) {}
+  rozmiar(); ustawKrok(r, k || 0); tOst = 0; if (!raf) raf = requestAnimationFrame(klatka); $('pauza').classList.remove('wl');
+  odtw.animate && !spokojnie && odtw.animate([{transform: 'translateY(6%) scale(.96)', opacity: 0}, {transform: 'none', opacity: 1}], {duration: 220, easing: 'ease-out'}); $('zamknij').focus({preventScroll: true}); }
+function zamknij(zHistorii) { if (!otwarty) return; otwarty = false; arkuszZamknij(true); odtw.hidden = true; $('podklad').hidden = true; document.documentElement.style.overflow = ''; if (raf) cancelAnimationFrame(raf); raf = 0;
+  if (wHist && !zHistorii) { wHist = false; try { history.back(); } catch (e) {} } wHist = false; setTimeout(() => { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }, 60);
+  stanKafli(); const n = KAFLE[Math.min(NR - 1, rozdz)]; n.scrollIntoView({block: 'nearest'}); n.focus({preventScroll: true}); }
+addEventListener('popstate', () => { if (otwarty) { wHist = false; zamknij(true); } });
+function zalicz() { obejrzane[ROZDZ[rozdz].id] = 1; zapisz(); }
+function dalej(sam) {      // następny krok; na końcu rozdziału: w trybie „całość” następny rozdział, inaczej powrót do kafelków
+  if (!podpWidziana && !sam) { podpWidziana = true; try { localStorage.setItem(KLUCZ + '-podp', '1'); } catch (e) {} }
+  const R = ROZDZ[rozdz]; if (krok < R.kroki.length - 1) return ustawKrok(rozdz, krok + 1);
+  zalicz(); if (rozdz < NR - 1 && (calosc || !sam)) return zmienRozdzial(1, true); if (sam || rozdz === NR - 1) zamknij(); }
+function wstecz() { if (krok > 0) return ustawKrok(rozdz, krok - 1); if (rozdz > 0 && tKroku < 600) return zmienRozdzial(-1, true, true); tKroku = 0; brudne = true; }
+function zmienRozdzial(kier, plynnie, naKoniec) { const n = rozdz + kier; if (n < 0 || n >= NR) { odbij(kier); return false; } if (kier > 0 && krok === ROZDZ[rozdz].kroki.length - 1 && tKroku > ROZDZ[rozdz].kroki[krok].ms * 0.5) zalicz();
+  const k = naKoniec ? ROZDZ[n].kroki.length - 1 : 0; if (!plynnie || spokojnie || !kadr.animate) { ustawKrok(n, k); kadr.style.transform = ''; return true; }
+  przejscie = true; const W = odtw.clientWidth, od = kadr.style.transform || 'translateX(0)'; kadr.animate([{transform: od}, {transform: 'translateX(' + (-kier * W) + 'px)'}], {duration: 170, easing: 'ease-in'}).onfinish = () => { ustawKrok(n, k); rysuj(); kadr.style.transform = '';
+    kadr.animate([{transform: 'translateX(' + (kier * W * 0.6) + 'px)', opacity: 0.4}, {transform: 'none', opacity: 1}], {duration: 220, easing: 'ease-out'}).onfinish = () => { przejscie = false; tOst = 0; }; }; return true; }
+function odbij(kier) { const od = kadr.style.transform || 'translateX(0)'; kadr.style.transform = ''; if (kadr.animate && !spokojnie) kadr.animate([{transform: od}, {transform: 'translateX(' + (-kier * 14) + 'px)'}, {transform: 'none'}], {duration: 260, easing: 'ease-out'}); }
+
+// gesty: dotknięcie z prawej/lewej = krok dalej/wstecz, przytrzymanie = pauza, przesunięcie w bok = rozdział, w dół = wyjście
+let g = null;
+gesty.addEventListener('pointerdown', e => { if (g || przejscie || (e.pointerType === 'mouse' && e.button)) return; g = {id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), os: '', dx: 0, dy: 0, dlugo: false, vx: 0, vy: 0, px: e.clientX, py: e.clientY, pt: performance.now()};
+  try { gesty.setPointerCapture(e.pointerId); } catch (er) {} g.timer = setTimeout(() => { if (g && !g.os) { g.dlugo = true; pauzy.trzymam = true; $('pauza').classList.add('wl'); } }, 230); });
+gesty.addEventListener('pointermove', e => { if (!g || e.pointerId !== g.id) return; g.dx = e.clientX - g.x; g.dy = e.clientY - g.y; const t = performance.now(); if (t - g.pt > 8) { g.vx = (e.clientX - g.px) / (t - g.pt); g.vy = (e.clientY - g.py) / (t - g.pt); g.px = e.clientX; g.py = e.clientY; g.pt = t; }
+  if (!g.os && Math.hypot(g.dx, g.dy) > 10) { g.os = Math.abs(g.dx) > Math.abs(g.dy) ? 'x' : (g.dy > 0 ? 'y' : 'g'); clearTimeout(g.timer); pauzy.trzymam = true; }
+  if (g.os === 'x') { const kon = (g.dx > 0 && rozdz === 0) || (g.dx < 0 && rozdz === NR - 1); kadr.style.transform = 'translateX(' + (kon ? g.dx * 0.25 : g.dx) + 'px)'; }
+  else if (g.os === 'y') { const d = Math.max(0, g.dy), H = odtw.clientHeight; odtw.style.transform = 'translateY(' + d + 'px) scale(' + (1 - Math.min(0.12, d / H * 0.25)) + ')'; odtw.style.borderRadius = '18px'; $('podklad').style.opacity = String(1 - Math.min(0.7, d / H)); } });
+const koniecGestu = (e, anulowany) => { if (!g || e.pointerId !== g.id) return; const q = g; g = null; clearTimeout(q.timer); pauzy.trzymam = false; $('pauza').classList.toggle('wl', pauzy.reka); tOst = 0;
+  if (q.os === 'x') { const W = odtw.clientWidth, kier = q.dx < 0 ? 1 : -1; if (!anulowany && (Math.abs(q.dx) > W * 0.22 || Math.abs(q.vx) > 0.45) && Math.sign(q.vx || q.dx) === Math.sign(q.dx)) { if (!zmienRozdzial(kier, true)) return; } else { const od = kadr.style.transform; kadr.style.transform = ''; kadr.animate && kadr.animate([{transform: od}, {transform: 'none'}], {duration: 160, easing: 'ease-out'}); } return; }
+  if (q.os === 'y') { const H = odtw.clientHeight, wyjscie = !anulowany && (q.dy > H * 0.18 || q.vy > 0.5) && q.dy > 30, od = odtw.style.transform; $('podklad').style.opacity = '';
+    if (wyjscie && odtw.animate && !spokojnie) { odtw.animate([{transform: od, opacity: 1}, {transform: 'translateY(' + H + 'px) scale(.9)', opacity: 0.4}], {duration: 180, easing: 'ease-in'}).onfinish = () => { odtw.style.transform = ''; odtw.style.borderRadius = ''; zamknij(); }; }
+    else if (wyjscie) { odtw.style.transform = ''; odtw.style.borderRadius = ''; zamknij(); }
+    else { odtw.style.transform = ''; odtw.style.borderRadius = ''; odtw.animate && odtw.animate([{transform: od}, {transform: 'none'}], {duration: 160, easing: 'ease-out'}); } return; }
+  if (q.os || anulowany) return;      // ruch w górę albo przerwany dotyk: nic
+  if (q.dlugo) return;      // koniec przytrzymania: tylko wznowienie
+  if (pauzy.reka) { pauzy.reka = false; $('pauza').classList.remove('wl'); return; }
+  const r = gesty.getBoundingClientRect(); if (q.x - r.left < r.width * 0.3) wstecz(); else dalej(false); };
+gesty.addEventListener('pointerup', e => koniecGestu(e, false)); gesty.addEventListener('pointercancel', e => koniecGestu(e, true));
+gesty.addEventListener('contextmenu', e => e.preventDefault());
+$('zamknij').onclick = () => zamknij();
+$('kl-wstecz').onclick = wstecz; $('kl-dalej').onclick = () => dalej(false); $('kl-pauza').onclick = () => { pauzy.reka = !pauzy.reka; $('pauza').classList.toggle('wl', pauzy.reka); tOst = 0; };
+addEventListener('keydown', e => { if (!otwarty) return; if (e.key === 'Escape') { if (!arkusz.hidden) arkuszZamknij(); else zamknij(); } else if (!arkusz.hidden) return; else if (e.key === 'ArrowRight') dalej(false); else if (e.key === 'ArrowLeft') wstecz(); else if (e.key === ' ') { e.preventDefault(); $('kl-pauza').click(); } });
+addEventListener('resize', () => { if (otwarty) rozmiar(); }); if (window.ResizeObserver) new ResizeObserver(() => { if (otwarty) rozmiar(); }).observe($('napis'));
+document.addEventListener('visibilitychange', () => { pauzy.karta = document.hidden; tOst = 0; });
+
+// „Więcej ›” – pełny opis rozdziału i źródła (pokaz stoi)
+function arkuszOtworz() { const R = ROZDZ[rozdz]; $('ark-tyt').textContent = R.nr + '. ' + R.tyt; const t = $('ark-tresc'); t.textContent = '';
+  const dod = (zn, kl, tx) => { const e = document.createElement(zn); if (kl) e.className = kl; e.textContent = tx; t.appendChild(e); return e; };
+  R.kroki.forEach((K, i) => { const h = dod('h3', '', (i + 1) + '. ' + K.k); if (i === krok) h.id = 'ark-tu'; dod('p', '', K.t); if (K.w && K.w[0] && K.w[0] !== K.t) dod('p', '', K.w[0]); if (K.w && K.w[1]) dod('p', 'zr', 'Skąd to wiemy: ' + K.w[1]); });
+  dod('p', 'mk', 'W prototypie: ' + R.nota + '. ' + (R.scena === 'lod' ? 'W stronie ten rysunek jest pełniejszy (podziałka wysokości, ruch wody).' : R.scena === 'mapa' ? 'W stronie ten rozdział pokaże model 3D dna.' : 'Rysunek z tych samych danych co przekrój w stronie.'));
+  arkusz.hidden = false; pauzy.arkusz = true; t.scrollTop = 0; const tu = $('ark-tu'); if (tu && krok) t.scrollTop = tu.offsetTop - t.offsetTop - 6; $('ark-zamknij').focus({preventScroll: true}); }
+function arkuszZamknij(cicho) { if (arkusz.hidden) return; arkusz.hidden = true; pauzy.arkusz = false; tOst = 0; arkusz.querySelector('.karta').style.transform = ''; if (!cicho) $('wiecej').focus({preventScroll: true}); }
+$('wiecej').onclick = arkuszOtworz; $('ark-zamknij').onclick = () => arkuszZamknij();
+arkusz.addEventListener('click', e => { if (e.target === arkusz) arkuszZamknij(); });
+{ let a = null; const gl = arkusz.querySelector('.glowa'), ka = arkusz.querySelector('.karta');      // arkusz zamyka też pociągnięcie za głowę w dół
+  gl.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; a = {id: e.pointerId, y: e.clientY}; try { gl.setPointerCapture(e.pointerId); } catch (er) {} });
+  gl.addEventListener('pointermove', e => { if (a && e.pointerId === a.id) ka.style.transform = 'translateY(' + Math.max(0, e.clientY - a.y) + 'px)'; });
+  const kon = e => { if (!a || e.pointerId !== a.id) return; const d = e.clientY - a.y; a = null; if (d > 70) arkuszZamknij(); else ka.style.transform = ''; }; gl.addEventListener('pointerup', kon); gl.addEventListener('pointercancel', kon); }
+
+// wejście z adresu: #rozdzial-3 albo #rozdzial-3-2 (krok), #calosc – pod kody QR i linki z mapy
+{ const m = /^#rozdzial-(\d+)(?:-(\d+))?$/.exec(location.hash || ''); if (m && +m[1] >= 1 && +m[1] <= NR) otworz(+m[1] - 1, ogr((+m[2] || 1) - 1, 0, ROZDZ[+m[1] - 1].kroki.length - 1), false); else if (location.hash === '#calosc') otworz(0, 0, true); }
+window.GLEBINY_STORY = {stan: () => ({otwarty, rozdz, krok, tKroku, pauza: pauza(), calosc, obejrzane: Object.assign({}, obejrzane), arkusz: !arkusz.hidden, mapa: MAPA.ok}), ROZDZ, otworz, zamknij, skocz: (r, k, u) => { ustawKrok(r, k); tKroku = (u == null ? 1 : u) * ROZDZ[r].kroki[k].ms; pauzy.reka = true; brudne = true; }, graj: () => { pauzy.reka = false; tOst = 0; }};      // do testów
+})();
+</script>
+</body>
+</html>

@@ -144,7 +144,7 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
       const w = scena.clientWidth, h = scena.clientHeight; if (!w || !h) return {x: 0, z: 0.2, r: O.rBaz || 12};
       kT.aspect = w / h; kT.updateProjectionMatrix();
       const y0 = dol == null ? 0 : dol, y1 = Math.max(geo.boundingBox.max.y * 0.6, gora || 0), tel = w < 600;
-      const xM = 1 - 12 / w * 2, yG = 1 - (tel ? 46 : 40) / h * 2, yD = -1 + (tel ? 34 : 30) / h * 2, yS = (yG + yD) / 2;      // zapas w pikselach: boki, góra, dół
+      const xM = 1 - 12 / w * 2, yG = 1 - (tel ? 46 : 40) / h * 2, yD = -1 + ((tel ? 34 : 30) + (K.zapasDol ? K.zapasDol() : 0)) / h * 2, yS = (yG + yD) / 2;      // zapas w pikselach: boki, góra, dół
       let cx = 0, cz = 0.2, r = 12; const z = [0, 0, 0, 0];
       const rzut = rr => { kT.position.set(cx + rr * Math.sin(ph) * Math.sin(th), Math.max(0.15, rr * Math.cos(ph)), cz + rr * Math.sin(ph) * Math.cos(th)); cT.set(cx, 0, cz); kT.lookAt(cT); kT.updateMatrixWorld();
         z[0] = z[2] = 9; z[1] = z[3] = -9;
@@ -247,7 +247,7 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
     let mStrum = null, pStrum = null, bezWysp = false, bezLasu = false;      // mStrum: wstęga wody pod lodem w osi rynny (budowana niżej, przy „drugim dnie”)
     function prologScena(pr) {      // pr = null: prolog wyłączony
       const wl = !!pr; mIce.visible = wl && pr.lodA > 0.01 && pr.adv > 0.01; mSzcz.visible = mPek.visible = mPekO.visible = wl && pr.szcz > 0.01; mWal.visible = wl && pr.waly > 0.01; if (mStrum) mStrum.visible = wl && pr.strum > 0.01;
-      woda3.visible = !wl || pr.woda; U.uWyryj.value = wl ? pr.wyryj : 0; bezWysp = wl && pr.krok !== 3; bezLasu = wl && !pr.woda; etPro.forEach(o => { o.ukryj = true; });
+      woda3.visible = !wl || pr.woda; U.uWyryj.value = wl ? pr.wyryj : 0; bezWysp = wl && !pr.woda; bezLasu = wl && !pr.woda; etPro.forEach(o => { o.ukryj = true; });
       if (!wl) return;
       const H = LOD_WYS * pr.grub, yG = LOD_DOL + H;
       mIce.material.uniforms.uA.value = pr.lodA; mIce.material.uniforms.uK.value = pr.krok === 2 ? 0.62 : pr.krok === 3 ? 0.72 : 0.82;
@@ -260,11 +260,7 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
         sL.set(0.045, Math.max(1e-4, (q.w.wys + 7) * PRZEW / 1000 * pr.waly), 0.13); vL.set(v.x, -6 * PRZEW / 1000, v.z); m4L.compose(vL, qL, sL); mWal.setMatrixAt(i, m4L); });      // wał rośnie do wysokości wyspy
       mSzcz.instanceMatrix.needsUpdate = mWal.instanceMatrix.needsUpdate = mPek.instanceMatrix.needsUpdate = mPekO.instanceMatrix.needsUpdate = true;
       const [a, b] = etPro, pd = (o, t, v) => { if (o.e.textContent !== t) o.e.textContent = t; o.v.copy(v); o.ukryj = false; };
-      if (pr.krok === 1) { pd(a, 'lądolód · grubość: setki metrów (wiedza ogólna) · nie w skali', new THREE.Vector3(-0.2, yG + 0.02, Z_PN + MD.wys_m / 1000 * pr.adv * 0.55));
-        if (pr.u > 0.55) pd(b, 'lododział lobów Odry i Wisły: wysoczyzna Bawernicy →', new THREE.Vector3(MD.szer_m / 2000, yG, 0.5)); }
-      else if (pr.krok === 2 && pStrum) pd(a, 'woda pod lodem wyrywa rynnę', new THREE.Vector3(pStrum.x, yG * 0.5, pStrum.z));
-      else if (pr.krok === 3) { const q = SZ.find(z => z.w.nr === 4) || SZ[0]; if (q) pd(a, 'szczeliny w lodzie → wały piasku i żwiru → dziś wyspy', naModel(q.w.xy[0], q.w.xy[1], 0).setY(yG + 0.02)); }
-      else pd(a, pr.woda ? 'pierwsze jezioro · ok. 13 tys. lat temu · 116 m' : 'lądolód topnieje · w rynnie zostają bryły martwego lodu', naModel(409300, 714400, 8));
+      if (!pr.rys) pd(a, pr.woda ? 'pierwsze jezioro · ok. 13 tys. lat temu · 116 m' : 'bryły martwego lodu w rynnie', naModel(409300, 714400, 8));      // kroki 1–4 prologu rysuje przekrój 2D (index.html: RYS) – model czeka pod nim bez podpisów
     }
     function epoka(st) {      // st = null: maszyna czasu wyłączona; inaczej {lod: 0–1, odp: 0–1, poz: obniżenie [m], dawne: scena sprzed dziś}
       const P0 = K.prolog(), pr = st && P0 && P0.st; prologScena(pr || null);
@@ -495,7 +491,7 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
     // Podpisy na modelu (po recenzji C1–C3): zachłanne rozmieszczanie według priorytetu. Podpis, który nachodzi na już postawiony (albo na wstęgę,
     // przyciski czy podpowiedź), znika – numer wyspy najpierw próbuje wersji krótkiej. Podpis wychodzący za kadr: ważne (prio ≤ 1) dosuwamy do krawędzi,
     // pozostałe chowamy. Wymiary podpisu mierzymy raz dla danego tekstu (bez odczytu układu w każdej klatce).
-    const PRZESZK = ['wstega', 'podpowiedz', 'ciecie-podp', 'prolog-podp'].map(id => document.getElementById(id)).concat([document.querySelector('.mapa-przyciski')]);
+    const PRZESZK = ['wstega', 'podpowiedz', 'ciecie-podp', 'prolog-podp', 'prolog-napis', 'pokaz-zamknij'].map(id => document.getElementById(id)).concat([document.querySelector('.mapa-przyciski')]);
     const wymiar = (o, t) => { let q = o.wym[t]; if (!q) { if (o.e.textContent !== t) o.e.textContent = t; const d = o.e.style.display; o.e.style.display = ''; q = o.wym[t] = [o.e.offsetWidth, o.e.offsetHeight]; o.e.style.display = d; } return q; };
     const zachodzi = (a, L) => L.some(b => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]);
     function podpisy() { const w = scena.clientWidth, h = scena.clientHeight, daleko = O.r > (w < 600 ? 6.5 : 9);      // z daleka same numery wysp, bez głębin i wraku – żeby podpisy się nie zlewały

@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1c2e">
+<title>Jezioro Jasień – intro (wersja próbna)</title>
+<link rel="preload" href="kroje/alegreya.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/plakat.webp" as="image" type="image/webp">
+<style>
+/* Intro strony Jeziora Jasień – PROTOTYP (wersja próbna). Jeden plik + media/ + kroje/. Bez bibliotek, bez obcych domen.
+   Warstwy sceny (od spodu): plakat → film → kadry z drona (sceny 2 i 3) → przyciemnienia → teksty → pasek postępu i przyciski. */
+@font-face{font-family:"Alegreya";src:url(kroje/alegreya.woff2) format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(kroje/alegreya-sans-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(kroje/alegreya-sans-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+:root{
+  --akcent:#bb4a1c; --akcent-jasny:#ffc9a8; --noc:#0b1c2e; --bialy:#fff; --mgla:rgba(255,255,255,.86);
+  --f-tytul:"Alegreya",Georgia,"Times New Roman",serif; --f-tekst:"Alegreya Sans","Segoe UI",system-ui,sans-serif;
+  --bok:max(20px,env(safe-area-inset-left)); --gora:max(10px,env(safe-area-inset-top)); --dol:max(14px,env(safe-area-inset-bottom));
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--noc);color:var(--bialy);font:400 18px/1.4 var(--f-tekst);overflow:hidden;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+p,h1,h2{margin:0}
+:focus-visible{outline:3px solid var(--akcent-jasny);outline-offset:2px}
+
+/* tło pod ramką na szerokim ekranie: rozmyty plakat */
+.tlo{position:fixed;inset:-40px;background:url(media/plakat.webp) center/cover;filter:blur(28px) brightness(.5) saturate(1.1);display:none}
+
+.scena{position:fixed;inset:0;height:100vh;height:100dvh;overflow:hidden;background:#27598f;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.obraz{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block}
+#plakat{transform-origin:50% 36%}
+#film{opacity:0;transition:opacity .9s ease}
+.gra #film{opacity:1}
+/* wariant bez filmu (oszczędzanie danych, ograniczony ruch, zablokowane autoodtwarzanie): plakat bardzo powoli się zbliża */
+.bezfilmu #plakat{animation:zblizenie 40s ease-in-out infinite alternate}
+@keyframes zblizenie{from{transform:scale(1)}to{transform:scale(1.07)}}
+
+/* kadry z drona – scena 2 (rynna z wyspami) i scena 3 (Wyspa z kutrem); zdjęcie poziome w pionowym kadrze: wysokość = kadr,
+   powolna panorama w poziomie. --od / --do = który punkt szerokości zdjęcia (w %) stoi na środku kadru na początku i na końcu. */
+.dron{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.1s ease;background:#1b2836}
+.dron img{position:absolute;top:0;left:50%;height:100%;width:auto;max-width:none;transform:translateX(calc(var(--od) * -1%));will-change:transform}
+#d2{--od:31;--do:41}
+#d3{--od:43;--do:50}
+[data-scena="1"] #d2,[data-scena="2"] #d3{opacity:1}
+[data-scena="1"] #d2 img,[data-scena="2"] #d3 img{animation:lot 10s ease-out forwards}
+@keyframes lot{from{transform:translateX(calc(var(--od) * -1%))}to{transform:translateX(calc(var(--do) * -1%))}}
+@media (min-aspect-ratio:16/9){
+  .dron img{top:50%;left:0;width:100%;height:auto;transform:translateY(-50%)}
+  [data-scena="1"] #d2 img,[data-scena="2"] #d3 img{animation-name:lot-poziomo}
+  @keyframes lot-poziomo{from{transform:translateY(-53%)}to{transform:translateY(-47%)}}
+  [data-scena="2"] #d3 img{animation-name:lot-poziomo-dol}
+  @keyframes lot-poziomo-dol{from{transform:translateY(-52%)}to{transform:translateY(-59%)}}
+}
+
+/* przyciemnienia pod tekst: góra (pasek, tytuł) i dół (zdania) */
+.cien{position:absolute;left:0;right:0;pointer-events:none;transition:opacity .8s ease}
+.cien.g{top:0;height:34%;background:linear-gradient(rgba(6,20,38,.62),rgba(6,20,38,0))}
+.cien.d{bottom:0;height:72%;background:linear-gradient(rgba(6,20,38,0),rgba(6,20,38,.5) 34%,rgba(6,20,38,.86) 70%,rgba(6,20,38,.94))}
+[data-scena="-1"] .cien.g{height:46%;background:linear-gradient(rgba(6,20,38,.66),rgba(6,20,38,.34) 55%,rgba(6,20,38,0))}
+[data-scena="-1"] .cien.d{height:50%}
+
+/* góra: pasek postępu + głośnik + pomiń */
+.gora{position:absolute;top:0;left:0;right:0;padding:var(--gora) var(--bok) 0;z-index:5}
+.pasek{display:flex;gap:5px;height:3px}
+.pasek i{flex:1;background:rgba(255,255,255,.34);border-radius:2px;overflow:hidden}
+.pasek b{display:block;height:100%;width:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.rzad{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;min-height:48px}
+.marka{font:700 .95rem/1 var(--f-tytul);letter-spacing:.02em;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.rzad .prawa{display:flex;align-items:center;gap:6px;margin-right:-8px}
+.okr{min-width:48px;min-height:48px;border:0;border-radius:999px;background:rgba(6,20,38,.42);display:inline-flex;align-items:center;justify-content:center;padding:0 14px;font-weight:700;font-size:1rem;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#glosnik{padding:0;width:48px}
+#glosnik svg{width:24px;height:24px}
+#glosnik .fale,#glosnik[aria-pressed="true"] .krzyz{display:none}
+#glosnik[aria-pressed="true"] .fale{display:inline}
+[data-scena="-1"] .pasek,[data-scena="-1"] #glosnik,[data-scena="-1"] .marka{visibility:hidden}
+
+/* teksty */
+.tresc{position:absolute;left:0;right:0;bottom:0;padding:0 var(--bok) calc(var(--dol) + 26px);z-index:3;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s;pointer-events:none}
+.tresc.teraz{opacity:1;visibility:visible;transition:opacity .5s ease;pointer-events:auto}
+.tresc>*{opacity:0;transform:translateY(14px)}
+.tresc.teraz>*{animation:wejscie .9s cubic-bezier(.2,.7,.2,1) both}
+.tresc.teraz>:nth-child(2){animation-delay:.25s}
+.tresc.teraz>:nth-child(3){animation-delay:.6s}
+.tresc.teraz>:nth-child(4){animation-delay:.9s}
+.tresc.teraz>:nth-child(5){animation-delay:1.1s}
+@keyframes wejscie{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.etap{font:700 .875rem/1.2 var(--f-tekst);letter-spacing:.12em;text-transform:uppercase;color:var(--akcent-jasny);margin-bottom:10px}
+.zdanie{font:700 clamp(1.7rem,7.7vw,2.45rem)/1.12 var(--f-tytul);text-wrap:balance;text-shadow:0 1px 14px rgba(4,14,28,.55);max-width:17em}
+.dopow{font-size:1.125rem;line-height:1.4;color:var(--mgla);margin-top:12px;max-width:27em;text-wrap:pretty;text-shadow:0 1px 8px rgba(4,14,28,.6)}
+
+.podpis{font-size:.875rem;line-height:1.3;color:var(--mgla);margin-top:8px;text-shadow:0 1px 6px rgba(4,14,28,.7)}
+
+/* ekran 0 */
+#start{top:0;display:flex;flex-direction:column;justify-content:space-between;padding-top:calc(var(--gora) + 62px)}
+#start h1{font:700 clamp(2.6rem,13vw,4rem)/1 var(--f-tytul);letter-spacing:-.01em;text-shadow:0 2px 18px rgba(4,14,28,.5)}
+#start .pod{font-size:1.125rem;margin-top:12px;max-width:19em;color:#fff;text-shadow:0 1px 8px rgba(4,14,28,.7)}
+.guziki{display:grid;gap:10px}
+.guzik{min-height:54px;border:0;border-radius:12px;padding:10px 18px;font-weight:700;font-size:1.125rem;background:var(--akcent);color:#fff;box-shadow:0 6px 22px rgba(0,0,0,.28);text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.guzik.drugi{background:rgba(6,20,38,.5);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.guziki small{text-wrap:balance;font-size:.875rem;color:var(--mgla);text-align:center;margin-top:2px}
+
+/* scena 3: nagłówek u góry, fakty na dole – wyspa pośrodku kadru zostaje odsłonięta */
+#s3{top:0;display:flex;flex-direction:column;justify-content:space-between;padding-top:calc(var(--gora) + 66px)}
+[data-scena="2"] .cien.g{height:40%;background:linear-gradient(rgba(6,20,38,.8),rgba(6,20,38,.5) 60%,rgba(6,20,38,0))}
+[data-scena="2"] .cien.d{height:44%}
+[data-scena="3"] .cien.d{height:92%;background:linear-gradient(rgba(6,20,38,0),rgba(6,20,38,.62) 30%,rgba(6,20,38,.88) 60%,rgba(6,20,38,.95))}
+#s3 .dopow{margin-top:10px;font-size:1.0625rem}
+[data-scena="1"] .cien.d{height:62%}
+#s3 .liczby{margin-top:0}
+/* scena 3: liczby */
+.liczby{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;padding:0;list-style:none}
+.liczby li{background:rgba(6,20,38,.58);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:8px 4px 7px;text-align:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.liczby b{display:block;font:700 1.45rem/1 var(--f-tytul);font-variant-numeric:tabular-nums;white-space:nowrap}
+.liczby span{display:block;font-size:.8125rem;line-height:1.15;color:var(--mgla);margin-top:4px}
+
+/* scena 4: kafle */
+.kafle{display:grid;gap:8px;margin-top:14px}
+.kafel{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;min-height:58px;padding:8px 14px;border-radius:12px;background:rgba(6,20,38,.55);border:1px solid rgba(255,255,255,.26);color:#fff;text-decoration:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.kafel b{font:700 1.25rem/1.1 var(--f-tytul)}
+.kafel span{grid-column:1;font-size:.9375rem;line-height:1.2;color:var(--mgla)}
+.kafel i{grid-column:2;grid-row:1 / span 2;font-style:normal;font-size:1.5rem;color:var(--akcent-jasny)}
+#s4 .guzik{margin-top:12px;width:100%}
+
+.proba{position:absolute;left:0;right:0;bottom:var(--dol);text-align:center;font-size:.75rem;letter-spacing:.06em;color:rgba(255,255,255,.72);z-index:4;pointer-events:none}
+.zaslona{position:absolute;inset:0;background:var(--noc);opacity:0;pointer-events:none;transition:opacity .55s ease;z-index:9}
+.wyjscie .zaslona{opacity:1}
+
+/* telefon poziomo: kadr wypełnia ekran, tekst po lewej */
+@media (orientation:landscape) and (max-height:520px){
+  .obraz{object-position:50% 30%}
+  .cien.d{height:100%;background:linear-gradient(90deg,rgba(6,20,38,.88),rgba(6,20,38,.62) 45%,rgba(6,20,38,0) 78%)}
+  [data-scena="-1"] .cien.d{height:100%}
+  .tresc{right:auto;width:min(64%,34rem);padding-bottom:calc(var(--dol) + 22px)}
+  .zdanie{font-size:clamp(1.45rem,4vw,1.9rem)}
+  .dopow{font-size:1rem;margin-top:8px}
+  .etap{margin-bottom:6px}
+  #start{width:min(60%,30rem);padding-top:calc(var(--gora) + 14px)}
+  #start h1{font-size:clamp(2.2rem,6.5vw,3rem)}
+  #start .pod{font-size:1rem;margin-top:6px}
+  .guzik{min-height:48px;font-size:1rem}
+  .guziki small{display:none}
+  .liczby{margin-top:10px}.liczby b{font-size:1.35rem}
+  #s4{width:min(92%,48rem)}
+  .kafle{grid-template-columns:repeat(3,1fr);margin-top:8px}
+  .kafel{min-height:52px;padding:6px 10px}.kafel b{font-size:1.1rem}.kafel span{font-size:.875rem}
+  #s4 .guzik{margin-top:8px;width:auto;display:inline-flex;padding:8px 28px}
+  .proba{text-align:right;padding-right:var(--bok)}
+  #s3{justify-content:flex-end;gap:8px;padding-top:0;width:min(70%,36rem)}
+  #s3 .zdanie{max-width:none;font-size:clamp(1.3rem,3.6vw,1.7rem)}#s3 .podpis,#s3 .etap{display:none}#s3 .dopow{margin-top:6px;font-size:.9375rem}
+  .liczby li{padding:5px 4px}.liczby b{font-size:1.2rem}
+  [data-scena="2"] .cien.g{height:34%}[data-scena="2"] .cien.d,[data-scena="1"] .cien.d,[data-scena="3"] .cien.d{height:100%;background:linear-gradient(90deg,rgba(6,20,38,.88),rgba(6,20,38,.62) 45%,rgba(6,20,38,0) 78%)}
+}
+/* komputer i tablet: pionowa ramka pośrodku na rozmytym tle */
+@media (min-width:700px) and (min-height:521px){
+  .tlo{display:block}
+  .scena{inset:auto;top:50%;left:50%;height:min(100vh - 32px,900px);height:min(100dvh - 32px,900px);aspect-ratio:9/16;transform:translate(-50%,-50%);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+  .zdanie{font-size:clamp(1.7rem,3.6vh,2.3rem)}
+  #start h1{font-size:clamp(2.8rem,7vh,3.8rem)}
+}
+@media (prefers-reduced-motion:reduce){
+  .tresc>*{transform:none}
+  @keyframes wejscie{from{opacity:0}to{opacity:1}}
+  .dron img{animation:none !important}
+  .bezfilmu #plakat{animation-duration:80s}
+}
+</style>
+</head>
+<body>
+<div class="tlo" aria-hidden="true"></div>
+
+<main class="scena bezfilmu" id="scena" data-scena="-1" aria-label="Wprowadzenie: Jezioro Jasień">
+  <picture>
+    <source srcset="media/plakat.webp" type="image/webp">
+    <img class="obraz" id="plakat" src="media/plakat.jpg" width="720" height="1280" alt="Spokojna tafla jeziora, pośrodku mała wyspa porośnięta drzewami" fetchpriority="high" decoding="async">
+  </picture>
+  <!-- film bez dźwięku; źródło dokłada skrypt dopiero po pokazaniu pierwszego ekranu (plakat nie czeka na film) -->
+  <video class="obraz" id="film" muted playsinline loop preload="none" poster="media/plakat.webp" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+  <div class="dron" id="d2" aria-hidden="true"><img alt="" width="1956" height="1100" decoding="async" data-src="media/dron-wyspy.webp"></div>
+  <div class="dron" id="d3" aria-hidden="true"><img alt="" width="1956" height="1100" decoding="async" data-src="media/dron-kuter.webp"></div>
+  <div class="cien g"></div><div class="cien d"></div>
+
+  <div class="gora">
+    <div class="pasek" id="pasek" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    <div class="rzad">
+      <span class="marka">Jezioro Jasień</span>
+      <span class="prawa">
+        <button type="button" class="okr" id="glosnik" aria-pressed="false" aria-label="Dźwięk jeziora" title="Dźwięk: włącz / wyłącz">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><g class="fale"><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></g><g class="krzyz"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg>
+        </button>
+        <button type="button" class="okr" id="pomin">Pomiń ›</button>
+      </span>
+    </div>
+  </div>
+
+  <!-- EKRAN 0 -->
+  <section class="tresc teraz" id="start" data-nr="-1">
+    <div>
+      <h1>Jezioro Jasień</h1>
+      <p class="pod">Skąd się wzięło i co na nim zobaczysz. Opowieść trwa niecałe pół minuty.</p>
+    </div>
+    <div class="guziki">
+      <button type="button" class="guzik" id="z-dzwiekiem">🔊 Włącz dźwięk i płyń</button>
+      <button type="button" class="guzik drugi" id="bez-dzwieku">Bez dźwięku</button>
+      <small>Na filmie: Pierwsza wyspa. Ptaki nagrane nad wodą razem z filmem.</small>
+    </div>
+  </section>
+
+  <div aria-live="polite">
+  <!-- SCENA 1 -->
+  <section class="tresc" id="s1" data-nr="0" aria-hidden="true">
+    <p class="etap">O co tu chodzi</p>
+    <h2 class="zdanie">To jezioro wyżłobiła woda płynąca pod lądolodem.</h2>
+    <p class="dopow">Stąd jego kształt: długa, głęboka rynna wyryta pod lodem.</p>
+  </section>
+  <!-- SCENA 2 -->
+  <section class="tresc" id="s2" data-nr="1" aria-hidden="true">
+    <p class="etap">Kiedy to się zaczęło</p>
+    <h2 class="zdanie">Ta historia ma ponad 13 tysięcy lat.</h2>
+    <p class="dopow">Gdy lód stopniał, rynnę wypełniła woda. Około 13 tysięcy lat temu stała 3,3 m wyżej niż dziś. Sama rynna jest jeszcze starsza.</p>
+  </section>
+  <!-- SCENA 3 (tło: kadr z drona) -->
+  <section class="tresc" id="s3" data-nr="2" aria-hidden="true">
+    <div class="naglowek">
+      <p class="etap">Co tu jest dziś</p>
+      <h2 class="zdanie">Osiem wysp i ani jednej motorówki.</h2>
+    </div>
+    <div class="fakty">
+    <ul class="liczby">
+      <li><b>575 ha</b><span>lustro wody</span></li>
+      <li><b>32,2 m</b><span>największa głębia</span></li>
+      <li><b>52</b><span>tonie rybackie</span></li>
+    </ul>
+    <p class="dopow">Na pierwszym planie Wyspa z kutrem. Przy jej brzegu leży wrak kutra rybackiego.</p>
+    <p class="podpis">Dalej Jasień Północny z Pierwszą i Drugą wyspą.</p>
+    </div>
+  </section>
+  <!-- SCENA 4 -->
+  <section class="tresc" id="s4" data-nr="3" aria-hidden="true">
+    <p class="etap">Co możesz zrobić</p>
+    <h2 class="zdanie">Wybierz, od czego zaczniesz.</h2>
+    <nav class="kafle" aria-label="Trzy części strony">
+      <a class="kafel" data-wyjscie href="../#rejs"><b>Rejs</b><span>Jezioro do opłynięcia kajakiem.</span><i aria-hidden="true">›</i></a>
+      <a class="kafel" data-wyjscie href="../#glebiny"><b>Głębiny</b><span>Co kryje dno: głębiny, górki i tonie rybackie.</span><i aria-hidden="true">›</i></a>
+      <a class="kafel" data-wyjscie href="../#wyspy"><b>Osiem wysp</b><span>Osiem wysp liczonych od mostu.</span><i aria-hidden="true">›</i></a>
+    </nav>
+    <a class="guzik" data-wyjscie href="../" id="wyplywamy">Wypływamy</a>
+  </section>
+  </div>
+
+  <p class="proba">wersja próbna intro</p>
+  <div class="zaslona" aria-hidden="true"></div>
+</main>
+
+<!-- zapas dla przeglądarek bez Web Audio: zwykły odtwarzacz w pętli (źródło dokłada skrypt po dotknięciu) -->
+<audio id="dzwiek-zapas" loop preload="none"></audio>
+
+<script>
+(function () {
+  'use strict';
+  // ---------- USTAWIENIA (do zmiany przy wpinaniu w stronę) ----------
+  var CZASY = [5000, 6500, 6500, 6000];          // ms na scenę 1–4; razem 24 s
+  var FILM = 'media/jezioro.mp4';
+  // Trzy warstwy dźwięku. Każda: plik-pętla (treść okresowa o okresie „okres” sekund, z zapasem „od” s na początku pliku),
+  // głośność 0–1. Warstwa bez pliku (src: null) jest pomijana – miejsce gotowe na osobne nagrania wody i szumu drzew.
+  var WARSTWY = [
+    {id: 'ptaki',  src: 'media/jezioro.mp3', glosnosc: 0.9, okres: 11.0, od: 0.1},   // z filmu właściciela: ptaki nad wodą (oczyszczone)
+    {id: 'woda',   src: null,                glosnosc: 0.5, okres: 0,    od: 0},      // plusk / fala o brzeg – do dogrania
+    {id: 'drzewa', src: null,                glosnosc: 0.4, okres: 0,    od: 0}       // szum drzew – do dogrania
+  ];
+  var GLOSNOSC = 0.85, WEJSCIE_S = 1.6, WYJSCIE_S = 0.5;
+
+  var scena = document.getElementById('scena'), film = document.getElementById('film'), plakat = document.getElementById('plakat');
+  var sekcje = [].slice.call(document.querySelectorAll('.tresc')), wypelnienia = [].slice.call(document.querySelectorAll('#pasek b'));
+  var bGlos = document.getElementById('glosnik');
+  var mq = function (q) { return window.matchMedia && matchMedia(q).matches; };
+  var spokojnie = mq('(prefers-reduced-motion: reduce)');
+  var lacze = navigator.connection || {};
+  var oszczednie = !!lacze.saveData || /(^|-)2g$/.test(lacze.effectiveType || '') || mq('(prefers-reduced-data: reduce)');
+  var bezFilmu = spokojnie || oszczednie || /[?&]film=0/.test(location.search);
+
+  // ---------- FILM: dokładany po pierwszym ekranie; gdy nie ruszy, zostaje plakat z powolnym zbliżeniem ----------
+  var filmGotowy = false;
+  function filmStart() {
+    if (bezFilmu) return;
+    if (!filmGotowy) {
+      filmGotowy = true; film.muted = true; film.setAttribute('muted', ''); film.src = FILM; film.preload = 'auto';
+      film.addEventListener('playing', function () { scena.classList.add('gra'); scena.classList.remove('bezfilmu'); });
+      film.addEventListener('error', function () { scena.classList.remove('gra'); scena.classList.add('bezfilmu'); });
+    }
+    var p = film.play(); if (p && p.catch) p.catch(function () {});      // autoodtwarzanie zablokowane → zostaje plakat; ponowna próba przy dotknięciu
+  }
+  function poPierwszymEkranie(f) {
+    var go = function () { (window.requestIdleCallback || function (g) { setTimeout(g, 200); })(f); };
+    if (plakat.complete) go(); else { plakat.addEventListener('load', go); plakat.addEventListener('error', go); }
+  }
+  var drony = [].slice.call(document.querySelectorAll('.dron img'));
+  function dronLaduj(i) { var d = drony[i]; if (d && !d.getAttribute('src')) d.src = d.getAttribute('data-src'); }
+  poPierwszymEkranie(function () { filmStart(); if (!oszczednie) setTimeout(function () { Dzwiek.przygotuj(); }, 600); });
+
+  // ---------- DŹWIĘK: nic nie gra przed dotknięciem ----------
+  var Dzwiek = (function () {
+    var AC = window.AudioContext || window.webkitAudioContext, ctx = null, glowna = null, tory = {}, wlaczony = false;
+    var zapas = document.getElementById('dzwiek-zapas'), zapasUzyty = false, zapasKrok = 0, pobrane = {};
+    function zapasGlosnosc(doIlu, s, potem) {      // płynna zmiana głośności zwykłego odtwarzacza (na iOS głośność elementu jest stała – tam działa tor Web Audio)
+      clearInterval(zapasKrok); var od = zapas.volume, t0 = Date.now();
+      zapasKrok = setInterval(function () { var u = Math.min(1, (Date.now() - t0) / (s * 1000)); try { zapas.volume = od + (doIlu - od) * u; } catch (e) {} if (u >= 1) { clearInterval(zapasKrok); if (potem) potem(); } }, 40);
+    }
+    function zapasGraj() {
+      var w = WARSTWY.filter(function (x) { return x.src; })[0]; if (!w) return;
+      zapasUzyty = true; if (!zapas.getAttribute('src')) zapas.src = w.src;
+      try { zapas.volume = 0; } catch (e) {}
+      var p = zapas.play(); if (p && p.catch) p.catch(function () {});
+      zapasGlosnosc(GLOSNOSC * w.glosnosc, WEJSCIE_S);
+    }
+    function tor(w) {      // jedna warstwa: pobranie, dekodowanie, pętla bez szwu (granice pętli w próbkach, niezależnie od dopełnienia kodeka)
+      var g = ctx.createGain(); g.gain.value = w.glosnosc; g.connect(glowna); tory[w.id] = {g: g, w: w};
+      (pobrane[w.src] || pobierz(w.src))
+        .then(function (ab) { return new Promise(function (ok, zle) { var p = ctx.decodeAudioData(ab, ok, zle); if (p && p.catch) p.catch(zle); }); })
+        .then(function (buf) {
+          var s = ctx.createBufferSource(); s.buffer = buf; s.loop = true;
+          if (w.okres > 0 && w.od + w.okres <= buf.duration) { s.loopStart = w.od; s.loopEnd = w.od + w.okres; }
+          s.connect(g); s.start(0, w.okres > 0 ? w.od : 0); tory[w.id].zrodlo = s; scena.setAttribute('data-dzwiek', 'gra');
+        })
+        .catch(function () { if (!zapasUzyty && wlaczony) zapasGraj(); });
+    }
+    function pobierz(src) { return pobrane[src] = fetch(src).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }); }
+    function narasta(doIlu, s) { var t = ctx.currentTime; glowna.gain.cancelScheduledValues(t); glowna.gain.setValueAtTime(glowna.gain.value, t); glowna.gain.linearRampToValueAtTime(doIlu, t + s); }
+    return {
+      czyWlaczony: function () { return wlaczony; },
+      wlacz: function () {      // WYŁĄCZNIE z obsługi dotknięcia / kliknięcia
+        wlaczony = true; bGlos.setAttribute('aria-pressed', 'true');
+        if (!AC) { zapasGraj(); return; }
+        try {
+          if (!ctx) {
+            ctx = new AC(); glowna = ctx.createGain(); glowna.gain.value = 0; glowna.connect(ctx.destination);
+            try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}      // iPhone: graj także przy wyciszonym dzwonku (Safari 16.4+)
+            WARSTWY.forEach(function (w) { if (w.src) tor(w); });
+          }
+          if (ctx.state !== 'running') ctx.resume();
+          narasta(GLOSNOSC, WEJSCIE_S);
+        } catch (e) { zapasGraj(); }
+      },
+      wylacz: function (s) {
+        wlaczony = false; bGlos.setAttribute('aria-pressed', 'false'); s = s == null ? 0.4 : s;
+        if (ctx) { try { narasta(0, s); } catch (e) {} }
+        if (zapasUzyty) zapasGlosnosc(0, s, function () { zapas.pause(); });
+      },
+      stan: function (ukryta) {      // karta ukryta → dźwięk staje; wraca tylko, jeśli był włączony
+        if (ctx) { try { if (ukryta) ctx.suspend(); else if (wlaczony) ctx.resume(); } catch (e) {} }
+        if (zapasUzyty) { if (ukryta) zapas.pause(); else if (wlaczony) { var p = zapas.play(); if (p && p.catch) p.catch(function () {}); } }
+      },
+      // samo POBRANIE pliku z wyprzedzeniem (bez odtwarzania), żeby po dotknięciu dźwięk ruszył od razu; pomijane przy oszczędzaniu danych
+      przygotuj: function () { if (AC && window.fetch) WARSTWY.forEach(function (w) { if (w.src && !pobrane[w.src]) pobierz(w.src).catch(function () { delete pobrane[w.src]; }); }); },
+      glosnosc: function (id, ile) { WARSTWY.forEach(function (w) { if (w.id === id) w.glosnosc = ile; }); if (tory[id]) tory[id].g.gain.value = ile; },
+      _ctx: function () { return ctx; }
+    };
+  })();
+  window.JasienIntro = {dzwiek: Dzwiek};
+
+  // ---------- SCENY ----------
+  var nr = -1, t = 0, ost = 0, pauza = false, wychodze = false;
+  function pokaz(n) {
+    nr = n; t = 0; scena.setAttribute('data-scena', n);
+    sekcje.forEach(function (s) { var teraz = +s.getAttribute('data-nr') === n; s.classList.toggle('teraz', teraz); if (teraz) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); });
+    wypelnienia.forEach(function (b, i) { b.style.transform = 'scaleX(' + (i < n ? 1 : 0) + ')'; });
+    if (n >= 0) { dronLaduj(0); dronLaduj(1); }      // zdjęcia z drona dopiero po starcie opowieści (ekran 0 ich nie potrzebuje)
+  }
+  function dalej() { if (nr < CZASY.length - 1) pokaz(nr + 1); }
+  function wstecz() { pokaz(Math.max(0, nr - 1)); }
+  function klatka(teraz) {
+    var dt = Math.min(100, teraz - (ost || teraz)); ost = teraz;
+    if (nr >= 0 && !pauza && !document.hidden && !wychodze) {
+      t += dt; var u = Math.min(1, t / CZASY[nr]); wypelnienia[nr].style.transform = 'scaleX(' + u.toFixed(4) + ')';
+      if (u >= 1 && nr < CZASY.length - 1) pokaz(nr + 1);      // ostatnia scena czeka na wybór
+    }
+    requestAnimationFrame(klatka);
+  }
+  requestAnimationFrame(klatka);
+
+  function start(zDzwiekiem) { if (zDzwiekiem) Dzwiek.wlacz(); filmStart(); pokaz(0); }
+  document.getElementById('z-dzwiekiem').addEventListener('click', function () { start(true); });
+  document.getElementById('bez-dzwieku').addEventListener('click', function () { start(false); });
+  bGlos.addEventListener('click', function () { if (Dzwiek.czyWlaczony()) Dzwiek.wylacz(); else Dzwiek.wlacz(); });
+
+  // wyjście: dźwięk cichnie, zasłona, potem adres docelowy (Pomiń, Wypływamy, kafle)
+  function wyjdz(adres) {
+    if (wychodze) return; wychodze = true;
+    try { localStorage.setItem('jasien-intro', '1'); } catch (e) {}      // strona może po tym poznać, że intro było już oglądane
+    if (Dzwiek.czyWlaczony()) Dzwiek.wylacz(WYJSCIE_S);
+    scena.classList.add('wyjscie');
+    setTimeout(function () { location.href = adres; }, WYJSCIE_S * 1000 + 80);
+  }
+  document.getElementById('pomin').addEventListener('click', function () { wyjdz(document.getElementById('wyplywamy').getAttribute('href')); });
+  [].forEach.call(document.querySelectorAll('[data-wyjscie]'), function (a) { a.addEventListener('click', function (e) { e.preventDefault(); wyjdz(a.getAttribute('href')); }); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { wychodze = false; scena.classList.remove('wyjscie'); } });      // powrót przyciskiem „wstecz”
+
+  // dotknięcie: lewa połowa = wstecz, prawa = dalej; przytrzymanie = pauza (jak w „stories”)
+  var trzymam = 0, bylaPauza = false;
+  function naSterowaniu(e) { return e.target.closest && e.target.closest('a,button'); }
+  scena.addEventListener('pointerdown', function (e) { if (nr < 0 || naSterowaniu(e)) return; bylaPauza = false; clearTimeout(trzymam); trzymam = setTimeout(function () { pauza = bylaPauza = true; try { film.pause(); } catch (x) {} }, 320); });
+  function pusc() { clearTimeout(trzymam); if (pauza) { pauza = false; if (filmGotowy) filmStart(); } }
+  scena.addEventListener('pointerup', pusc); scena.addEventListener('pointercancel', pusc); scena.addEventListener('pointerleave', pusc);
+  scena.addEventListener('click', function (e) {
+    if (nr < 0 || naSterowaniu(e)) return; if (bylaPauza) { bylaPauza = false; return; }
+    var r = scena.getBoundingClientRect(); if (e.clientX - r.left < r.width / 2) wstecz(); else dalej();
+  });
+  scena.addEventListener('contextmenu', function (e) { if (!naSterowaniu(e)) e.preventDefault(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') document.getElementById('pomin').click();
+    if (nr < 0) return;
+    if (e.key === 'ArrowRight') dalej(); else if (e.key === 'ArrowLeft') wstecz();
+  });
+
+  // karta ukryta → dźwięk i film stają
+  document.addEventListener('visibilitychange', function () {
+    Dzwiek.stan(document.hidden); ost = 0;
+    if (document.hidden) { try { film.pause(); } catch (e) {} } else if (filmGotowy && !pauza) filmStart();
+  });
+  window.addEventListener('pagehide', function () { Dzwiek.stan(true); });
+})();
+</script>
+</body>
+</html>

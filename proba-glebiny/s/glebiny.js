@@ -12,8 +12,20 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
     // Obrazy modelu bierzemy przez K.wezObraz (strona pobiera je z wyprzedzeniem i trzyma w pamięci – także na odbudowę po utracie kontekstu).
     // Nieudane pobranie = błąd ze znacznikiem „siec”: strona pokazuje wtedy komunikat o braku sieci z przyciskiem ponowienia, a nie „przeglądarka nie wyświetla 3D” (U1).
     const wez = K.wezObraz || (sc_ => new Promise((ok, zle) => { const o = new Image(); o.onload = () => ok(o); o.onerror = () => zle(Object.assign(new Error('nie wczytano ' + sc_), {siec: true})); o.src = K.obraz(sc_); }));
-    const obr = await wez('img/model.png');
-    const c = document.createElement('canvas'); c.width = MD.w; c.height = MD.h; const x = c.getContext('2d'); x.drawImage(obr, 0, 0); const px = x.getImageData(0, 0, MD.w, MD.h).data;
+    // Pierwszy obraz z lekkiego modelu wysokości (R-460, 4.12): img/model-maly.png to co drugi piksel pełnego modelu (wiersze i kolumny parzyste), czyli dokładnie
+    // siatka wierzchołków – ok. 1/3 bajtów. Adres podaje wydanie (skrypty/wydanie_www.py); w podglądzie bez wydania pliku nie ma i od razu idzie pełny.
+    // Pełny (img/model.png) dochodzi po pierwszej klatce (pelnyModel niżej) i podmienia teksturę wysokości; siatka się nie zmienia (te same wierzchołki).
+    const MALY = 'img/model-maly.png', ZB = window.JASIEN_ZBUDUJ3D;      // ZB.pelny: pełny model jest już w pamięci strony (odbudowa po utracie kontekstu bierze go od razu)
+    const obrM = !ZB.pelny && K.obraz(MALY) !== MALY ? await wez(MALY).catch(() => null) : null, obr = obrM ? null : await wez('img/model.png');
+    const c = document.createElement('canvas'); c.width = MD.w; c.height = MD.h; const x = c.getContext('2d'); let px;
+    if (obr) { x.drawImage(obr, 0, 0); px = x.getImageData(0, 0, MD.w, MD.h).data; ZB.pelny = true; }
+    else {      // rozciągnięcie ×2: uśredniamy WYSOKOŚCI (para bajtów R i B), nie bajty – osobno uśredniane bajty psułyby wysokość przy przejściu przez 256 cm; maska jeziora (G) z piksela parzystego
+      const w2 = MD.w >> 1, h2 = MD.h >> 1, cm = document.createElement('canvas'); cm.width = w2; cm.height = h2; const xm = cm.getContext('2d'); xm.drawImage(obrM, 0, 0);
+      const m = xm.getImageData(0, 0, w2, h2).data, hm = new Uint16Array(w2 * h2); for (let i = 0; i < hm.length; i++) hm[i] = m[i * 4] * 256 + m[i * 4 + 2];
+      px = new Uint8ClampedArray(MD.w * MD.h * 4);
+      for (let r = 0; r < MD.h; r++) { const j0 = (r >> 1) * w2, j1 = Math.min(h2 - 1, (r >> 1) + (r & 1)) * w2;
+        for (let k = 0; k < MD.w; k++) { const i0 = k >> 1, i1 = Math.min(w2 - 1, i0 + (k & 1)), v = (hm[j0 + i0] + hm[j0 + i1] + hm[j1 + i0] + hm[j1 + i1] + 2) >> 2, q = (r * MD.w + k) * 4;
+          px[q] = v >> 8; px[q + 1] = m[(j0 + i0) * 4 + 1]; px[q + 2] = v & 255; px[q + 3] = 255; } } }
     const wysok = (k, r) => { const q = (Math.min(MD.h - 1, Math.max(0, r)) * MD.w + Math.min(MD.w - 1, Math.max(0, k))) * 4; return [(px[q] * 256 + px[q + 2]) / 100 - MD.przes, px[q + 1] > 127]; };
     // Przesmyk pod mostem: sonar zaczyna się 38–40 m na południe od mostu, a 0,14 m w model.png to tylko dolny próg modelu (strona_dane.py).
     // Głębokość w najwęższym miejscu – pomiar ekajaki.pl, 2.12.2026: maks. ok. 30–40 cm. W promieniu 25 m od mostu dno 0,35 m, dalej (do 45 m)
@@ -21,12 +33,12 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
     const MOST_E = 409574, MOST_N = 715079, PRZ_R0 = 25, PRZ_R1 = 45, PRZ_DNO = 0.35;
     const odMostu = (k, r) => Math.hypot(MD.x0 + (k + 0.5) * MD.krok - MOST_E, MD.y1 - (r + 0.5) * MD.krok - MOST_N);
     const wPrzesmyku = (k, r) => odMostu(k, r) < PRZ_R0 + 5;
-    { const k0 = Math.floor((MOST_E - PRZ_R1 - MD.x0) / MD.krok), k1 = Math.ceil((MOST_E + PRZ_R1 - MD.x0) / MD.krok), r0 = Math.floor((MD.y1 - MOST_N - PRZ_R1) / MD.krok), r1 = Math.ceil((MD.y1 - MOST_N + PRZ_R1) / MD.krok);
+    const przesmyk = () => { const k0 = Math.floor((MOST_E - PRZ_R1 - MD.x0) / MD.krok), k1 = Math.ceil((MOST_E + PRZ_R1 - MD.x0) / MD.krok), r0 = Math.floor((MD.y1 - MOST_N - PRZ_R1) / MD.krok), r1 = Math.ceil((MD.y1 - MOST_N + PRZ_R1) / MD.krok);
       for (let r = Math.max(0, r0); r <= Math.min(MD.h - 1, r1); r++) for (let k = Math.max(0, k0); k <= Math.min(MD.w - 1, k1); k++) {
         const [h, jez] = wysok(k, r), o = odMostu(k, r); if (!jez || o >= PRZ_R1) continue;
         const dno = o < PRZ_R0 ? PRZ_DNO : Math.max(-h, PRZ_DNO * (1 - Math.min(1, Math.max(0, (o - PRZ_R0) / (PRZ_R1 - PRZ_R0)))));
         const q = (r * MD.w + k) * 4, v = Math.round((MD.przes - dno) * 100); px[q] = v >> 8; px[q + 2] = v & 255; }
-      const id = x.createImageData(MD.w, MD.h); id.data.set(px); x.putImageData(id, 0, 0); }
+      const id = x.createImageData(MD.w, MD.h); id.data.set(px); x.putImageData(id, 0, 0); }; przesmyk();
     const nx = MD.w / 2, nz = MD.h / 2, geo = new THREE.PlaneGeometry(MD.szer_m / 1000, MD.wys_m / 1000, nx - 1, nz - 1); geo.rotateX(-Math.PI / 2);
     const poz = geo.attributes.position;
     const aGl = new Float32Array(nx * nz);      // głębokość pod lustrem w wierzchołku (prolog lodowy: „wyrywanie” rynny)
@@ -40,7 +52,9 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
     ren.setPixelRatio(PR_BAZ);
     // Mapa terenu (teren.jpg) może dojść później niż pierwsza klatka: do tego czasu ląd ma spokojny, jasnozielony kolor z cieniowaniem rzeźby (uMapaJest = 0), a nie czerń pustej tekstury.
     const lad = new THREE.Texture(); lad.anisotropy = ren.capabilities.getMaxAnisotropy();
-    wez('img/teren.jpg').then(o => { lad.image = o; lad.needsUpdate = true; U.uMapaJest.value = 1; K.odswiez(300); }, () => {});
+    const terenP = wez('img/teren.jpg').then(o => { lad.image = o; lad.needsUpdate = true; U.uMapaJest.value = 1; K.odswiez(300); }, () => {});
+    // pełny model wysokości: po mapie terenu i lesie (wołane z wczytania lasu niżej); dane w px podmieniane w miejscu – odczyt głębokości i cieniowanie biorą odtąd pełną siatkę 5 m
+    const pelnyModel = () => { if (ZB.pelny) return; wez('img/model.png').then(o => { x.drawImage(o, 0, 0); px.set(x.getImageData(0, 0, MD.w, MD.h).data); przesmyk(); wys.needsUpdate = true; ZB.pelny = true; K.odswiez(300); }, () => {}); };
     // płótno z poprawką przesmyku (wyżej), nie surowy model.png. Od 402a8bc2 do 2.12.2026 ustawienia tekstury stały w tym komentarzu, więc tekstura wysokości
     // nie trafiała do karty graficznej (czarna): woda i dno nie słuchały suwaka – wstęga mówiła „86,7 m”, a model pokazywał pełne jezioro.
     const wys = new THREE.Texture(c); wys.minFilter = wys.magFilter = THREE.NearestFilter; wys.generateMipmaps = false; wys.needsUpdate = true;
@@ -105,7 +119,7 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
       const linie = new THREE.LineSegments(gL, new THREE.LineBasicMaterial({color: 0xfff2d6})); linie.frustumCulled = false; sc.add(linie); DO_CIECIA.push(linie.material); }
     // Las: drzewa z img/las.png (położenie i wysokość ze skaningu laserowego, barwa z ortofotomapy). Stożki = ciemne (iglaste), kule = jasne (liściaste).
     sc.add(new THREE.AmbientLight(0xffffff, 0.62)); const slon = new THREE.DirectionalLight(0xfff4e0, 0.75); slon.position.copy(U.uSwiatlo.value); sc.add(slon);
-    wez('img/las.png').catch(() => null).then(o => {
+    terenP.then(() => wez('img/las.png')).catch(() => null).then(o => { pelnyModel();
       if (!o || !MD.las) return; const cl = document.createElement('canvas'); cl.width = o.width; cl.height = o.height; const xl = cl.getContext('2d'); xl.drawImage(o, 0, 0); const d = xl.getImageData(0, 0, o.width, o.height).data;
       const co = scena.clientWidth < 600 ? 3 : 1, ile = Math.floor(MD.las.n / co), PD = 2.0;      // przewyższenie drzew ×2 (×3 dawało wrzeciona zamiast koron)
       // Pięć pokrojów (bryły obrotowe z pniem): 0 sosna – wysoki pień i płaska korona, 1 liściaste – szeroka korona, 2 olcha / wierzba – smukła, 3 młodnik – niski stożek, 4 świerk – dwa piętra gałęzi.
@@ -159,8 +173,11 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
       }
       return {x: cx, z: cz, r};
     }
+    // Andrzej 04.12.2026 (telefon, pokaz): "to jest małe i nie na całej stronie". W wąskiej, wysokiej ramce model ogląda się wzdłuż jeziora
+    // i bardziej z góry – wtedy długi bok bryły stoi w pionie i wypełnia ekran; na komputerze zostaje widok ukośny.
+    const dom = () => { const w = scena.clientWidth, h = Math.max(1, scena.clientHeight); return w / h < 0.9 ? {th: 0.06, ph: 0.6, pion: true} : {th: 0.42, ph: 0.98, pion: false}; };
     const dopasuj = (cx, cz, th, ph, gora, dol) => kadr(th, ph, gora, dol).r;      // zgodność wywołań: sama odległość
-    function rozmiar() { const w = scena.clientWidth, h = scena.clientHeight; if (!w || !h) return; ren.setSize(w, h, false); kam.aspect = w / h; kam.updateProjectionMatrix(); const k = kadr(0.42, 0.98); O.rBaz = k.r; if (!O.ruszona) { O.r = k.r; O.cel.set(k.x, 0, k.z); } if (CI.wl && SC && CI.kadr) lupaKadr(CI.kadr[0], CI.kadr[1]); }
+    function rozmiar() { const w = scena.clientWidth, h = scena.clientHeight; if (!w || !h) return; ren.setSize(w, h, false); kam.aspect = w / h; kam.updateProjectionMatrix(); const d = dom(), k = kadr(d.th, d.ph); O.rBaz = k.r; if (!O.ruszona) { O.th = d.th; O.ph = d.ph; O.r = k.r; O.cel.set(k.x, 0, k.z); } if (CI.wl && SC && CI.kadr) lupaKadr(CI.kadr[0], CI.kadr[1]); }
     // podpisy na modelu: wyspy, najgłębsze miejsca, wrak, przystań
     const ET = [];
     // prio: 0 pomiar, 1 podpisy przekroju i „pod dnem”, 2 numery wysp, 3 odpływ i lód, 4 wrak i przystań, 5 głębokości. Przy kolizji (recenzja C2)
@@ -186,7 +203,7 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
     const bLodMax = LOD.reduce((a, b) => (Math.hypot(b.e - 409350, b.n - 713700) < Math.hypot(a.e - 409350, a.n - 713700) ? b : a), LOD[0] || {e: 0, n: 0, gl: 0});      // podpis przy bryle w kadrze sceny 108 m (Jasień Południowy)
     const etLod = dodaj('martwy lód · wizualizacja poglądowa', new THREE.Vector3(), '', 3); etLod.ukryj = true;
     const m4L = new THREE.Matrix4(), qL = new THREE.Quaternion(), oYL = new THREE.Vector3(0, 1, 0), sL = new THREE.Vector3(), vL = new THREE.Vector3();
-    function lod(f, poz) {      // f: 1 = pełne bryły (ok. 10 tys. lat BP i wcześniej), 0 = wytopione (ok. 7,4 tys. lat BP)
+    function lod(f, poz) {      // f: 1 = pełne bryły (ok. 11,6 tys. lat temu i wcześniej), 0 = wytopione (ok. 8,3 tys. lat temu) – lata kalendarzowe
       mLod.visible = f > 0.01 && LOD.length > 0; etLod.ukryj = true; if (!mLod.visible) return;
       LOD.forEach((b, i) => { const dno = -b.gl, wys = (LOD_WIERZCH - dno) * f, r = b.s * (0.45 + 0.55 * f);
         vL.copy(naModel(b.e, b.n, dno)); qL.setFromAxisAngle(oYL, b.obr); sL.set(r, Math.max(1e-4, wys * PRZEW / 1000), r * 0.8); m4L.compose(vL, qL, sL); mLod.setMatrixAt(i, m4L); });
@@ -260,7 +277,7 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
         sL.set(0.045, Math.max(1e-4, (q.w.wys + 7) * PRZEW / 1000 * pr.waly), 0.13); vL.set(v.x, -6 * PRZEW / 1000, v.z); m4L.compose(vL, qL, sL); mWal.setMatrixAt(i, m4L); });      // wał rośnie do wysokości wyspy
       mSzcz.instanceMatrix.needsUpdate = mWal.instanceMatrix.needsUpdate = mPek.instanceMatrix.needsUpdate = mPekO.instanceMatrix.needsUpdate = true;
       const [a, b] = etPro, pd = (o, t, v) => { if (o.e.textContent !== t) o.e.textContent = t; o.v.copy(v); o.ukryj = false; };
-      if (!pr.rys) pd(a, pr.woda ? 'pierwsze jezioro · ok. 13 tys. lat temu · 116 m' : 'bryły martwego lodu w rynnie', naModel(409300, 714400, 8));      // kroki 1–4 prologu rysuje przekrój 2D (index.html: RYS) – model czeka pod nim bez podpisów
+      if (!pr.rys) pd(a, pr.woda ? 'pierwsze jezioro · ok. 15,6 tys. lat temu · 116 m' : 'bryły martwego lodu w rynnie', naModel(409300, 714400, 8));      // kroki 1–4 prologu rysuje przekrój 2D (index.html: RYS) – model czeka pod nim bez podpisów
     }
     function epoka(st) {      // st = null: maszyna czasu wyłączona; inaczej {lod: 0–1, odp: 0–1, poz: obniżenie [m], dawne: scena sprzed dziś}
       const P0 = K.prolog(), pr = st && P0 && P0.st; prologScena(pr || null);
@@ -594,5 +611,5 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
     const animuje = () => CI.wl && !spokojnie && performance.now() - CI.t0 < 2000;
     // zwolnij(): po utracie kontekstu WebGL strona buduje model od nowa na nowym płótnie (A15) – stary renderer oddaje zasoby
     const zwolnij = () => { try { obsRozm.disconnect(); clearTimeout(pomiar.t); ren.dispose(); } catch (e) {} };
-    return {U, O, rysuj, rozmiar, epoka, pod, ciecie, ciecieKlatka, kameraCiecia, zdjecie, dopasuj, kadr, animuje, zwolnij, LOD_GORA: LOD_DOL + LOD_WYS, LOD_DOL, przekroje: !!PR, lupaEkran: () => lupaEkr};
+    return {U, O, rysuj, rozmiar, epoka, pod, ciecie, ciecieKlatka, kameraCiecia, zdjecie, dopasuj, kadr, dom, animuje, zwolnij, LOD_GORA: LOD_DOL + LOD_WYS, LOD_DOL, przekroje: !!PR, lupaEkran: () => lupaEkr};
 };

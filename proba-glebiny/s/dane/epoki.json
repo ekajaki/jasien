@@ -7,8 +7,8 @@
    "poziom": 116.0,
    "roznica": 3.3,
    "nazwa": "Koniec epoki lodowej",
-   "lat": 13000,
-   "lat_napis": "ok. 13 tys. lat temu",
+   "lat": 15600,
+   "lat_napis": "ok. 15,6 tys. lat temu",
    "opis": "Koniec epoki lodowej: woda ok. 3,3 m wyżej niż dziś, jezioro większe niż dziś. Nadmiar wody odpływa na północ koło Zawiat, tam gdzie dziś wypływa Łupawa. Na ryc. 4 autorów jezioro łączyło się wtedy z dzisiejszym jeziorem Obrowo; w modelu z dzisiejszego terenu tego połączenia nie widać, bo nasypy i osady powstały później.",
    "ha": 754.4,
    "mln_m3": 67.52,
@@ -19,8 +19,8 @@
    "poziom": 108.0,
    "roznica": -4.7,
    "nazwa": "Jezioro bez odpływu",
-   "lat": 10000,
-   "lat_napis": "ok. 10 tys. lat temu",
+   "lat": 11600,
+   "lat_napis": "ok. 11,6 tys. lat temu",
    "opis": "Wczesny holocen: lustro ok. 4,7 m niżej niż dziś. Jezioro mniejsze i bez odpływu – w osi rynny jeden węższy zbiornik, w zagłębieniach osobne jeziorka (np. Zawiaty), wśród brył martwego lodu.",
    "ha": 388.1,
    "mln_m3": 21.87,
@@ -31,8 +31,8 @@
    "poziom": 112.0,
    "roznica": -0.7,
    "nazwa": "Powrót wody",
-   "lat": 7400,
-   "lat_napis": "ok. 7,4 tys. lat temu",
+   "lat": 8300,
+   "lat_napis": "ok. 8,3 tys. lat temu",
    "opis": "Okres atlantycki: martwy lód wytopiony, woda wraca prawie do dzisiejszego poziomu. Od połowy atlantyku jezioro znów jest przepływowe – Łupawa odpływa na północ.",
    "ha": 549.3,
    "mln_m3": 40.72,
@@ -44,8 +44,8 @@
    "roznica": 0.8,
    "nazwa": "Wyżej niż dziś",
    "lat": 1000,
-   "lat_napis": "pod koniec atlantyku i ok. 1–0,5 tys. lat temu",
-   "opis": "Wyżej niż dziś: pod koniec atlantyku i ok. 1–0,5 tys. lat temu lustro stało ok. 0,8 m wyżej niż dziś. Między tymi okresami woda bywała niżej niż dziś (np. ok. 2,5 tys. lat temu).",
+   "lat_napis": "pod koniec atlantyku i ok. 1,1–0,6 tys. lat temu",
+   "opis": "Wyżej niż dziś: pod koniec atlantyku i ok. 1,1–0,6 tys. lat temu lustro stało ok. 0,8 m wyżej niż dziś. Między tymi okresami woda bywała niżej niż dziś (np. ok. 2,7 tys. lat temu).",
    "ha": 652.2,
    "mln_m3": 49.64,
    "jeziorek": 1
@@ -65,211 +65,211 @@
  ],
  "krzywa": [
   [
-   13000,
+   15600,
    116.87
   ],
   [
-   12750,
+   15290,
    116.83
   ],
   [
-   12500,
+   14760,
    116.49
   ],
   [
-   12250,
+   14320,
    115.9
   ],
   [
-   12000,
+   13970,
    114.57
   ],
   [
-   11750,
+   13690,
    112.9
   ],
   [
-   11500,
+   13450,
    111.7
   ],
   [
-   11250,
+   13230,
    110.77
   ],
   [
-   11000,
+   13000,
    109.89
   ],
   [
-   10750,
+   12800,
    109.14
   ],
   [
-   10500,
+   12530,
    108.52
   ],
   [
-   10250,
+   12070,
    107.94
   ],
   [
-   10000,
+   11590,
    107.67
   ],
   [
-   9750,
+   11220,
    107.5
   ],
   [
-   9500,
+   10890,
    107.58
   ],
   [
-   9250,
+   10500,
    107.76
   ],
   [
-   9000,
+   10190,
    108.31
   ],
   [
-   8750,
+   9860,
    108.77
   ],
   [
-   8500,
+   9560,
    109.18
   ],
   [
-   8250,
+   9300,
    109.78
   ],
   [
-   8000,
+   8930,
    110.46
   ],
   [
-   7750,
+   8620,
    111.17
   ],
   [
-   7500,
+   8370,
    111.73
   ],
   [
-   7250,
+   8150,
    112.01
   ],
   [
-   7000,
+   7900,
    112.43
   ],
   [
-   6750,
+   7680,
    112.55
   ],
   [
-   6500,
+   7470,
    112.96
   ],
   [
-   6250,
+   7220,
    112.97
   ],
   [
-   6000,
+   6920,
    112.42
   ],
   [
-   5750,
+   6620,
    112.06
   ],
   [
-   5500,
+   6370,
    112.05
   ],
   [
-   5250,
+   6120,
    112.51
   ],
   [
-   5000,
+   5820,
    112.55
   ],
   [
-   4750,
+   5550,
    112.34
   ],
   [
-   4500,
+   5220,
    112.1
   ],
   [
-   4250,
+   4860,
    111.79
   ],
   [
-   4000,
+   4550,
    111.82
   ],
   [
-   3750,
+   4190,
    112.0
   ],
   [
-   3500,
+   3850,
    111.97
   ],
   [
-   3250,
+   3550,
    111.91
   ],
   [
-   3000,
+   3250,
    111.7
   ],
   [
-   2750,
+   2950,
    111.62
   ],
   [
-   2500,
+   2640,
    111.54
   ],
   [
-   2250,
+   2310,
    111.91
   ],
   [
-   2000,
+   2020,
    112.28
   ],
   [
-   1750,
+   1720,
    112.78
   ],
   [
-   1500,
+   1470,
    113.04
   ],
   [
-   1250,
+   1240,
    113.12
   ],
   [
-   1000,
+   980,
    112.54
   ],
   [
-   750,
+   770,
    112.51
   ],
   [
-   500,
+   600,
    112.94
   ],
   [
-   250,
+   350,
    112.92
   ],
   [
@@ -507,7 +507,7 @@
    1
   ]
  ],
- "krzywa_zrodlo": "krzywa: [FM] ryc. 5, s. 40 – odczyt z wykresu, przybliżony; kółka: poziomy epok z [FM] ryc. 4 (ryciny różnią się miejscami do ok. 1 m)",
+ "krzywa_zrodlo": "krzywa: [FM] ryc. 5, s. 40 – odczyt z wykresu, przybliżony; lata przeliczone z radiowęglowych na kalendarzowe (IntCal20); kółka: poziomy epok z [FM] ryc. 4 (ryciny różnią się miejscami do ok. 1 m)",
  "zbiorniki_podpis": "liczba zbiorników – nasze obliczenie z dzisiejszego dna (uproszczenie)",
- "zrodlo": "Florek W., Majewski M. 2008, Landform Analysis 7: 35–42, ryc. 4 (poziomy epok) i ryc. 5 (krzywa odczytana z wykresu, przybliżona); lata = radiowęglowe BP; powierzchnie, objętości i liczba zbiorników – nasze obliczenie z NMT GUGiK 2022 i batymetrii"
+ "zrodlo": "Florek W., Majewski M. 2008, Landform Analysis 7: 35–42, ryc. 4 (poziomy epok) i ryc. 5 (krzywa odczytana z wykresu, przybliżona); lata = kalendarzowe (daty radiowęglowe i oś ryc. 5 przeliczone krzywą IntCal20, wartość środkowa); powierzchnie, objętości i liczba zbiorników – nasze obliczenie z NMT GUGiK 2022 i batymetrii"
 }

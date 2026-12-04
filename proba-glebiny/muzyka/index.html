@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Muzyka do Głębin – odsłuch</title>
+<!-- R-460 (04.12.2026): strona odsłuchowa. Andrzej: „muzyka do poprawy, daj fachowców”. Trzy wersje do wyboru uchem – nikt z piszących ich nie słyszał. -->
+<style>
+:root{--tlo:#f3f6f4;--karta:#fff;--atrament:#14283f;--tekst2:#4a5d70;--woda:#2f6fa8;--akcent:#bb4a1c;--linia:#cfd9df}
+*{box-sizing:border-box}
+body{margin:0;background:var(--tlo);color:var(--atrament);font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px 16px calc(28px + env(safe-area-inset-bottom))}
+main{max-width:560px;margin:0 auto}
+h1{font-size:1.5rem;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 14px;color:var(--tekst2)}
+.w{display:flex;gap:14px;align-items:center;background:var(--karta);border:1.5px solid var(--linia);border-radius:16px;padding:14px;margin:0 0 12px;width:100%;text-align:left;font:inherit;color:inherit}
+.w b{display:block;font-size:1.125rem}
+.w span{color:var(--tekst2);font-size:.94rem}
+.w i{flex:none;width:52px;height:52px;border-radius:50%;background:var(--woda);color:#fff;font-style:normal;font-size:22px;display:flex;align-items:center;justify-content:center}
+.w[aria-pressed=true]{border-color:var(--akcent)}
+.w[aria-pressed=true] i{background:var(--akcent)}
+.w[disabled]{opacity:.45}
+label{display:block;margin:18px 0 6px;font-weight:600}
+input[type=range]{width:100%;height:44px}
+#stan{min-height:1.5em;font-weight:600;color:var(--akcent)}
+small{display:block;color:var(--tekst2);margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Muzyka do Głębin – trzy wersje</h1>
+  <p>Dotknij wersji, żeby jej posłuchać; drugie dotknięcie ją zatrzymuje. Każda gra w kółko. Posłuchaj każdej przynajmniej minutę – także z głośnika telefonu, nie tylko w słuchawkach.</p>
+  <div id="lista"></div>
+  <label for="glos">Głośność</label>
+  <input type="range" id="glos" min="0" max="100" value="80">
+  <label><input type="checkbox" id="jezioro"> dodaj w tle ptaki i wodę (tak będzie w finale opowieści)</label>
+  <p id="stan" role="status"></p>
+  <small>Na iPhonie dźwięk ze strony nie gra przy włączonym przełączniku wyciszenia z boku telefonu. Po wyborze napisz w rozmowie literę: A, B albo C – i co poprawić.</small>
+</main>
+<script src="wariant-a.js"></script>
+<script src="wariant-b.js"></script>
+<script src="wariant-c.js"></script>
+<script>
+(function () {
+  var M = window.JASIEN_MUZYKA || {}, KOL = ['a', 'b', 'c'], AC = window.AudioContext || window.webkitAudioContext;
+  var ctx = null, glowny = null, gra = null, ktory = null, ptaki = null, gPt = null;
+  var lista = document.getElementById('lista'), stan = document.getElementById('stan'), glos = document.getElementById('glos'), jez = document.getElementById('jezioro');
+  function glosnosc() { return Math.pow(glos.value / 100, 1.6); }
+  function przygotuj() { if (ctx) return; ctx = new AC(); glowny = ctx.createGain(); glowny.gain.value = glosnosc(); glowny.connect(ctx.destination);
+    gPt = ctx.createGain(); gPt.gain.value = 0; gPt.connect(glowny);
+    fetch('ptaki.mp3').then(function (r) { return r.ok ? r.arrayBuffer() : Promise.reject(); }).then(function (a) { return new Promise(function (ok, zle) { ctx.decodeAudioData(a, ok, zle); }); })
+      .then(function (b) { ptaki = ctx.createBufferSource(); ptaki.buffer = b; ptaki.loop = true; ptaki.connect(gPt); ptaki.start(); }).catch(function () {}); }
+  function przyciski() { [].forEach.call(lista.children, function (b) { var wl = b.dataset.k === ktory; b.setAttribute('aria-pressed', wl ? 'true' : 'false'); b.querySelector('i').textContent = wl ? '■' : '▶'; }); }
+  function stop() { if (gra) { try { gra.stop(0.8); } catch (e) {} gra = null; } ktory = null; przyciski(); stan.textContent = ''; }
+  function graj(k) { if (!AC) { stan.textContent = 'Ta przeglądarka nie odtwarza dźwięku ze strony.'; return; } przygotuj(); ctx.resume();
+    if (ktory === k) { stop(); return; } if (gra) { try { gra.stop(0.6); } catch (e) {} gra = null; }
+    try { gra = M[k].graj(ctx, glowny); ktory = k; stan.textContent = 'Gra: ' + k.toUpperCase() + ' – ' + M[k].nazwa; } catch (e) { stan.textContent = 'Wersja ' + k.toUpperCase() + ' nie ruszyła: ' + e.message; ktory = null; }
+    przyciski(); }
+  KOL.forEach(function (k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'w'; b.dataset.k = k; b.setAttribute('aria-pressed', 'false');
+    var jest = !!M[k]; b.disabled = !jest; var i = document.createElement('i'); i.textContent = '▶'; i.setAttribute('aria-hidden', 'true');
+    var d = document.createElement('div'), t = document.createElement('b'), o = document.createElement('span');
+    t.textContent = k.toUpperCase() + ' · ' + (jest ? M[k].nazwa : 'jeszcze niegotowa'); o.textContent = jest ? M[k].opis : ''; d.appendChild(t); d.appendChild(o); b.appendChild(i); b.appendChild(d);
+    b.addEventListener('click', function () { graj(k); }); lista.appendChild(b); });
+  glos.addEventListener('input', function () { if (glowny) glowny.gain.setTargetAtTime(glosnosc(), ctx.currentTime, 0.05); });
+  jez.addEventListener('change', function () { przygotuj(); ctx.resume(); gPt.gain.setTargetAtTime(jez.checked ? 0.45 : 0, ctx.currentTime, 0.4); });
+  document.addEventListener('visibilitychange', function () { if (!ctx) return; if (document.hidden) ctx.suspend(); else if (ktory || jez.checked) ctx.resume(); });
+  window.ODSLUCH = { stan: function () { return { ktory: ktory, ctx: ctx ? ctx.state : null, wersje: KOL.filter(function (k) { return !!M[k]; }) }; } };
+})();
+</script>
+</body>
+</html>

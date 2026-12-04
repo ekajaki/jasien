@@ -168,6 +168,23 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   #podpow{display:block}
 }
 @media (prefers-reduced-motion:reduce){#pelny,#chip,#os-napis .strz{transition:none}}
+
+/* samouczek na starcie (Andrzej 04.12.2026): pokazuje, jak się poruszać i co do czego służy; przy każdym uruchomieniu, znika po dotknięciu */
+#samo{position:fixed;inset:0;z-index:90;background:rgba(12,24,40,.72);color:#fff;font:600 15px/1.25 "Alegreya Sans",system-ui,sans-serif;opacity:0;transition:opacity .3s;touch-action:none}
+#samo.wl{opacity:1}
+#samo .et{position:absolute;background:#fff;color:#14283f;border-radius:12px;padding:7px 11px;max-width:230px;box-shadow:0 3px 12px rgba(0,0,0,.35)}
+#samo .et b{color:#b8481d}
+#samo .kr{position:absolute;width:2px;background:#fff}
+#samo .kr::after{content:"";position:absolute;left:-5px;bottom:-2px;border:6px solid transparent;border-top-color:#fff;border-bottom:0}
+#samo .kr.gora::after{bottom:auto;top:-2px;border:6px solid transparent;border-bottom-color:#fff;border-top:0}
+#samo .ob{position:absolute;border:2px solid #fff;border-radius:999px;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+#samo .gest{position:absolute;left:0;right:0;text-align:center;font-size:17px}
+#samo .gest .tor{position:relative;height:44px;width:min(260px,70vw);margin:0 auto 8px}
+#samo .gest .pal{position:absolute;top:6px;right:0;width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.3);animation:samoPal 1.7s ease-in-out infinite}
+#samo .gest .strz{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;letter-spacing:6px;opacity:.85}
+@keyframes samoPal{0%{transform:translateX(0);opacity:0}15%{opacity:1}75%{transform:translateX(calc(-1 * min(228px, 70vw - 32px)));opacity:1}100%{transform:translateX(calc(-1 * min(228px, 70vw - 32px)));opacity:0}}
+@media (prefers-reduced-motion: reduce){#samo .gest .pal{animation:none;right:50%}}
+#samo .start{position:absolute;left:50%;transform:translateX(-50%);background:#b8481d;color:#fff;border:0;border-radius:999px;padding:13px 26px;font:700 17px "Alegreya Sans",system-ui,sans-serif;min-height:48px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -898,8 +915,39 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { zd
 // Andrzej 04.12.2026: "czemu jak uruchamiam ciągle jestem na ostatniej oglądanej pozycji i nie cofa mnie do startu?" – każde uruchomienie
 // zaczyna od planszy 1. Wyjątek: świeże wejście z odnośnika z adresem planszy (kod QR, link); odświeżenie i powrót do karty zaczynają od startu.
 { let nowe = true; try { const n = performance.getEntriesByType('navigation')[0]; nowe = !n || n.type === 'navigate'; } catch (e) {}
-  const a = nowe ? zAdresu() : null, [r, k] = a || [0, 0]; rozmiar(); ustaw(r, k, {koniec: !!a && !(r === 0 && k === 0)}); rozmiar(); raf = requestAnimationFrame(klatka); }
+  const a = nowe ? zAdresu() : null, [r, k] = a || [0, 0]; rozmiar(); ustaw(r, k, {koniec: !!a && !(r === 0 && k === 0)}); if (r === 0 && k === 0) setTimeout(samouczek, 450); rozmiar(); raf = requestAnimationFrame(klatka); }
 // do testów
+
+// ── samouczek startowy ─────────────────────────────────────────────────────────────────────────
+function samouczek() {
+  if (document.getElementById('samo')) return; gestByl = true;
+  const W = innerWidth, H = innerHeight, d = document.createElement('div'); d.id = 'samo'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Jak się poruszać');
+  const pr = id => { const e = document.getElementById(id); if (!e) return null; const r = e.getBoundingClientRect(); return r.width && r.height ? r : null; };
+  const dotyk = !mysz.matches, ark = pr('ark'), sc = pr('scena');
+  let h = '';
+  if (sc) { const srodek = sc.top + Math.max(60, (Math.min(sc.bottom, ark ? ark.top : sc.bottom) - sc.top) * 0.30);
+    h += '<div class="gest" style="top:' + Math.round(srodek) + 'px">' + (dotyk ? '<div class="tor"><span class="strz">‹ ‹ ‹</span><i class="pal"></i></div>przesuń palcem w bok<br>= następna plansza' : 'strzałki ← → na klawiaturze<br>= następna plansza') + '</div>'; }
+  const cele = [['os', '<b>6 rozdziałów</b> – dotknij paska, żeby wybrać', 'gora'], ['wiecej', '<b>Więcej</b> – opis i źródła', 0], ['graj', '<b>▶ odtwarza</b> całość · dotyk = pauza', 1], ['dalej', '<b>‹ ›</b> wstecz i dalej', 2]];
+  const rD = pr('dalej');
+  for (const [id, txt, poz] of cele) { const r = pr(id); if (!r) continue; const cx = r.left + r.width / 2;
+    if (id !== 'os') h += '<div class="ob" style="left:' + (r.left - 4) + 'px;top:' + (r.top - 4) + 'px;width:' + (r.width + 8) + 'px;height:' + (r.height + 8) + 'px"></div>';
+    if (poz === 'gora') { const y = r.top - 78; if (y < 60) h += '<div class="et" data-lewo="' + (r.left - 14) + '" style="top:' + Math.round(r.top) + 'px">' + txt + ' →</div>';
+      else h += '<div class="kr" style="left:' + Math.round(W / 2) + 'px;top:' + (y + 34) + 'px;height:' + 40 + 'px"></div><div class="et" data-cx="' + W / 2 + '" style="top:' + y + 'px">' + txt + '</div>'; }
+    else { const y = r.top - 52 - poz * 44, wyr = id === 'wiecej' ? ' data-od="' + (cx - 22) + '" data-do="' + ((rD ? rD.left + rD.width / 2 : W) - 12) + '"' : id === 'dalej' ? ' data-prawo="' + (W - 8) + '"' : ' data-od="8"';
+      h += '<div class="kr" style="left:' + Math.round(cx) + 'px;top:' + (y + 30) + 'px;height:' + (r.top - 8 - y - 30) + 'px"></div><div class="et"' + wyr + ' style="top:' + y + 'px">' + txt + '</div>'; } }
+  h += '<button type="button" class="start" style="top:' + Math.round(dotyk ? (sc ? sc.top + 14 : 70) : H - 96) + 'px">Zaczynamy ›</button>';
+  d.innerHTML = h; document.body.appendChild(d); const g0 = document.getElementById('gest'); if (g0) g0.hidden = true;
+  for (const e of d.querySelectorAll('.et')) { const ds = e.dataset;
+    if (ds.do != null) { e.style.left = Math.max(8, +ds.od) + 'px'; e.style.maxWidth = Math.max(120, +ds.do - Math.max(8, +ds.od)) + 'px'; }
+    else if (ds.od != null) { e.style.whiteSpace = 'nowrap'; e.style.maxWidth = 'none'; const rg = pr('graj'), cx = rg ? rg.left + rg.width / 2 : 40; e.style.left = Math.max(8, Math.min(cx - 28, W - e.offsetWidth - 8)) + 'px'; }
+    else if (ds.prawo != null) { e.style.whiteSpace = 'nowrap'; e.style.maxWidth = 'none'; e.style.left = (+ds.prawo - e.offsetWidth) + 'px'; }
+    else if (ds.lewo != null) { e.style.whiteSpace = 'nowrap'; e.style.maxWidth = 'none'; e.style.left = Math.max(8, +ds.lewo - e.offsetWidth) + 'px'; }
+    else { const w = e.offsetWidth, cx = +ds.cx; e.style.left = Math.max(8, Math.min(W - w - 8, cx - w / 2)) + 'px'; } }
+  requestAnimationFrame(() => d.classList.add('wl'));
+  const zamknij = e => { if (e) { e.preventDefault(); e.stopPropagation(); } d.classList.remove('wl'); setTimeout(() => d.remove(), 320); removeEventListener('keydown', klaw, true); };
+  const klaw = e => { zamknij(e); };
+  d.addEventListener('pointerdown', e => { e.stopPropagation(); }, true); d.addEventListener('click', zamknij, true); addEventListener('keydown', klaw, true);
+}
 window.GLEBINY = {ROZDZ, HK, stan: () => ({rozdz, krok, tKroku, ms: ROZDZ[rozdz].kroki[krok].ms, gra, pokaz, podn, trescBok, bok: bok(), wysZaj, obejrzane: Object.assign({}, pam.ob), mapa: MAPA.ok, rysMs: Math.round(rysMs * 10) / 10, adres: location.hash, obj: objTekst, przekroj: PRZEK, pom: pomTekst, miejsce: miejsce ? miejsce.n : null}),
   s3: () => ({stan: s3, widok: widok6, plaski: plaski(), poz: poz3, klatki: klatki3, petla: !!kl3, th: S3 ? S3.O.th : null, ph: S3 ? S3.O.ph : null, r: S3 ? S3.O.r : null, cel: S3 ? [S3.O.cel.x, S3.O.cel.z] : null, znacznik: $('znacznik').hidden ? null : $('znacznik').textContent, najWid: !$('zn-naj').hidden}),
   idz: (r, k) => idz(r, k, 0), poziom3, przyspiesz: u => { tKroku = u * ROZDZ[rozdz].kroki[krok].ms; brudne = true; }};

@@ -478,7 +478,7 @@ function rysPrzekroj(c, R, s, ktory) {
       wskaz(c, lx, ly, x, z, a); c.save(); c.globalAlpha = a; c.beginPath(); c.arc(x, z, 5.5, 0, 7); c.fillStyle = KOL.akc; c.fill(); c.lineWidth = 2; c.strokeStyle = '#fff'; c.stroke(); c.restore();
       const q = pigulka(c, lx, ly, d.kal_napis, {a, kol: '#fff', tlo: KOL.akc, obw: '#fff', kot: 's', ogr: R}); PRZEK.kropki.push({x, y: z, podpis: q ? d.kal_napis : '', wPolu: x >= R.x && x <= R.x + R.w && z >= R.y && z <= R.y + R.h}); });
   } else {
-    if (!s.bezEt) S.miejscowosci.forEach(m => { const x = X(m.x); if (x < R.x + 20 || x > R.x + R.w - 20 || !['Łupawsko', 'Chosnica', 'Bytów', 'Pomysk Wlk.', 'Nowy Folwark'].includes(m.nazwa)) return; pigulka(c, x, R.y + 16, m.nazwa, {kot: 's', ogr: R, w: 400, a: s.war}); });
+    if (!s.bezEt) S.miejscowosci.forEach(m => { const x = X(m.x); if (x < R.x + 20 || x > R.x + R.w - 20 || !['Łupawsko', 'Chośnica', 'Bytów', 'Pomysk Wlk.', 'Nowy Folwark'].includes(m.nazwa)) return; pigulka(c, x, R.y + 16, m.nazwa, {kot: 's', ogr: R, w: 400, a: s.war}); });
     const dd = S.punkty[0];
     if (s.e60 > 0.02) { const x = X(dd.x), z = Z(dd.z_rycina); c.save(); c.globalAlpha = s.e60; c.beginPath(); c.arc(x, z, 5, 0, 7); c.fillStyle = KOL.akc; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#fff'; c.stroke(); c.restore(); pod(pigulka(c, x, z + 20, 'dno dawnej doliny · ok. 60 m n.p.m.', {a: s.e60, kot: 's', ogr: R}), 'dno doliny');
       const xm = X(dd.x - 500), g = Z(DZIS), d = Z(60); strzalka(c, xm, g + 2, xm, d, KOL.woda, s.e60, 3); strzalka(c, xm, d - 2, xm, g, KOL.woda, s.e60, 3); pigulka(c, xm + 9, Z(94), 'ok. 50 m', {a: s.e60, ogr: R, kol: '#1f5f99'});

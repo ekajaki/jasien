@@ -363,7 +363,7 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
       const KOLUMNY = []; for (let i = 0; i < W; i++) { const s = s0 + (i + 0.5) / W * (s1 - s0), [k, r] = kr(s), [h] = wysok(Math.round(k), Math.round(r)); KOLUMNY.push([LUSTRO + h, dolinaZ(k, r), fmTer(s)]); }
       const wielokat = (c, w, fx, fy) => { c.beginPath(); w.forEach((q, i) => (i ? c.lineTo(fx(q[0]), fy(q[1])) : c.moveTo(fx(q[0]), fy(q[1])))); c.closePath(); c.fill(); };
       // --- DOLNE PIĘTRO NA ŚCIANIE: [P] Petelski 2008, ryc. 3 (s. 141) – przekrój uproszczony, przeniesiony POGLĄDOWO na linię cięcia ---
-      // Rycina [P] biegnie inną linią (A–B: Słupia – Łupawsko/jez. Obrowo – Chosnica, SW → ENE, na południe od cięcia), więc jej warstwy kładziemy tak,
+      // Rycina [P] biegnie inną linią (A–B: Słupia – Łupawsko/jez. Obrowo – Chośnica, SW → ENE, na południe od cięcia), więc jej warstwy kładziemy tak,
       // żeby krawędzie i dno kopalnej doliny z ryciny (x ≈ 9700, 11 090 i 13 450 m) trafiły w krawędzie i oś tej samej doliny w schemacie „drugiego dna”
       // na linii cięcia (dolinaZ – oś pod najgłębszymi miejscami jeziora); poza doliną skala pozioma 1:1. Wysokości warstw – bez zmian, jak na rycinie
       // (dno doliny na rycinie ok. 51 m, w tekście [P] s. 141 ok. 60 m; strop trzeciorzędu ok. 100 m – [P] s. 140). Nad dzisiejszym terenem nic nie rysujemy.

@@ -284,6 +284,8 @@ let TX, EP, PR, D, CZAS;
 try { [TX, EP, PR, D, CZAS] = await Promise.all([json('dane/teksty_epok.json'), json('dane/epoki.json'), json('dane/przekroje.json'), json('dane/jasien.json'), json('dane/czas.json').catch(() => null)]); }
 catch (e) { $('zdanie').textContent = 'Nie udało się wczytać danych opowieści. Sprawdź połączenie i odśwież stronę.'; return; }
 const MD = D.meta.model, DZIS = EP.dzis;
+// Andrzej 4.12.2026: najwyższy dawny poziom to 116 m (plansza 2/1, [FM] ryc. 4). Krzywa odczytana z ryc. 5 sięga na lewym końcu 116,9 m – przycinamy ją do 116,0, żeby suwak lat i plansza nie podawały dwóch liczb.
+EP.krzywa = EP.krzywa.map(q => [q[0], Math.min(116, q[1])]);
 const T = k => TX[k].tekst, ZR = k => TX[k].zrodlo;
 // zdania tekstu z danych – bez dopisywania własnych słów; „np.” nie kończy zdania
 const zdania = t => t.replace(/(np|ok)\. /g, '$1.\u0001').split(/([.!?])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ])/).reduce((a, x, i) => { if (i % 2) a[a.length - 1] += x; else a.push(x); return a; }, []).map(z => z.replace(/\.\u0001/g, '. '));
@@ -587,7 +589,7 @@ const PAGE = {      // zdania przeniesione dosłownie z dzisiejszej strony (stro
   pod3: 'Dolinę ograniczają krawędzie wysokie na ok. 40 m, wcięte w strop utworów trzeciorzędu (ok. 100 m n.p.m.): mioceńskie iły i drobne piaski z wkładkami węgla brunatnego.',
   podZr: 'Źródło: Petelski 2008 [P], s. 140–141. Przekrój uproszczony wg Petelskiego 2008, ryc. 3 (linia Bytów – Łupawsko – Nowy Folwark, biegnie na południe od jeziora). Rekonstrukcja poglądowa; dno doliny ok. 60 m n.p.m. wg tekstu, na rycinie wypada ok. 51 m.',
   przek: 'Przebieg linii jest przybliżony. Dowolnego cięcia nie ma, bo poza dwoma opublikowanymi przekrojami nikt nie zna warstw.',
-  maszZr: 'Rekonstrukcja uproszczona, poglądowa. Poziomy epok: Florek i Majewski 2008 [FM], ryc. 4, s. 40. Lata kalendarzowe: daty radiowęglowe z artykułu i oś ryc. 5 przeliczone krzywą IntCal20, wartość środkowa (13 tys. lat radiowęglowych to ok. 15,5 tys. kalendarzowych). Powierzchnia: nasze obliczenie z NMT GUGiK i batymetrii – woda rozlana po dzisiejszym dnie to uproszczenie, bo stożki napływowe i torfy narosły później, a we wczesnym holocenie w rynnie leżał jeszcze martwy lód ([FM] s. 36–38).'};
+  maszZr: 'Rekonstrukcja uproszczona, poglądowa. Poziomy epok: Florek i Majewski 2008 [FM], ryc. 4, s. 40. Lata kalendarzowe: daty radiowęglowe z artykułu i oś ryc. 5 przeliczone krzywą IntCal20, wartość środkowa (13 tys. lat radiowęglowych to ok. 15,5 tys. kalendarzowych). Krzywa poziomu wody z ryc. 5 jest u góry przycięta do 116 m – poziomu z ryc. 4. Powierzchnia: nasze obliczenie z NMT GUGiK i batymetrii – woda rozlana po dzisiejszym dnie to uproszczenie, bo stożki napływowe i torfy narosły później, a we wczesnym holocenie w rynnie leżał jeszcze martwy lód ([FM] s. 36–38).'};
 Object.assign(PAGE, {      // kolejne zdania przeniesione dosłownie ze strony (Rejs, karty wysp, przekrój)
   przesmyk: 'Wąski przesmyk z niskim mostem łączy obie części jeziora.',
   miel: 'Pośrodku Jasienia Północnego, z dala od brzegów, z wody wyrasta kępa szuwarów. To mielizna: wokół jest kilkanaście metrów wody, a tu dno podchodzi prawie pod powierzchnię.',

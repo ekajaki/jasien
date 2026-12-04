@@ -61,7 +61,7 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
     // img/epoki.png (skrypty/epoki.py, ta sama siatka co model.png): R = obszar, który woda zalewa przy najwyższym poziomie krzywej (połączony z jeziorem).
     // Gdy plik się nie wczyta, tekstura jest czarna i woda zostaje w masce jeziora – jak przed maszyną czasu.
     const epo = new THREE.TextureLoader().load(K.obraz('img/epoki.png'), () => K.odswiez(300)); epo.generateMipmaps = false; epo.minFilter = epo.magFilter = THREE.LinearFilter;
-    const U = {uMapa: {value: lad}, uWys: {value: wys}, uRozm: {value: new THREE.Vector2(MD.w, MD.h)}, uPoziom: {value: 0}, uCzas: {value: 0}, uPrzew: {value: PRZEW}, uEpoki: {value: epo}, uCiecie: {value: new THREE.Vector4(0, 0, 0, 0)}, uPrzezr: {value: 0}, uFoto: {value: 0}, uWyryj: {value: 0}, uMapaJest: {value: 0},
+    const U = {uMapa: {value: lad}, uWys: {value: wys}, uRozm: {value: new THREE.Vector2(MD.w, MD.h)}, uPoziom: {value: 0}, uCzas: {value: 0}, uPrzew: {value: PRZEW}, uEpoki: {value: epo}, uCiecie: {value: new THREE.Vector4(0, 0, 0, 0)}, uPrzezr: {value: 0}, uFoto: {value: 0}, uWyryj: {value: 0}, uMapaJest: {value: 0}, uOkol: {value: 0}, uOkolKm: {value: new THREE.Vector2(MD.szer_m / 1000, MD.wys_m / 1000)},
                uSwiatlo: {value: new THREE.Vector3(-0.55, 0.62, -0.56).normalize()}, uNiebo: {value: new THREE.Color(0.80, 0.89, 0.95)}};
     // wspólne dla obu cieniowań: wysokość (R i B = 16 bitów, cm, przesunięcie 40 m) i maska jeziora (G) czytane z tekstury z własnym wygładzaniem
     const WSP = `precision highp float; uniform sampler2D uWys; uniform vec2 uRozm; uniform float uPoziom; uniform float uCzas; uniform float uPrzew; uniform vec3 uSwiatlo; uniform vec3 uNiebo; uniform sampler2D uEpoki; uniform vec4 uCiecie; uniform float uPrzezr; varying vec2 vUv; varying vec3 vPoz;
@@ -71,12 +71,13 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
         return mix(mix(probka(b),probka(b+vec2(s.x,0.0)),f.x),mix(probka(b+vec2(0.0,s.y)),probka(b+s),f.x),f.y); }`;
     const WIERZ = 'attribute float aGl; varying vec2 vUv; varying vec3 vPoz; uniform float uPoziom; uniform float uPrzew; uniform float uWyryj; void main(){ vUv=uv; vec3 p=position;\n#ifdef WODA\n p.y=-(uPoziom+0.04)*uPrzew/1000.0;\n#else\n p.y+=uWyryj*aGl;\n#endif\n vPoz=p; gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0); }';      // uWyryj > 0: prolog lodowy – rynna zasypana do poziomu lustra
     const teren = new THREE.Mesh(geo, new THREE.ShaderMaterial({uniforms: U, extensions: {derivatives: true}, vertexShader: WIERZ,
-      fragmentShader: WSP + `uniform sampler2D uMapa; uniform float uFoto; uniform float uWyryj; uniform float uMapaJest;
+      fragmentShader: WSP + `uniform sampler2D uMapa; uniform float uFoto; uniform float uWyryj; uniform float uMapaJest; uniform float uOkol; uniform vec2 uOkolKm;
         float linia(float d, float co, float gr){ float g=max(fwidth(d),1e-4); return 1.0-smoothstep(gr*0.5,gr,abs(fract(d/co+0.5)-0.5)*co/g); }
         void main(){ if(ciete()) discard; vec2 t=teren(vUv); float wy=1.0-uWyryj*smoothstep(0.35,0.65,t.y); float d=-t.x*wy; vec2 s=1.5/uRozm;      // wy < 1: rynna zasypana (prolog)
           float hx=wy*(teren(vUv+vec2(s.x,0.0)).x-teren(vUv-vec2(s.x,0.0)).x)/15.0, hz=-wy*(teren(vUv+vec2(0.0,s.y)).x-teren(vUv-vec2(0.0,s.y)).x)/15.0;
           vec3 n=normalize(vec3(-hx*uPrzew,1.0,-hz*uPrzew)); float lam=max(dot(n,uSwiatlo),0.0);
-          vec3 lad=mix(vec3(0.78,0.84,0.74),texture2D(uMapa,vUv).rgb,uMapaJest); lad=mix(lad,pow(lad,vec3(3.0)),uFoto); lad*=(0.74+0.42*lam);      // uFoto: render „Rejs przez czas” – ciemniejszy, nasycony ląd jak na zdjęciu (blada mapa wychodziła prawie biała)
+          vec3 mp=texture2D(uMapa,vUv).rgb; if(uOkol>0.5){ vec2 kr=min(vUv,1.0-vUv)*uOkolKm; float e=1.0-smoothstep(0.0,0.32,min(kr.x,kr.y)); mp=mix(mp,texture2D(uMapa,clamp(vUv,0.02,0.98),6.0).rgb,e); }      // okolica: krawędź mapy rozmywa się, żeby nie było szwu
+          vec3 lad=mix(vec3(0.78,0.84,0.74),mp,uMapaJest); lad=mix(lad,pow(lad,vec3(3.0)),uFoto); lad*=(0.74+0.42*lam);      // uFoto: render „Rejs przez czas” – ciemniejszy, nasycony ląd jak na zdjęciu (blada mapa wychodziła prawie biała)
           vec3 dno=mix(vec3(0.96,0.89,0.71),vec3(0.44,0.33,0.22),clamp(d/26.0,0.0,1.0))*(0.36+1.0*lam);
           dno*=1.0-0.20*linia(d,2.5,1.2); dno*=1.0-0.40*linia(d,10.0,2.2);
           float mokre=smoothstep(uPoziom-1.6,uPoziom,d)*step(0.01,uPoziom); dno=mix(dno,dno*vec3(0.62,0.66,0.70),mokre);
@@ -124,30 +125,30 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
         P[q * 3] = x; P[q * 3 + 1] = hOk(x, z) * PRZEW / 1000; P[q * 3 + 2] = z; AD[q] = d;
         AL[q] = l * dal * 0.7; }
       // barwa gruntu: przy styku z mapą – barwa samej mapy z jej krawędzi (gdy mapa się wczyta), dalej łąki i ciemniejsze płaty lasu; dzięki temu nie widać szwu
-      let gO = null; const barwy = brz => { for (let j = 0; j < nZ; j++) for (let i = 0; i < nX; i++) { const q = j * nX + i, x = xs[i], z = zs[j], lw = AL[q], jasn = 0.95 + 0.10 * szum(x * 3.1, z * 3.1);
+      let gO = null; const barwy = brz => { for (let j = 0; j < nZ; j++) for (let i = 0; i < nX; i++) { const q = j * nX + i, x = xs[i], z = zs[j], lw = AL[q], jasn = 1 + 0.10 * (szum(x * 3.1, z * 3.1) - 0.5) * Math.min(1, AD[q] / 0.6);
           let R = 0.83 * (1 - lw) + 0.47 * lw, G = 0.88 * (1 - lw) + 0.60 * lw, B = 0.79 * (1 - lw) + 0.45 * lw;
           if (brz) { const u = Math.min(1, Math.max(0, (x + BXo) / (2 * BXo))), v = Math.min(1, Math.max(0, (z + BZo) / (2 * BZo))), e = (Math.min(brz.h - 1, Math.floor(v * brz.h)) * brz.w + Math.min(brz.w - 1, Math.floor(u * brz.w))) * 4,
-            w = Math.min(1, Math.max(0, (AD[q] - 0.15) / 1.6)), ws = w * w * (3 - 2 * w); R = brz.d[e] / 255 * (1 - ws) + R * ws; G = brz.d[e + 1] / 255 * (1 - ws) + G * ws; B = brz.d[e + 2] / 255 * (1 - ws) + B * ws; }
+            w = Math.min(1, Math.max(0, (AD[q] - 0.3) / 1.8)), ws = w * w * (3 - 2 * w); R = brz.d[e] / 255 * (1 - ws) + R * ws; G = brz.d[e + 1] / 255 * (1 - ws) + G * ws; B = brz.d[e + 2] / 255 * (1 - ws) + B * ws; }
           KOL[q * 3] = R * jasn; KOL[q * 3 + 1] = G * jasn; KOL[q * 3 + 2] = B * jasn; } if (gO) gO.attributes.aKol.needsUpdate = true; };
-      barwy(null); terenP.then(() => { if (!lad.image) return; const cb = document.createElement('canvas'); cb.width = 48; cb.height = 132; const xb = cb.getContext('2d'); xb.drawImage(lad.image, 0, 0, 48, 132); barwy({w: 48, h: 132, d: xb.getImageData(0, 0, 48, 132).data}); K.odswiez(300); }).catch(() => {});
+      barwy(null); terenP.then(() => { if (!lad.image) return; const cb = document.createElement('canvas'); cb.width = 20; cb.height = 55; const xb = cb.getContext('2d'); xb.imageSmoothingQuality = 'high'; xb.drawImage(lad.image, 0, 0, 20, 55); barwy({w: 20, h: 55, d: xb.getImageData(0, 0, 20, 55).data}); K.odswiez(300); }).catch(() => {});
       const wSrodku = (a, b, B) => a >= -B - 1e-6 && b <= B + 1e-6;
       for (let j = 0; j < nZ - 1; j++) for (let i = 0; i < nX - 1; i++) { if (wSrodku(xs[i], xs[i + 1], BXo) && wSrodku(zs[j], zs[j + 1], BZo)) continue; const a = j * nX + i, b = a + 1, c2 = a + nX, d2 = c2 + 1; idx.push(a, c2, b, b, c2, d2); }
       gO = new THREE.BufferGeometry(); gO.setAttribute('position', new THREE.BufferAttribute(P, 3)); gO.setAttribute('aKol', new THREE.BufferAttribute(KOL, 3)); gO.setAttribute('aD', new THREE.BufferAttribute(AD, 1)); gO.setIndex(idx); gO.computeVertexNormals();
       okol = new THREE.Mesh(gO, new THREE.ShaderMaterial({uniforms: {uSwiatlo: U.uSwiatlo, uNiebo: U.uNiebo, uM: {value: M}}, transparent: true,
         vertexShader: 'attribute vec3 aKol; attribute float aD; varying vec3 vK; varying float vD; varying vec3 vN; varying vec3 vP; void main(){ vK=aKol; vD=aD; vN=normal; vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
-        fragmentShader: 'precision highp float; uniform vec3 uSwiatlo; uniform vec3 uNiebo; uniform float uM; varying vec3 vK; varying float vD; varying vec3 vN; varying vec3 vP; void main(){ float lam=max(dot(normalize(vN),uSwiatlo),0.0); vec3 k=vK*(0.80+0.30*lam); float mgla=smoothstep(7.0,30.0,length(cameraPosition-vP))*0.6; k=mix(k,uNiebo,max(mgla,smoothstep(uM*0.25,uM*0.9,vD)*0.55)); gl_FragColor=vec4(k,1.0-smoothstep(uM*0.4,uM*0.97,vD)); }'}));
+        fragmentShader: 'precision highp float; uniform vec3 uSwiatlo; uniform vec3 uNiebo; uniform float uM; varying vec3 vK; varying float vD; varying vec3 vN; varying vec3 vP; void main(){ float lam=max(dot(normalize(vN),uSwiatlo),0.0); vec3 k=vK*(0.74+0.42*lam); float mgla=smoothstep(7.0,30.0,length(cameraPosition-vP))*0.6; k=mix(k,uNiebo,max(mgla,smoothstep(uM*0.25,uM*0.9,vD)*0.55)); gl_FragColor=vec4(k,1.0-smoothstep(uM*0.4,uM*0.97,vD)); }'}));
       okol.renderOrder = -1; okol.frustumCulled = false; sc.add(okol);
       // drzewa w pasie przy mapie (gęsto przy krawędzi, rzadziej dalej); dalej las jest już tylko barwą gruntu
-      const DZo = window.DRZEWA; if (DZo) { const tel = scena.clientWidth < 600, PAS = tel ? 1.0 : 2.0, ILE = tel ? 9000 : 48000, PDo = 2.0, lekka = tel ? 'lekka' : undefined, gr = tel ? 1.5 : 1, mat = DZo.material(), SI = {};
+      const DZo = window.DRZEWA; if (DZo) { const tel = scena.clientWidth < 600, PAS = tel ? 1.1 : 2.2, ILE = tel ? 18000 : 120000, PDo = 2.0, lekka = 'lekka', gr = tel ? 1.5 : 1, mat = DZo.material(), SI = {};
         DZo.pokroje.forEach(pk => { SI[pk] = {m: new THREE.InstancedMesh(DZo.geometria(pk, lekka, PDo), mat, ILE), n: 0}; });
         const m4 = new THREE.Matrix4(), kol = new THREE.Color(), q0 = new THREE.Quaternion(), oY = new THREE.Vector3(0, 1, 0), p3 = new THREE.Vector3(), s3_ = new THREE.Vector3(); let n = 0;
-        for (let t = 0; t < ILE * 14 && n < ILE; t++) { const x = (los(t, 1) * 2 - 1) * (BXo + PAS), z = (los(t, 2) * 2 - 1) * (BZo + PAS), d = odl(x, z); if (d < 0.004 || d > PAS) continue;
-          const f = lasOk(x, z); if (f < 0.40 && los(t, 3) > 0.05) continue; if (los(t, 4) > Math.pow(1 - d / PAS, 1.7)) continue;
+        for (let t = 0; t < ILE * 10 && n < ILE; t++) { const x = (los(t, 1) * 2 - 1) * (BXo + PAS), z = (los(t, 2) * 2 - 1) * (BZo + PAS), d = odl(x, z); if (d < 0.004 || d > PAS) continue;
+          const f = lasOk(x, z); if (f < 0.33 && los(t, 3) > 0.06) continue; if (los(t, 4) > Math.pow(1 - d / PAS, 1.1)) continue;
           const h = 13 + 15 * los(t, 5), xm = (x + BXo) * 1000, ym = (z + BZo) * 1000, gat = DZo.gatunekDla(szum(x * 1.7 + 3, z * 1.7 + 8) > 0.62 ? 1 : 0, t, xm, ym), G = DZo.gatunki[gat], o = SI[G.pokroj]; if (!o) continue;
           const l1 = los(t, 6), sz = 0.85 + los(t, 7) * 0.35, r = G.promien(h) / 1000 * gr * sz; p3.set(x, hOk(x, z) * PRZEW / 1000, z); q0.setFromAxisAngle(oY, l1 * 6.283); s3_.set(r, h * PDo / 1000 * (0.9 + l1 * 0.2), r); m4.compose(p3, q0, s3_);
           const b = DZo.barwa(gat, 'lato', t), wz = 0.86 + 0.24 * los(t, 8); kol.setRGB(Math.min(1, b[0] * wz), Math.min(1, b[1] * wz), Math.min(1, b[2] * wz)); o.m.setMatrixAt(o.n, m4); o.m.setColorAt(o.n++, kol); n++; }
         Object.values(SI).forEach(o => { if (!o.n) return; o.m.count = o.n; o.m.instanceMatrix.needsUpdate = true; if (o.m.instanceColor) o.m.instanceColor.needsUpdate = true; o.m.frustumCulled = false; sc.add(o.m); OKOL_LAS.push(o.m); }); } }
-    const okolicaStan = () => { if (!okol) return; const w = !CI.wl && U.uPrzezr.value < 0.01 && U.uWyryj.value < 0.01 && U.uFoto.value < 0.5; okol.visible = w; OKOL_LAS.forEach(m => { m.visible = w; }); };
+    const okolicaStan = () => { if (!okol) return; const w = !CI.wl && U.uPrzezr.value < 0.01 && U.uWyryj.value < 0.01 && U.uFoto.value < 0.5; okol.visible = w; U.uOkol.value = w ? 1 : 0; OKOL_LAS.forEach(m => { m.visible = w; }); };
     // Pomosty: deski 0,5 m nad lustrem wody (szerokość powiększona do 4 m, żeby były widoczne), pod nimi pale co ok. 6 m do dna
     if (MD.pomosty) { const deska = new THREE.BoxGeometry(1, 1, 1), matD = new THREE.MeshLambertMaterial({color: 0xe0b27a, emissive: 0x3a2610}), matP = new THREE.MeshLambertMaterial({color: 0x6e5132});
       const lp = MD.pomosty.reduce((n, o) => n + Math.max(2, Math.ceil(Math.hypot(o[2] - o[0], o[3] - o[1]) / 6) + 1), 0);

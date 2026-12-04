@@ -185,6 +185,16 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 @keyframes samoPal{0%{transform:translateX(0);opacity:0}15%{opacity:1}75%{transform:translateX(calc(-1 * min(228px, 70vw - 32px)));opacity:1}100%{transform:translateX(calc(-1 * min(228px, 70vw - 32px)));opacity:0}}
 @media (prefers-reduced-motion: reduce){#samo .gest .pal{animation:none;right:50%}}
 #samo .start{position:absolute;left:50%;transform:translateX(-50%);background:#b8481d;color:#fff;border:0;border-radius:999px;padding:13px 26px;font:700 17px "Alegreya Sans",system-ui,sans-serif;min-height:48px;white-space:nowrap}
+#samo .nr{position:absolute;width:26px;height:26px;border-radius:50%;background:#b8481d;color:#fff;font:700 15px/26px "Alegreya Sans",system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px #fff}
+#samo .leg{position:absolute;left:12px;right:12px;background:#fff;color:#14283f;border-radius:14px;padding:12px 14px 14px;font-weight:500;font-size:15px;line-height:1.3;box-shadow:0 4px 16px rgba(0,0,0,.4);max-width:430px;margin:0 auto}
+#samo .leg p{margin:0 0 7px;display:flex;gap:8px;align-items:flex-start}
+#samo .leg p i{flex:none;width:22px;height:22px;border-radius:50%;background:#b8481d;color:#fff;font:700 13px/22px "Alegreya Sans",system-ui,sans-serif;text-align:center;font-style:normal}
+#samo .leg p i.g{background:#14283f}
+#samo .leg b{color:#b8481d}
+#samo .leg .start{position:static;transform:none;display:block;margin:10px auto 0}
+#pomoc{position:absolute;z-index:6;width:44px;height:44px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center}
+#pomoc span{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--tekst2,#5a6b7c);color:var(--tekst2,#5a6b7c);font:700 16px/26px "Alegreya Sans",system-ui,sans-serif;text-align:center}
+#tyt{margin-right:40px}
 </style>
 </head>
 <body>
@@ -708,12 +718,13 @@ function zalicz(r) { if (ROZDZ[r].sam || pam.ob[ROZDZ[r].id]) return; pam.ob[ROZ
 function miara() { if (bok()) { $('zd').style.minHeight = ''; wysZaj = 0; return; } const z = $('zd'), w = z.clientWidth;
   if (w && w !== zdSzer) { zdSzer = w; const h = $('hak'), t = $('zdanie'), bh = h.textContent, bt = t.textContent; z.style.minHeight = ''; let mx = 0; ROZDZ.forEach(R => R.kroki.forEach(K => { if (K.sam) return; h.textContent = K.h; t.textContent = K.t; mx = Math.max(mx, z.offsetHeight); })); h.textContent = bh; t.textContent = bt; zdMin = mx; z.style.minHeight = mx + 'px'; }
   if (!podn) { const n = ark.offsetHeight - pelny.offsetHeight; if (n !== wysZaj) { wysZaj = n; brudne = true; } } }
+let samoT = 0;
 function ustaw(r, k, o) { o = o || {}; rozdz = r; krok = k; const R = ROZDZ[r], K = R.kroki[k]; tKroku = o.koniec && !K.klatka && !K.sam ? K.ms * 0.62 : 0; pokaz = !!K.klatka && !o.koniec;
   $('ktory').textContent = R.nr + '/' + NR; $('tyt').textContent = R.tyt; $('os').setAttribute('aria-label', 'Rozdział ' + R.nr + ' z ' + NR + ': ' + R.tyt + '. Pokaż spis rozdziałów');
   ark.classList.toggle('sam', !!R.sam); $('ster').hidden = !R.sam; opow.hidden = !!R.sam; if (R.sam) gra = false;
   if (!R.sam) { $('kicker').textContent = K.k; $('ile').textContent = (k + 1) + ' / ' + R.kroki.length; $('hak').textContent = K.h; $('zdanie').textContent = K.t; }
   $('podpow').textContent = podpWidziana || R.sam ? '' : mysz.matches ? '▶ leci samo · strzałki ← → zmieniają planszę · spacja – pauza' : '';      // na ekranie dotykowym zamiast drobnego druku: jednorazowa animowana podpowiedź gestu (gestPokaz)
-  $('wstecz').disabled = r === 0 && k === 0; grajStan(); osRysuj(); spisStan(); samUstaw(!!R.sam); trescOdswiez();
+  $('wstecz').disabled = r === 0 && k === 0; grajStan(); osRysuj(); spisStan(); samUstaw(!!R.sam); trescOdswiez(); if (!pam[R.sam ? 'samo6' : 'samo1']) { clearTimeout(samoT); samoT = setTimeout(() => { if (!pam[ROZDZ[rozdz].sam ? 'samo6' : 'samo1']) samouczek(); }, R.sam ? 1400 : 500); }
   plotno.setAttribute('aria-label', 'Rozdział ' + R.nr + ' z ' + NR + ': ' + R.tyt + (R.sam ? '' : '. Plansza ' + (k + 1) + ' z ' + R.kroki.length + ': ' + K.h));
   pam.r = r; pam.k = k; zapisz(); adres(); brudne = true; miara(); if (r === 0 && k === 0) gestPokaz(); else if (gestWl) { gestSchowaj(); wiedza(); } }
 function idz(r, k, kier, o) { const blok = ROZDZ[r].sam ? $('ster') : opow; ustaw(r, k, o); if (kier && blok.animate && !spokojnie) blok.animate([{transform: 'translateX(' + (kier * 36) + 'px)', opacity: 0.2}, {transform: 'none', opacity: 1}], {duration: 200, easing: 'ease-out'}); }
@@ -915,16 +926,27 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { zd
 // Andrzej 04.12.2026: "czemu jak uruchamiam ciągle jestem na ostatniej oglądanej pozycji i nie cofa mnie do startu?" – każde uruchomienie
 // zaczyna od planszy 1. Wyjątek: świeże wejście z odnośnika z adresem planszy (kod QR, link); odświeżenie i powrót do karty zaczynają od startu.
 { let nowe = true; try { const n = performance.getEntriesByType('navigation')[0]; nowe = !n || n.type === 'navigate'; } catch (e) {}
-  const a = nowe ? zAdresu() : null, [r, k] = a || [0, 0]; rozmiar(); ustaw(r, k, {koniec: !!a && !(r === 0 && k === 0)}); if (r === 0 && k === 0) setTimeout(samouczek, 450); rozmiar(); raf = requestAnimationFrame(klatka); }
+  const a = nowe ? zAdresu() : null, [r, k] = a || [0, 0]; rozmiar(); ustaw(r, k, {koniec: !!a && !(r === 0 && k === 0)}); rozmiar(); raf = requestAnimationFrame(klatka); }
 // do testów
 
 // ── samouczek startowy ─────────────────────────────────────────────────────────────────────────
 function samouczek() {
-  if (document.getElementById('samo')) return; gestByl = true;
+  if (document.getElementById('samo')) return; gestByl = true; const tSam = !!ROZDZ[rozdz].sam; pam[tSam ? 'samo6' : 'samo1'] = 1; zapisz(); if (podn) opusc(true);
   const W = innerWidth, H = innerHeight, d = document.createElement('div'); d.id = 'samo'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Jak się poruszać');
   const pr = id => { const e = document.getElementById(id); if (!e) return null; const r = e.getBoundingClientRect(); return r.width && r.height ? r : null; };
   const dotyk = !mysz.matches, ark = pr('ark'), sc = pr('scena');
   let h = '';
+  if (tSam) { const nry = [['st-suwak', 1], ['st-spusc', 2], ['st-tonie', 3], ['st-widok', 4]];
+    for (const [id, n] of nry) { const r = pr(id); if (r) h += '<div class="ob" style="left:' + (r.left - 4) + 'px;top:' + (r.top - 4) + 'px;width:' + (r.width + 8) + 'px;height:' + (r.height + 8) + 'px"></div><div class="nr" style="left:' + Math.round(r.left - 6) + 'px;top:' + Math.round(r.top - 16) + 'px">' + n + '</div>'; }
+    h += '<div class="leg" style="top:' + Math.round((sc ? sc.top : 60) + 10) + 'px">'
+      + '<p><i class="g">☝</i><span>' + (dotyk ? '<b>przeciągnij</b> – obrót · <b>rozsuń palce</b> – bliżej · <b>dotknij dna</b> – głębokość' : '<b>przeciągnij</b> – obrót · <b>kółko</b> – bliżej · <b>kliknij dno</b> – głębokość') + '</span></p>'
+      + '<p><i>1</i><span><b>suwak wody</b>: pełne jezioro → suche dno → pod dnem</span></p>'
+      + '<p><i>2</i><span><b>Spuść wodę</b> – woda opada sama</span></p>'
+      + '<p><i>3</i><span><b>Tonie</b> – lista łowisk rybaków, dotknij nazwy</span></p>'
+      + '<p><i>4</i><span><b>Z góry / 3D</b> – zmiana widoku</span></p>'
+      + '<p><i class="g">≡</i><span><b>pasek z tytułem</b> – 6 rozdziałów; ' + (dotyk ? 'palcem w bok po arkuszu – powrót do opowieści' : 'strzałka ← – powrót do opowieści') + '</span></p>'
+      + '<button type="button" class="start">Zwiedzaj ›</button></div>'; }
+  else {
   if (sc) { const srodek = sc.top + Math.max(60, (Math.min(sc.bottom, ark ? ark.top : sc.bottom) - sc.top) * 0.30);
     h += '<div class="gest" style="top:' + Math.round(srodek) + 'px">' + (dotyk ? '<div class="tor"><span class="strz">‹ ‹ ‹</span><i class="pal"></i></div>przesuń palcem w bok<br>= następna plansza' : 'strzałki ← → na klawiaturze<br>= następna plansza') + '</div>'; }
   const cele = [['os', '<b>6 rozdziałów</b> – dotknij paska, żeby wybrać', 'gora'], ['wiecej', '<b>Więcej</b> – opis i źródła', 0], ['graj', '<b>▶ odtwarza</b> całość · dotyk = pauza', 1], ['dalej', '<b>‹ ›</b> wstecz i dalej', 2]];
@@ -936,6 +958,7 @@ function samouczek() {
     else { const y = r.top - 52 - poz * 44, wyr = id === 'wiecej' ? ' data-od="' + (cx - 22) + '" data-do="' + ((rD ? rD.left + rD.width / 2 : W) - 12) + '"' : id === 'dalej' ? ' data-prawo="' + (W - 8) + '"' : ' data-od="8"';
       h += '<div class="kr" style="left:' + Math.round(cx) + 'px;top:' + (y + 30) + 'px;height:' + (r.top - 8 - y - 30) + 'px"></div><div class="et"' + wyr + ' style="top:' + y + 'px">' + txt + '</div>'; } }
   h += '<button type="button" class="start" style="top:' + Math.round(dotyk ? (sc ? sc.top + 14 : 70) : H - 96) + 'px">Zaczynamy ›</button>';
+  }
   d.innerHTML = h; document.body.appendChild(d); const g0 = document.getElementById('gest'); if (g0) g0.hidden = true;
   for (const e of d.querySelectorAll('.et')) { const ds = e.dataset;
     if (ds.do != null) { e.style.left = Math.max(8, +ds.od) + 'px'; e.style.maxWidth = Math.max(120, +ds.do - Math.max(8, +ds.od)) + 'px'; }
@@ -948,6 +971,10 @@ function samouczek() {
   const klaw = e => { zamknij(e); };
   d.addEventListener('pointerdown', e => { e.stopPropagation(); }, true); d.addEventListener('click', zamknij, true); addEventListener('keydown', klaw, true);
 }
+{ const b = document.createElement('button'); b.type = 'button'; b.id = 'pomoc'; b.setAttribute('aria-label', 'Jak się poruszać – pokaż podpowiedzi'); b.innerHTML = '<span aria-hidden="true">?</span>'; ark.appendChild(b);
+  const ustawPomoc = () => { const n = $('os-napis').getBoundingClientRect(), a = ark.getBoundingClientRect(), st = $('os').querySelector('.strz').getBoundingClientRect(); b.style.top = Math.round(n.top - a.top + n.height / 2 - 22) + 'px'; b.style.left = Math.round(st.left - a.left - 48) + 'px'; };
+  ustawPomoc(); try { new ResizeObserver(ustawPomoc).observe(ark); } catch (e) {} addEventListener('resize', ustawPomoc);
+  b.addEventListener('pointerdown', e => e.stopPropagation()); b.addEventListener('click', e => { e.stopPropagation(); pauzuj(); samouczek(); }); }
 window.GLEBINY = {ROZDZ, HK, stan: () => ({rozdz, krok, tKroku, ms: ROZDZ[rozdz].kroki[krok].ms, gra, pokaz, podn, trescBok, bok: bok(), wysZaj, obejrzane: Object.assign({}, pam.ob), mapa: MAPA.ok, rysMs: Math.round(rysMs * 10) / 10, adres: location.hash, obj: objTekst, przekroj: PRZEK, pom: pomTekst, miejsce: miejsce ? miejsce.n : null}),
   s3: () => ({stan: s3, widok: widok6, plaski: plaski(), poz: poz3, klatki: klatki3, petla: !!kl3, th: S3 ? S3.O.th : null, ph: S3 ? S3.O.ph : null, r: S3 ? S3.O.r : null, cel: S3 ? [S3.O.cel.x, S3.O.cel.z] : null, znacznik: $('znacznik').hidden ? null : $('znacznik').textContent, najWid: !$('zn-naj').hidden}),
   idz: (r, k) => idz(r, k, 0), poziom3, przyspiesz: u => { tKroku = u * ROZDZ[rozdz].kroki[krok].ms; brudne = true; }};

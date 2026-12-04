@@ -103,6 +103,51 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
     const sc = new THREE.Scene(); sc.add(teren); sc.add(woda3);
     const LAS = []; let lasStan = null;      // siatki drzew (wypełniane, gdy wczyta się img/las.png)
     const DO_CIECIA = [], CI = {wl: false, plaszcz: new THREE.Plane(new THREE.Vector3(1, 0, 0), 0)};      // materiały zwykłe (pomosty, drzewa, lód, strzałka), które „Przetnij jezioro” obcina płaszczyzną (ren.localClippingEnabled)
+    // Okolica poza mapą (R-460, Andrzej 4.12.2026: „żeby nie było wyciętego prostokąta”): pas pagórków, dolin i lasu wokół modelu, rozpływający się w tle.
+    // To rysunek POGLĄDOWY – poza prostokątem mapy nie mamy pomiarów. Wysokość na styku bierzemy z krawędzi modelu, dalej pagórki z szumu (ok. 15–55 m nad lustrem,
+    // jak wysoczyzna wokół jeziora). Włączane przez K.okolica; chowane przy cięciu, pod dnem i w prologu lodowym (okolicaStan niżej).
+    let okol = null; const OKOL_LAS = [];
+    if (K.okolica) { const BXo = MD.szer_m / 2000, BZo = MD.wys_m / 2000, M = 6, kr = 0.08, nxw = MD.w / 2, nzw = MD.h / 2;
+      const los = (a, b) => { let h = (Math.imul(a, 374761393) + Math.imul(b, 668265263)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+      const szum = (x, z) => { const xi = Math.floor(x), zi = Math.floor(z), fx = x - xi, fz = z - zi, u = fx * fx * (3 - 2 * fx), v = fz * fz * (3 - 2 * fz);
+        return (los(xi, zi) * (1 - u) + los(xi + 1, zi) * u) * (1 - v) + (los(xi, zi + 1) * (1 - u) + los(xi + 1, zi + 1) * u) * v; };
+      const fbm = (x, z) => 0.55 * szum(x, z) + 0.28 * szum(x * 2.1 + 5.3, z * 2.1 + 1.7) + 0.17 * szum(x * 4.3 + 9.1, z * 4.3 + 3.3);
+      const hBrzeg = (cx, cz) => { const fk = (cx + BXo) / (2 * BXo) * (nxw - 1), fr = (cz + BZo) / (2 * BZo) * (nzw - 1), k0 = Math.floor(fk), r0 = Math.floor(fr), a = fk - k0, b = fr - r0, w = (k, r) => Math.max(0.02, wysok(k * 2, r * 2)[0]);
+        return (w(k0, r0) * (1 - a) + w(k0 + 1, r0) * a) * (1 - b) + (w(k0, r0 + 1) * (1 - a) + w(k0 + 1, r0 + 1) * a) * b; };
+      const odl = (x, z) => Math.hypot(x - Math.min(BXo, Math.max(-BXo, x)), z - Math.min(BZo, Math.max(-BZo, z)));
+      const hOk = (x, z) => { const cx = Math.min(BXo, Math.max(-BXo, x)), cz = Math.min(BZo, Math.max(-BZo, z)), d = Math.hypot(x - cx, z - cz), he = hBrzeg(cx, cz); if (d < 1e-6) return he;
+        const w = Math.min(1, d / 0.7), ws = w * w * (3 - 2 * w); return he * (1 - ws) + (14 + 44 * fbm(x * 0.5 + 40, z * 0.5 + 40)) * ws; };
+      const lasOk = (x, z) => fbm(x * 0.8 + 11, z * 0.8 + 23);      // > 0,43: las, niżej łąki i pola
+      const osie = B => { const o = [], n = Math.round(M / kr), ni = Math.ceil(2 * B / kr); for (let i = 0; i < n; i++) o.push(-B - M + i * kr); for (let i = 0; i <= ni; i++) o.push(-B + 2 * B * i / ni); for (let i = 1; i <= n; i++) o.push(B + i * kr); return o; };
+      const xs = osie(BXo), zs = osie(BZo), nX = xs.length, nZ = zs.length, P = new Float32Array(nX * nZ * 3), KOL = new Float32Array(nX * nZ * 3), AD = new Float32Array(nX * nZ), AL = new Float32Array(nX * nZ), idx = [];
+      for (let j = 0; j < nZ; j++) for (let i = 0; i < nX; i++) { const q = j * nX + i, x = xs[i], z = zs[j], d = odl(x, z), f = lasOk(x, z), l = Math.min(1, Math.max(0, (f - 0.38) / 0.14)), dal = Math.min(1, Math.max(0, (d - 0.5) / 1.3));
+        P[q * 3] = x; P[q * 3 + 1] = hOk(x, z) * PRZEW / 1000; P[q * 3 + 2] = z; AD[q] = d;
+        AL[q] = l * dal * 0.7; }
+      // barwa gruntu: przy styku z mapą – barwa samej mapy z jej krawędzi (gdy mapa się wczyta), dalej łąki i ciemniejsze płaty lasu; dzięki temu nie widać szwu
+      let gO = null; const barwy = brz => { for (let j = 0; j < nZ; j++) for (let i = 0; i < nX; i++) { const q = j * nX + i, x = xs[i], z = zs[j], lw = AL[q], jasn = 0.95 + 0.10 * szum(x * 3.1, z * 3.1);
+          let R = 0.83 * (1 - lw) + 0.47 * lw, G = 0.88 * (1 - lw) + 0.60 * lw, B = 0.79 * (1 - lw) + 0.45 * lw;
+          if (brz) { const u = Math.min(1, Math.max(0, (x + BXo) / (2 * BXo))), v = Math.min(1, Math.max(0, (z + BZo) / (2 * BZo))), e = (Math.min(brz.h - 1, Math.floor(v * brz.h)) * brz.w + Math.min(brz.w - 1, Math.floor(u * brz.w))) * 4,
+            w = Math.min(1, Math.max(0, (AD[q] - 0.15) / 1.6)), ws = w * w * (3 - 2 * w); R = brz.d[e] / 255 * (1 - ws) + R * ws; G = brz.d[e + 1] / 255 * (1 - ws) + G * ws; B = brz.d[e + 2] / 255 * (1 - ws) + B * ws; }
+          KOL[q * 3] = R * jasn; KOL[q * 3 + 1] = G * jasn; KOL[q * 3 + 2] = B * jasn; } if (gO) gO.attributes.aKol.needsUpdate = true; };
+      barwy(null); terenP.then(() => { if (!lad.image) return; const cb = document.createElement('canvas'); cb.width = 48; cb.height = 132; const xb = cb.getContext('2d'); xb.drawImage(lad.image, 0, 0, 48, 132); barwy({w: 48, h: 132, d: xb.getImageData(0, 0, 48, 132).data}); K.odswiez(300); }).catch(() => {});
+      const wSrodku = (a, b, B) => a >= -B - 1e-6 && b <= B + 1e-6;
+      for (let j = 0; j < nZ - 1; j++) for (let i = 0; i < nX - 1; i++) { if (wSrodku(xs[i], xs[i + 1], BXo) && wSrodku(zs[j], zs[j + 1], BZo)) continue; const a = j * nX + i, b = a + 1, c2 = a + nX, d2 = c2 + 1; idx.push(a, c2, b, b, c2, d2); }
+      gO = new THREE.BufferGeometry(); gO.setAttribute('position', new THREE.BufferAttribute(P, 3)); gO.setAttribute('aKol', new THREE.BufferAttribute(KOL, 3)); gO.setAttribute('aD', new THREE.BufferAttribute(AD, 1)); gO.setIndex(idx); gO.computeVertexNormals();
+      okol = new THREE.Mesh(gO, new THREE.ShaderMaterial({uniforms: {uSwiatlo: U.uSwiatlo, uNiebo: U.uNiebo, uM: {value: M}}, transparent: true,
+        vertexShader: 'attribute vec3 aKol; attribute float aD; varying vec3 vK; varying float vD; varying vec3 vN; varying vec3 vP; void main(){ vK=aKol; vD=aD; vN=normal; vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+        fragmentShader: 'precision highp float; uniform vec3 uSwiatlo; uniform vec3 uNiebo; uniform float uM; varying vec3 vK; varying float vD; varying vec3 vN; varying vec3 vP; void main(){ float lam=max(dot(normalize(vN),uSwiatlo),0.0); vec3 k=vK*(0.80+0.30*lam); float mgla=smoothstep(7.0,30.0,length(cameraPosition-vP))*0.6; k=mix(k,uNiebo,max(mgla,smoothstep(uM*0.25,uM*0.9,vD)*0.55)); gl_FragColor=vec4(k,1.0-smoothstep(uM*0.4,uM*0.97,vD)); }'}));
+      okol.renderOrder = -1; okol.frustumCulled = false; sc.add(okol);
+      // drzewa w pasie przy mapie (gęsto przy krawędzi, rzadziej dalej); dalej las jest już tylko barwą gruntu
+      const DZo = window.DRZEWA; if (DZo) { const tel = scena.clientWidth < 600, PAS = tel ? 1.0 : 2.0, ILE = tel ? 9000 : 48000, PDo = 2.0, lekka = tel ? 'lekka' : undefined, gr = tel ? 1.5 : 1, mat = DZo.material(), SI = {};
+        DZo.pokroje.forEach(pk => { SI[pk] = {m: new THREE.InstancedMesh(DZo.geometria(pk, lekka, PDo), mat, ILE), n: 0}; });
+        const m4 = new THREE.Matrix4(), kol = new THREE.Color(), q0 = new THREE.Quaternion(), oY = new THREE.Vector3(0, 1, 0), p3 = new THREE.Vector3(), s3_ = new THREE.Vector3(); let n = 0;
+        for (let t = 0; t < ILE * 14 && n < ILE; t++) { const x = (los(t, 1) * 2 - 1) * (BXo + PAS), z = (los(t, 2) * 2 - 1) * (BZo + PAS), d = odl(x, z); if (d < 0.004 || d > PAS) continue;
+          const f = lasOk(x, z); if (f < 0.40 && los(t, 3) > 0.05) continue; if (los(t, 4) > Math.pow(1 - d / PAS, 1.7)) continue;
+          const h = 13 + 15 * los(t, 5), xm = (x + BXo) * 1000, ym = (z + BZo) * 1000, gat = DZo.gatunekDla(szum(x * 1.7 + 3, z * 1.7 + 8) > 0.62 ? 1 : 0, t, xm, ym), G = DZo.gatunki[gat], o = SI[G.pokroj]; if (!o) continue;
+          const l1 = los(t, 6), sz = 0.85 + los(t, 7) * 0.35, r = G.promien(h) / 1000 * gr * sz; p3.set(x, hOk(x, z) * PRZEW / 1000, z); q0.setFromAxisAngle(oY, l1 * 6.283); s3_.set(r, h * PDo / 1000 * (0.9 + l1 * 0.2), r); m4.compose(p3, q0, s3_);
+          const b = DZo.barwa(gat, 'lato', t), wz = 0.86 + 0.24 * los(t, 8); kol.setRGB(Math.min(1, b[0] * wz), Math.min(1, b[1] * wz), Math.min(1, b[2] * wz)); o.m.setMatrixAt(o.n, m4); o.m.setColorAt(o.n++, kol); n++; }
+        Object.values(SI).forEach(o => { if (!o.n) return; o.m.count = o.n; o.m.instanceMatrix.needsUpdate = true; if (o.m.instanceColor) o.m.instanceColor.needsUpdate = true; o.m.frustumCulled = false; sc.add(o.m); OKOL_LAS.push(o.m); }); } }
+    const okolicaStan = () => { if (!okol) return; const w = !CI.wl && U.uPrzezr.value < 0.01 && U.uWyryj.value < 0.01 && U.uFoto.value < 0.5; okol.visible = w; OKOL_LAS.forEach(m => { m.visible = w; }); };
     // Pomosty: deski 0,5 m nad lustrem wody (szerokość powiększona do 4 m, żeby były widoczne), pod nimi pale co ok. 6 m do dna
     if (MD.pomosty) { const deska = new THREE.BoxGeometry(1, 1, 1), matD = new THREE.MeshLambertMaterial({color: 0xe0b27a, emissive: 0x3a2610}), matP = new THREE.MeshLambertMaterial({color: 0x6e5132});
       const lp = MD.pomosty.reduce((n, o) => n + Math.max(2, Math.ceil(Math.hypot(o[2] - o[0], o[3] - o[1]) / 6) + 1), 0);
@@ -569,7 +614,7 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
       ET.forEach(o => { if (o === pomiar && o.e.hidden) return; if (!o.wid) { if (o.e.style.display !== 'none') o.e.style.display = 'none'; return; }
         if (o.e.textContent !== o.tx) o.e.textContent = o.tx; if (o.e.style.display) o.e.style.display = ''; const op = o.zal ? '0.55' : ''; if (o.e.style.opacity !== op) o.e.style.opacity = op; o.e.style.transform = 'translate(' + o.x0.toFixed(1) + 'px,' + o.y0.toFixed(1) + 'px)'; }); }
     function rysuj() { if (prChce !== prJest) { prJest = prChce; ren.setPixelRatio(PR_BAZ * prJest); }      // gest: mniej pikseli; po geście ostra klatka
-      kam.position.set(O.cel.x + O.r * Math.sin(O.ph) * Math.sin(O.th), Math.max(0.15, O.cel.y + O.r * Math.cos(O.ph)), O.cel.z + O.r * Math.sin(O.ph) * Math.cos(O.th)); kam.lookAt(O.cel); ren.render(sc, kam); podpisy(); }
+      kam.position.set(O.cel.x + O.r * Math.sin(O.ph) * Math.sin(O.th), Math.max(0.15, O.cel.y + O.r * Math.cos(O.ph)), O.cel.z + O.r * Math.sin(O.ph) * Math.cos(O.th)); kam.lookAt(O.cel); okolicaStan(); ren.render(sc, kam); podpisy(); }
     const obsRozm = new ResizeObserver(() => { rozmiar(); if (K.wolnoRysowac()) rysuj(); }); obsRozm.observe(scena);
     // obracanie i pomiar: jeden palec albo mysz – obrót; dwa palce albo kółko – przybliżenie; krótkie dotknięcie – głębokość w tym miejscu
     const pal = new Map(), promien = new THREE.Raycaster(); let rozst = 0, start = null;

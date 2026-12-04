@@ -871,7 +871,7 @@ function widokStan() { const p = plaski(); swob.classList.toggle('plaski', p); c
 function laduj3D() { if (S3 || s3 === 'laduje' || s3 === 'brak') return; s3 = 'laduje'; komunikat('Wczytuję model 3D dna… na razie widok z góry');
   const naModel = (e, n, h) => new THREE.Vector3((e - MD.x0) / 1000 - MD.szer_m / 2000, (h || 0) * 5 / 1000, (MD.y1 - n) / 1000 - MD.wys_m / 2000);
   ['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', BAZA + 'drzewa.js', BAZA + 'glebiny.js'].reduce((p, a) => p.then(() => skrypt3(a)), Promise.resolve())
-    .then(() => { swob.classList.remove('plaski'); return window.JASIEN_ZBUDUJ3D({scena: scena3d, etyk: $('etykiety'), podp: $('podp3d'), D, MD, PRZEW: 5, naModel, spokojnie, PRp: Promise.resolve(null), obraz: a => BAZA + a, telefon: () => innerWidth < 700 || innerHeight < 500,
+    .then(() => { swob.classList.remove('plaski'); return window.JASIEN_ZBUDUJ3D({scena: scena3d, etyk: $('etykiety'), podp: $('podp3d'), D, MD, PRZEW: 5, naModel, spokojnie, PRp: Promise.resolve(null), okolica: true, obraz: a => BAZA + a, telefon: () => innerWidth < 700 || innerHeight < 500,
       poziom: () => Math.min(poz3, GL_MAX), prolog: () => null, przerwijLoty: () => { lot3 = null; }, odswiez: odsw3, dotyk: () => { odsw3(8000); }, wolnoRysowac: () => samWl && !document.hidden, zapasDol: () => 0, stukniecie: () => {}}); })
     .then(m => { S3 = m; s3 = 'ok'; komunikat(''); m.rozmiar(); podp6();
       // JEDNA liczba największej głębokości: podpis najgłębszej misy w modelu i odczyt po dotknięciu pokazują pomiar z danych (meta.gl_max), nie wygładzoną wartość modelu

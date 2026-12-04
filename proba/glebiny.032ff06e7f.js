@@ -173,8 +173,11 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
       }
       return {x: cx, z: cz, r};
     }
+    // Andrzej 04.12.2026 (telefon, pokaz): "to jest małe i nie na całej stronie". W wąskiej, wysokiej ramce model ogląda się wzdłuż jeziora
+    // i bardziej z góry – wtedy długi bok bryły stoi w pionie i wypełnia ekran; na komputerze zostaje widok ukośny.
+    const dom = () => { const w = scena.clientWidth, h = Math.max(1, scena.clientHeight); return w / h < 0.9 ? {th: 0.06, ph: 0.6, pion: true} : {th: 0.42, ph: 0.98, pion: false}; };
     const dopasuj = (cx, cz, th, ph, gora, dol) => kadr(th, ph, gora, dol).r;      // zgodność wywołań: sama odległość
-    function rozmiar() { const w = scena.clientWidth, h = scena.clientHeight; if (!w || !h) return; ren.setSize(w, h, false); kam.aspect = w / h; kam.updateProjectionMatrix(); const k = kadr(0.42, 0.98); O.rBaz = k.r; if (!O.ruszona) { O.r = k.r; O.cel.set(k.x, 0, k.z); } if (CI.wl && SC && CI.kadr) lupaKadr(CI.kadr[0], CI.kadr[1]); }
+    function rozmiar() { const w = scena.clientWidth, h = scena.clientHeight; if (!w || !h) return; ren.setSize(w, h, false); kam.aspect = w / h; kam.updateProjectionMatrix(); const d = dom(), k = kadr(d.th, d.ph); O.rBaz = k.r; if (!O.ruszona) { O.th = d.th; O.ph = d.ph; O.r = k.r; O.cel.set(k.x, 0, k.z); } if (CI.wl && SC && CI.kadr) lupaKadr(CI.kadr[0], CI.kadr[1]); }
     // podpisy na modelu: wyspy, najgłębsze miejsca, wrak, przystań
     const ET = [];
     // prio: 0 pomiar, 1 podpisy przekroju i „pod dnem”, 2 numery wysp, 3 odpływ i lód, 4 wrak i przystań, 5 głębokości. Przy kolizji (recenzja C2)
@@ -608,5 +611,5 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
     const animuje = () => CI.wl && !spokojnie && performance.now() - CI.t0 < 2000;
     // zwolnij(): po utracie kontekstu WebGL strona buduje model od nowa na nowym płótnie (A15) – stary renderer oddaje zasoby
     const zwolnij = () => { try { obsRozm.disconnect(); clearTimeout(pomiar.t); ren.dispose(); } catch (e) {} };
-    return {U, O, rysuj, rozmiar, epoka, pod, ciecie, ciecieKlatka, kameraCiecia, zdjecie, dopasuj, kadr, animuje, zwolnij, LOD_GORA: LOD_DOL + LOD_WYS, LOD_DOL, przekroje: !!PR, lupaEkran: () => lupaEkr};
+    return {U, O, rysuj, rozmiar, epoka, pod, ciecie, ciecieKlatka, kameraCiecia, zdjecie, dopasuj, kadr, dom, animuje, zwolnij, LOD_GORA: LOD_DOL + LOD_WYS, LOD_DOL, przekroje: !!PR, lupaEkran: () => lupaEkr};
 };

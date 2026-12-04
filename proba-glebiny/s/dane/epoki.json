@@ -7,8 +7,8 @@
    "poziom": 116.0,
    "roznica": 3.3,
    "nazwa": "Koniec epoki lodowej",
-   "lat": 15600,
-   "lat_napis": "ok. 15,6 tys. lat temu",
+   "lat": 15500,
+   "lat_napis": "ok. 15,5 tys. lat temu",
    "opis": "Koniec epoki lodowej: woda ok. 3,3 m wyżej niż dziś, jezioro większe niż dziś. Nadmiar wody odpływa na północ koło Zawiat, tam gdzie dziś wypływa Łupawa. Na ryc. 4 autorów jezioro łączyło się wtedy z dzisiejszym jeziorem Obrowo; w modelu z dzisiejszego terenu tego połączenia nie widać, bo nasypy i osady powstały później.",
    "ha": 754.4,
    "mln_m3": 67.52,
@@ -19,8 +19,8 @@
    "poziom": 108.0,
    "roznica": -4.7,
    "nazwa": "Jezioro bez odpływu",
-   "lat": 11600,
-   "lat_napis": "ok. 11,6 tys. lat temu",
+   "lat": 11500,
+   "lat_napis": "ok. 11,5 tys. lat temu",
    "opis": "Wczesny holocen: lustro ok. 4,7 m niżej niż dziś. Jezioro mniejsze i bez odpływu – w osi rynny jeden węższy zbiornik, w zagłębieniach osobne jeziorka (np. Zawiaty), wśród brył martwego lodu.",
    "ha": 388.1,
    "mln_m3": 21.87,
@@ -65,7 +65,7 @@
  ],
  "krzywa": [
   [
-   15600,
+   15500,
    116.87
   ],
   [

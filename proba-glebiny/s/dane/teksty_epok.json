@@ -1,8 +1,8 @@
 {
  "_opis": {"tekst": "R-460: wspólne zdania maszyny czasu dla strony (index.html) i tablicy (wstega.py, blokdiagram.py, mapa_epoki.py). Jedno źródło – nie przepisywać zdań ręcznie w skryptach. Lata = kalendarzowe (od 04.12.2026, decyzja Andrzeja „Przeliczyć całą oś spójnie”): daty radiowęglowe i oś ryc. 5 [FM] przeliczone krzywą IntCal20, wartość środkowa (skrypty/kalibracja_14c.py); pierwotne daty BP stoją w polach zrodlo. Poprawki po recenzji naukowej 02.12.2026 (numery punktów w polu recenzja).", "zrodlo": "[FM] Florek W., Majewski M. 2008, Landform Analysis 7: 35–42; [P] Petelski K. 2008, Landform Analysis 7: 138–142"},
 
- "wiek_vistulian":   {"tekst": "ok. 15,6 tys. lat temu", "zrodlo": "[FM] ryc. 4 i 5, s. 40; na osi ryc. 5 ok. 13 tys. lat BP (radiowęglowych), przeliczone na kalendarzowe (IntCal20)", "recenzja": "B11, decyzja c"},
- "wiek_preboreal":   {"tekst": "ok. 11,6 tys. lat temu", "zrodlo": "[FM] ryc. 4 i 5, s. 40; na osi ryc. 5 ok. 10 tys. lat BP (radiowęglowych), przeliczone na kalendarzowe (IntCal20)", "recenzja": "B11, decyzja c"},
+ "wiek_vistulian":   {"tekst": "ok. 15,5 tys. lat temu", "zrodlo": "[FM] ryc. 4 i 5, s. 40; na osi ryc. 5 ok. 13 tys. lat BP (radiowęglowych), przeliczone na kalendarzowe (IntCal20)", "recenzja": "B11, decyzja c"},
+ "wiek_preboreal":   {"tekst": "ok. 11,5 tys. lat temu", "zrodlo": "[FM] ryc. 4 i 5, s. 40; na osi ryc. 5 ok. 10 tys. lat BP (radiowęglowych), przeliczone na kalendarzowe (IntCal20)", "recenzja": "B11, decyzja c"},
  "wiek_atlantyk":    {"tekst": "ok. 8,3 tys. lat temu", "zrodlo": "[FM] s. 40 (data radiowęglowa 7410±140 BP, Gd-2834; kalibracja IntCal20)", "recenzja": "decyzja c"},
  "wiek_subatlantyk": {"tekst": "pod koniec atlantyku i ok. 1,1–0,6 tys. lat temu", "zrodlo": "[FM] s. 40–41 (daty radiowęglowe 1090±140 BP i 500±80 BP; kalibracja IntCal20), ryc. 4 (kolumna „AT3 i Sa2”)", "recenzja": "A5, decyzja c"},
  "wiek_dzis":        {"tekst": "dziś", "zrodlo": "[FM] ryc. 4, s. 40 (112,7 m n.p.m.)", "recenzja": "decyzja c"},
@@ -18,7 +18,7 @@
 
  "preboreal_jezioro": {"tekst": "Jezioro mniejsze i bez odpływu: w osi rynny jeden węższy zbiornik, w zagłębieniach osobne jeziorka (np. Zawiaty).", "zrodlo": "[FM] s. 37 (zbiornik w osi rynny z lustrem znacznie niżej; izolowane jeziorka bezodpływowe Zawiaty, Kozin I), ryc. 4", "recenzja": "A4, decyzja e"},
  "licznik_zbiornikow": {"tekst": "liczba zbiorników – nasze obliczenie z dzisiejszego dna (uproszczenie)", "zrodlo": "obliczenie własne z batymetrii i NMT GUGiK 2022 (skrypty/epoki.py); [FM] ryc. 4 rysuje dla 108 m jeden zbiornik w osi rynny", "recenzja": "A4, C5, decyzja e"},
- "legenda_108":       {"tekst": "jezioro ok. 11,6 tys. lat temu, wśród brył martwego lodu", "zrodlo": "[FM] s. 36–38", "recenzja": "A4, B2, decyzja e", "uwaga": "Zastępuje „jeziorka na martwym lodzie”."},
+ "legenda_108":       {"tekst": "jezioro ok. 11,5 tys. lat temu, wśród brył martwego lodu", "zrodlo": "[FM] s. 36–38", "recenzja": "A4, B2, decyzja e", "uwaga": "Zastępuje „jeziorka na martwym lodzie”."},
  "preboreal_pierwsze_torfy": {"tekst": "Pierwsze torfy w zagłębieniach rynny zaczęły rosnąć ok. 10,6 tys. lat temu (Zawiaty) i ok. 10,4 tys. lat temu (Łupawsko); na obrzeżach rynny spąg torfu ma od ok. 11,7 do ok. 9,6 tys. lat.", "zrodlo": "[FM] s. 37; daty radiowęglowe: Zawiaty 9360±70 BP, Łupawsko 9200±140 BP, obrzeża rynny od 10 050±120 do 8510±150 BP; kalibracja IntCal20", "recenzja": "A10", "uwaga": "Bez słowa „najstarsze”."},
 
  "subatlantyk_datowanie": {"tekst": "pod koniec atlantyku i ok. 1,1–0,6 tys. lat temu", "zrodlo": "[FM] s. 40–41, ryc. 4", "recenzja": "A5"},
@@ -46,5 +46,5 @@
  "prolog_skad_4": {"tekst": "Rynnę szybko „zakonserwował” martwy lód ([FM] s. 37). Przysypanie bryły piaskiem i żwirem to wiedza ogólna i uproszczenie.", "zrodlo": "[FM] s. 37 („rynny, rychło zakonserwowanej martwym lodem”); przysypanie piaskiem – wiedza ogólna"},
  "prolog_napis_5": {"tekst": "Lód topnieje i rynnę wypełnia woda.", "zrodlo": "[FM] ryc. 4 (s. 40), s. 37"},
  "prolog_krok_5": {"tekst": "Bryły lodu wytapiają się i rynnę wypełnia woda. Ponad 15 tysięcy lat temu lustro jeziora stoi na 116 m n.p.m., czyli 3,3 m wyżej niż dziś.", "zrodlo": "[FM] ryc. 4 (s. 40), s. 37"},
- "prolog_skad_5": {"tekst": "Poziom ok. 116 m n.p.m. ok. 15,6 tys. lat temu: [FM] ryc. 4 i 5, s. 40 (na osi ryc. 5 ok. 13 tys. lat radiowęglowych; przeliczone na kalendarzowe krzywą IntCal20); martwy lód w rynnie: [FM] s. 37. Bryły lodu na modelu to wizualizacja poglądowa, nie w skali.", "zrodlo": "[FM] ryc. 4 (s. 40), s. 37"}
+ "prolog_skad_5": {"tekst": "Poziom ok. 116 m n.p.m. ok. 15,5 tys. lat temu: [FM] ryc. 4 i 5, s. 40 (na osi ryc. 5 ok. 13 tys. lat radiowęglowych; przeliczone na kalendarzowe krzywą IntCal20); martwy lód w rynnie: [FM] s. 37. Bryły lodu na modelu to wizualizacja poglądowa, nie w skali.", "zrodlo": "[FM] ryc. 4 (s. 40), s. 37"}
 }

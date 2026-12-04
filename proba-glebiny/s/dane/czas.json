@@ -47,12 +47,12 @@
    "przystanek": "Wyspa z kutrem",
    "zdj": "img/dron/w3-1.jpg",
    "poziom": 108.0,
-   "lat": 11600,
+   "lat": 11500,
    "epoka": "preboreal",
-   "podpis": "Ok. 11,6 tys. lat temu lustro opadło do ok. 108 m n.p.m., 4,7 m niżej niż dziś. Płytka woda wokół wyspy znika: wyspa staje się wzgórzem w suchej rynnie, a woda zostaje tylko w najgłębszych misach. W rynnie leżały wtedy jeszcze bryły martwego lodu.",
+   "podpis": "Ok. 11,5 tys. lat temu lustro opadło do ok. 108 m n.p.m., 4,7 m niżej niż dziś. Płytka woda wokół wyspy znika: wyspa staje się wzgórzem w suchej rynnie, a woda zostaje tylko w najgłębszych misach. W rynnie leżały wtedy jeszcze bryły martwego lodu.",
    "zrodlo": "[FM] ryc. 4 i 5, s. 40; martwy lód: s. 36–38",
    "img": "img/czas/wyspa3.jpg",
-   "lat_napis": "ok. 11,6 tys. lat temu",
+   "lat_napis": "ok. 11,5 tys. lat temu",
    "kamera": {
     "c": [
      409333.4,
@@ -80,12 +80,12 @@
    "przystanek": "Widok na koniec jeziora",
    "zdj": "img/dron/r-widok.jpg",
    "poziom": 116.0,
-   "lat": 15600,
+   "lat": 15500,
    "epoka": "vistulian",
-   "podpis": "Ok. 15,6 tys. lat temu woda stała 3,3 m wyżej i rozlewała się na niskie brzegi. Nadmiar odpływał prosto na północ, w rejonie Zawiat – tam, gdzie i dziś wypływa Łupawa.",
+   "podpis": "Ok. 15,5 tys. lat temu woda stała 3,3 m wyżej i rozlewała się na niskie brzegi. Nadmiar odpływał prosto na północ, w rejonie Zawiat – tam, gdzie i dziś wypływa Łupawa.",
    "zrodlo": "[FM] s. 37; poziom: ryc. 4 i 5, s. 40",
    "img": "img/czas/widok.jpg",
-   "lat_napis": "ok. 15,6 tys. lat temu",
+   "lat_napis": "ok. 15,5 tys. lat temu",
    "kamera": {
     "c": [
      410030.5,
@@ -113,12 +113,12 @@
    "przystanek": "Zatoka przy toni Bunkier",
    "zdj": "img/dron/r-bunkier.jpg",
    "poziom": 116.0,
-   "lat": 15600,
+   "lat": 15500,
    "epoka": "vistulian",
-   "podpis": "Pod koniec epoki lodowej, ok. 15,6 tys. lat temu, lustro stało ok. 3,3 m wyżej niż dziś. Zatoka była szersza, a woda wchodziła na niskie brzegi i półwysep.",
+   "podpis": "Pod koniec epoki lodowej, ok. 15,5 tys. lat temu, lustro stało ok. 3,3 m wyżej niż dziś. Zatoka była szersza, a woda wchodziła na niskie brzegi i półwysep.",
    "zrodlo": "[FM] ryc. 4, s. 40",
    "img": "img/czas/bunkier.jpg",
-   "lat_napis": "ok. 15,6 tys. lat temu",
+   "lat_napis": "ok. 15,5 tys. lat temu",
    "kamera": {
     "c": [
      410250.9,

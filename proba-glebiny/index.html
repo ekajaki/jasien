@@ -9,7 +9,8 @@
      JEDEN ekran: scena + dolny arkusz (jak w Rejsie). Oś 6 rozdziałów jest postępem i spisem treści. Zero nakładek pełnoekranowych, zero ✕; wyjście = zakładki strony u góry.
      Reguła: w zajawce arkusza najwyżej 5 kontrolek naraz (opowieść: oś, ▶, „Więcej”, ‹, ›; rozdział 6: oś, suwak, „Spuść wodę”, „Tonie”, „Z góry | 3D”).
      Silnik mapy z góry, rysunki, przekroje i teksty: z proby/glebiny-story (prototyp story); model 3D: s/glebiny.js ładowany leniwie w rozdziale 6.
-     Dane i zdania: s/dane/*.json; obrazy: s/img/. Kroje: kroje/. Opis: status/watki/R-460-glebiny-analiza.md (sekcja „04.12 – etap E1”). -->
+     Dane i zdania: s/dane/*.json; obrazy: s/img/. Kroje: kroje/. Opis: status/watki/R-460-glebiny-analiza.md (sekcja „04.12 – etap E1”).
+     ETAP E2 (04.12.2026): suwak lat (kropka na krzywej, rozdz. 2), lupa przekroju (rozdz. 3, 5, 6), lot nad jeziorem (rozdz. 6, 3D), powiększanie mapy z góry (rozdz. 6) – sekcja „04.12 – E2” tamże. -->
 <style>
 @font-face{font-family:"Alegreya";src:url(kroje/alegreya.woff2) format("woff2");font-weight:500 800;font-display:swap}
 @font-face{font-family:"Alegreya Sans";src:url(kroje/alegreya-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -200,21 +201,39 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 #dzw[aria-pressed=false] span::after{content:"";position:absolute;left:3px;right:3px;top:12px;height:1.5px;background:currentColor;transform:rotate(-45deg)}
 #dzw[aria-pressed=true] span{background:#b8481d;border-color:#b8481d;color:#fff}
 #tyt{margin-right:80px}
+/* ---------- E2 (04.12.2026): suwak lat, lupa przekroju, lot nad jeziorem, powiększanie mapy z góry ---------- */
+#krzywa{position:relative}#krz-rys{position:relative}
+#krz-pkt{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--akcent);border:2px solid #fff;box-shadow:0 0 0 1px rgba(20,40,63,.35);pointer-events:none}
+#krz-uchwyt{position:absolute;left:-10px;right:-10px;top:-11px;bottom:-11px;min-height:44px;pointer-events:auto;touch-action:none;cursor:ew-resize;border-radius:12px}
+#krz-uchwyt:focus-visible{outline:3px solid var(--woda);outline-offset:-2px}
+#krz-rok{display:none}
+#dane.ciag{height:auto;flex-wrap:wrap;row-gap:6px;padding-bottom:8px}
+#dane.ciag #odczyt{flex:1 1 100%}
+#dane.ciag #krzywa{order:2;width:100%}
+#dane.ciag #krzywa svg{height:48px}
+#dane.ciag #krz-pkt{width:26px;height:26px;margin:-13px 0 0 -13px;border-width:3px;box-shadow:0 1px 5px rgba(20,40,63,.45)}
+#dane.ciag #krz-rok{display:block;font-weight:700;color:var(--atrament)}
+#dane.ciag #krz-uchwyt{top:-4px;bottom:-6px}
+#dane.ciag ~ #chip{top:158px}
+#lupa-zero{position:absolute;right:max(10px,var(--prawo));z-index:4;min-height:44px;padding:0 14px;border:1px solid var(--linia);border-radius:22px;background:var(--karta);font:700 .9375rem/1 var(--f-tekst);box-shadow:0 2px 8px rgba(20,40,63,.25);white-space:nowrap}
+#lot-nap{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:3;margin:0;padding:6px 16px;border-radius:999px;background:rgba(20,40,63,.9);color:#fff;font:700 1rem/1.3 var(--f-tekst);white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+#swob.lot #podp3d,#swob.lot #zn-naj{display:none}
 </style>
 </head>
 <body>
 
 <header id="glowa">
-  <a class="marka" href="../proba/">Jezioro Jasień</a>
-  <nav aria-label="Tryby strony"><a href="../proba/#rejs">Rejs</a><a href="#glebiny" aria-current="page">Głębiny</a><a href="../proba/#wyspy">Osiem wysp</a></nav>
+  <a class="marka" href="../">Jezioro Jasień</a>
+  <nav aria-label="Tryby strony"><a href="../#rejs">Rejs</a><a href="#glebiny" aria-current="page">Głębiny</a><a href="../#wyspy">Osiem wysp</a></nav>
 </header>
 
 <main id="ekran">
   <div id="scena">
     <canvas id="plotno" role="img" aria-label="Animacja planszy"></canvas>
-    <div id="dane" hidden><div id="krzywa"><svg viewBox="0 0 140 44" preserveAspectRatio="none" aria-hidden="true"><path id="krz-pole" fill="#dcebf6"/><line id="krz-dzis" x1="0" x2="140" stroke="#8aa0b3" stroke-width=".7" stroke-dasharray="3 2"/><path id="krz-linia" fill="none" stroke="#2f6fa8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><circle id="krz-kropka" r="4" fill="#bb4a1c" stroke="#fff" stroke-width="1.2"/></svg><div class="os"><span>15,6 tys. lat</span><span>dziś</span></div></div><div id="odczyt"><b id="od-1"></b><span id="od-2"></span></div></div>
-    <div id="swob" hidden><canvas id="scena3d" role="img" aria-label="Model 3D dna jeziora – przeciągnij, żeby obrócić; dotknij dna, żeby zmierzyć głębokość"></canvas><div id="etykiety"></div><p id="podp3d"></p><p id="swob-kom" hidden></p><div id="zn-naj" hidden><i></i><b></b></div><div id="znacznik" hidden><i></i><b></b></div></div>
+    <div id="dane" hidden><div id="krzywa"><div id="krz-rys"><svg viewBox="0 0 140 44" preserveAspectRatio="none" aria-hidden="true"><path id="krz-pole" fill="#dcebf6"/><line id="krz-dzis" x1="0" x2="140" stroke="#8aa0b3" stroke-width=".7" stroke-dasharray="3 2"/><path id="krz-linia" fill="none" stroke="#2f6fa8" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><i id="krz-pkt" aria-hidden="true"></i></div><div class="os"><span>15,5 tys. lat</span><span id="krz-rok"></span><span>dziś</span></div><div id="krz-uchwyt" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="15500" aria-valuenow="0" aria-label="Czas: przesuń kropkę po krzywej poziomu wody – od 15,5 tys. lat temu do dziś"></div></div><div id="odczyt"><b id="od-1"></b><span id="od-2"></span></div></div>
+    <div id="swob" hidden><canvas id="scena3d" role="img" aria-label="Model 3D dna jeziora – przeciągnij, żeby obrócić; dotknij dna, żeby zmierzyć głębokość"></canvas><div id="etykiety"></div><p id="podp3d"></p><p id="swob-kom" hidden></p><div id="zn-naj" hidden><i></i><b></b></div><div id="znacznik" hidden><i></i><b></b></div><p id="lot-nap" hidden></p></div>
     <p id="chip" aria-hidden="true"></p>
+    <button type="button" id="lupa-zero" hidden>⟲ cały rysunek</button>
     <div id="gest" hidden><i aria-hidden="true"></i><b>przesuń palcem, żeby przejść dalej</b></div>
   </div>
 
@@ -397,7 +416,7 @@ function rysMapa(c, R, s) {
     if (s.brzeg > 0.02) { c.globalAlpha = s.brzeg * 0.85; c.strokeStyle = '#14283f'; c.lineWidth = gr(1.3); c.stroke(JEZ); c.globalAlpha = 1; }
   }
   c.restore();
-  if (!s.bezEt) { MAPA.Post = P; MAPA.odwOst = odw; MAPA.ROst = s.ekran || R; }
+  if (!s.bezEt) { MAPA.Post = P; MAPA.odwOst = odw; MAPA.ROst = s.ekran || R; MAPA.kOst = k; MAPA.obOst = ob; MAPA.RR = R; MAPA.etGl = null; }
   if (ob) pigulka(c, R.x + 8, R.y + R.h - 16, '← północ', {w: 400});
   const G = s.ekran || R;      // podpisy mogą wyjść poza kadr mapy, ale nie poza ekran
   if (s.brzegEt > 0.02) pigulka(c, ...P([330, 1370]), 'cienka linia: brzeg dziś', {a: s.brzegEt, w: 400, ogr: G, kot: 's'});
@@ -405,11 +424,12 @@ function rysMapa(c, R, s) {
   if (s.bezodp > 0.02) pigulka(c, ...P([ODP[0][0], ODP[0][1] + 20]), 'jezioro bez odpływu', {a: s.bezodp, kot: 'p', ogr: G});
   if (s.lodEt > 0.02 && s.lod < 28) { const q = [[442, 690], [455, 330], [330, 1250]].map(P).find(q => q[0] > R.x + 20 && q[0] < R.x + R.w - 20 && q[1] > R.y + 20 && q[1] < R.y + R.h - 20); if (q) pigulka(c, q[0], q[1], 'martwy lód · poglądowo', {a: s.lodEt, kot: 's', ogr: G, w: 400}); }
   if (s.zaw > 0.02) pigulka(c, ...P([420, 150]), 'Zawiaty', {a: s.zaw, kot: 'p', ogr: G, w: 400});
-  if (s.glebie > 0.02) MD.glebie.slice(0, 5).forEach((g, i) => { const q = P(naPx(g.xy[0], g.xy[1])); c.save(); c.globalAlpha = s.glebie; c.beginPath(); c.arc(q[0], q[1], 5, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 2.5; c.strokeStyle = KOL.akc; c.stroke(); c.restore();
+  if (s.glebie > 0.02 && !s.sam) MD.glebie.slice(0, 5).forEach((g, i) => { const q = P(naPx(g.xy[0], g.xy[1])); c.save(); c.globalAlpha = s.glebie; c.beginPath(); c.arc(q[0], q[1], 5, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 2.5; c.strokeStyle = KOL.akc; c.stroke(); c.restore();
     pigulka(c, q[0] + (i % 2 ? -10 : 10), q[1], (i ? fmt(g.gl, 1) : 'najgłębiej: ' + fmt(D.meta.gl_max, 1)) + ' m', {a: s.glebie, kot: i % 2 ? 'p' : 'l', ogr: G, w: i ? 400 : 700}); });
   if (s.tonie > 0.02) { c.save(); c.globalAlpha = s.tonie; TONIE_BEZ.forEach(p => { const q = P(p); c.beginPath(); c.arc(q[0], q[1], 3, 0, 7); c.fillStyle = 'rgba(90,100,110,.85)'; c.fill(); });
     TONIE.forEach(t => { const q = P(t.p); c.beginPath(); c.arc(q[0], q[1], 4.5, 0, 7); c.fillStyle = KOL.akc; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#fff'; c.stroke(); }); c.restore(); }
-  if (s.tonieEt > 0.02) { const zaj = []; TONIE.forEach(t => { const q = P(t.p); if (q[0] < G.x + 10 || q[0] > G.x + G.w - 10 || q[1] < R.y + 10 || q[1] > R.y + R.h - 10) return; c.font = KROJ(400, 14); const sz = c.measureText(t.n).width + 14, lewo = q[0] + 8 + sz > G.x + G.w - 2, b = {x: lewo ? q[0] - 8 - sz : q[0] + 8, y: q[1] - 12, w: sz, h: 24};
+  if (s.glebie > 0.02 && s.sam) glebieSam(c, P, s, G, R);      // rozdział 6: po kropkach toni – kropki są przeszkodami dla podpisów
+  if (s.tonieEt > 0.02) { const zaj = s.zajete || []; TONIE.forEach(t => { const q = P(t.p); if (q[0] < G.x + 10 || q[0] > G.x + G.w - 10 || q[1] < R.y + 10 || q[1] > R.y + R.h - 10) return; if (s.sam && miejsce && miejsce.n === t.n) return; c.font = KROJ(400, 14); const sz = c.measureText(t.n).width + 14, lewo = q[0] + 8 + sz > G.x + G.w - 2, b = {x: lewo ? q[0] - 8 - sz : q[0] + 8, y: q[1] - 12, w: sz, h: 24};
       if (b.x < G.x + 2 || zaj.some(z => b.x < z.x + z.w + 3 && z.x < b.x + b.w + 3 && b.y < z.y + z.h + 2 && z.y < b.y + b.h + 2)) return; zaj.push(b); pigulka(c, b.x, q[1], t.n, {a: s.tonieEt, w: 400}); }); }
   if (s.linia > 0.02) { const L1 = PR.lupawsko.linia_pl1992.wspolrzedne, a = P(naPx(...L1[0])), b = P(naPx(...L1[1])); c.save(); c.globalAlpha = s.linia; c.lineCap = 'round'; c.strokeStyle = '#fff'; c.lineWidth = 6; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); c.strokeStyle = KOL.akc; c.lineWidth = 3; c.stroke(); c.restore();
     pigulka(c, b[0] - 6, b[1] - 14, 'linia przekroju „Łupawsko”', {a: s.linia, kot: 'p', ogr: G}); pigulka(c, ...P([WYSPA3[0] + 24, WYSPA3[1] - 30]), 'Wyspa z kutrem (nr 3)', {a: s.linia, kot: 'l', ogr: G, w: 400}); }
@@ -419,6 +439,20 @@ function rysMapa(c, R, s) {
   if (s.baza > 0.02) { const q = P(BAZA_P); c.save(); c.globalAlpha = s.baza; c.beginPath(); c.arc(q[0], q[1], 5, 0, 7); c.fillStyle = KOL.akc; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#fff'; c.stroke(); c.restore(); pigulka(c, q[0] + 9, q[1] - 16, 'przystań ekajaki.pl', {a: s.baza, kot: 'l', ogr: G}); }
   if (s.most > 0.02) { const q = P(MOST); c.save(); c.globalAlpha = s.most; c.beginPath(); c.arc(q[0], q[1], 16, 0, 7); c.lineWidth = 3; c.strokeStyle = '#fff'; c.stroke(); c.lineWidth = 1.6; c.strokeStyle = KOL.akc; c.stroke(); c.restore(); pigulka(c, q[0] + 22, q[1] - 4, 'przesmyk pod mostem', {a: s.most, kot: 'l', ogr: G}); }
 }
+
+// rozdział 6, widok z góry (E2): podpisy głębokości z wykrywaniem kolizji prostokątów – każdy podpis próbuje czterech położeń wokół kropki (w prawo, w lewo, nad, pod);
+// gdy żadne nie jest wolne, podpis (razem z kropką) czeka na przybliżenie. Przy małym powiększeniu najwyżej 5 podpisów, po przybliżeniu wszystkie.
+function glebieSam(c, P, s, G, R) { const zaj = s.zajete = [{x: G.x, y: R.y, w: G.w, h: 30}], et = [], lim = s.ileGl || 5; let n = 0;      // pas u góry pola zajmuje objaśnienie barw
+  if (s.tonie > 0.02) TONIE.concat(TONIE_BEZ.map(p => ({p}))).forEach(t => { const q = P(t.p); if (q[0] > G.x - 8 && q[0] < G.x + G.w + 8 && q[1] > R.y - 8 && q[1] < R.y + R.h + 8) zaj.push({x: q[0] - 5, y: q[1] - 5, w: 10, h: 10}); });
+  const kol = b => zaj.some(o => b.x < o.x + o.w + 3 && o.x < b.x + b.w + 3 && b.y < o.y + o.h + 3 && o.y < b.y + b.h + 3), wPolu = b => b.x >= G.x + 2 && b.x + b.w <= G.x + G.w - 2 && b.y >= R.y + 2 && b.y + b.h <= R.y + R.h - 2;
+  MD.glebie.forEach((g, i) => { if (n >= lim) return; const q = P(naPx(g.xy[0], g.xy[1])); if (q[0] < G.x + 8 || q[0] > G.x + G.w - 8 || q[1] < R.y + 8 || q[1] > R.y + R.h - 8) return;
+    const t = (i ? fmt(g.gl, 1) : 'najgłębiej: ' + fmt(D.meta.gl_max, 1)) + ' m'; c.font = KROJ(i ? 400 : 700, 14); const sz = c.measureText(t).width + 14, wys = 23;
+    const K = [[q[0] + 10, q[1] - wys / 2], [q[0] - 10 - sz, q[1] - wys / 2], [q[0] - sz / 2, q[1] - wys - 9], [q[0] - sz / 2, q[1] + 9], [q[0] + 8, q[1] - wys - 6], [q[0] - 8 - sz, q[1] - wys - 6], [q[0] + 8, q[1] + 6], [q[0] - 8 - sz, q[1] + 6]].map(k => ({x: k[0], y: k[1], w: sz, h: wys})).filter(wPolu);
+    const b = K.find(b => !kol(b)) || (i ? null : K.find(b => !et.some(o => b.x < o.x + o.w + 3 && o.x < b.x + b.w + 3 && b.y < o.y + o.h + 3 && o.y < b.y + b.h + 3)));      // najgłębsze miejsce pokazujemy zawsze – najwyżej na kropce toni
+    if (!b) return; zaj.push(b, {x: q[0] - 7, y: q[1] - 7, w: 14, h: 14}); et.push(b); n++;
+    c.save(); c.globalAlpha = s.glebie; c.beginPath(); c.arc(q[0], q[1], 5, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 2.5; c.strokeStyle = KOL.akc; c.stroke(); c.restore();
+    pigulka(c, b.x, b.y + wys / 2, t, {a: s.glebie, w: i ? 400 : 700, ogr: G}); });
+  MAPA.etGl = et; }
 
 // ---------- LĄDOLÓD: przekrój poglądowy (makieta uproszczona wg rysunku ze strony) ----------
 const GL = 42, PW = 78, WAL = 37;
@@ -478,13 +512,14 @@ function rysLod(c, R, s) {
 // podpisy mówią po ludzku, co widać: wyspa, torf, dzisiejsze lustro wody, dawny poziom, wschód / zachód.
 let PRZEK = null;      // ostatnio narysowany przekrój: pole, obrys rysunku i kropki – do testów („rysunek mieści się w polu”, „każda kropka ma podpis”)
 function wskaz(c, x0, y0, x1, y1, a) { if (a < 0.03) return; c.save(); c.globalAlpha = a; c.lineCap = 'round'; c.strokeStyle = '#fff'; c.lineWidth = 4; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); c.strokeStyle = KOL.atr; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); c.beginPath(); c.arc(x1, y1, 2.5, 0, 7); c.fillStyle = KOL.atr; c.fill(); c.restore(); }
-function rysPrzekroj(c, R, s, ktory) {
+function rysPrzekroj(c, G, s, ktory) {      // G – pole rysunku na ekranie; przy lupie (s.lupaR) geometria liczy się w powiększonym prostokącie R, a podpisy i przycięcie zostają w polu G (rysunek jest rysowany od nowa w skali – zostaje ostry)
+  const R = s.lupaR || G, ZL = !!s.lupaR, wid = (x, y) => !ZL || (x > G.x + 6 && x < G.x + G.w - 6 && y > G.y + 6 && y < G.y + G.h - 6);
   const S = PR[ktory], [xa, xb, za, zb] = s.px, X = x => R.x + (x - xa) / (xb - xa) * R.w, Z = z => R.y + (zb - z) / (zb - za) * R.h, LEG = PR.legenda;
   const ob = [1e9, 1e9, -1e9, -1e9], dol = (p) => { const x = X(p[0]), y = Z(p[1]); if (x < ob[0]) ob[0] = x; if (y < ob[1]) ob[1] = y; if (x > ob[2]) ob[2] = x; if (y > ob[3]) ob[3] = y; };
-  S.teren.forEach(dol); S.warstwy.forEach(w => w.wielokat.forEach(dol)); PRZEK = {ktory, pole: {x: R.x, y: R.y, w: R.w, h: R.h}, obrys: ob, kropki: [], podpisy: []};
+  S.teren.forEach(dol); S.warstwy.forEach(w => w.wielokat.forEach(dol)); PRZEK = {ktory, pole: {x: G.x, y: G.y, w: G.w, h: G.h}, obrys: ob, kropki: [], podpisy: [], lupa: ZL};
   const pod = (q, t) => { if (q) PRZEK.podpisy.push(t); return q; };
-  c.save(); c.beginPath(); c.roundRect(R.x, R.y, R.w, R.h, 10); c.clip();
-  const nb = c.createLinearGradient(0, R.y, 0, R.y + R.h); nb.addColorStop(0, '#d6e7f3'); nb.addColorStop(1, '#f1f5f2'); c.fillStyle = nb; c.fillRect(R.x, R.y, R.w, R.h);
+  c.save(); c.beginPath(); c.roundRect(G.x, G.y, G.w, G.h, 10); c.clip();
+  const nb = c.createLinearGradient(0, G.y, 0, G.y + G.h); nb.addColorStop(0, '#d6e7f3'); nb.addColorStop(1, '#f1f5f2'); c.fillStyle = nb; c.fillRect(G.x, G.y, G.w, G.h);
   const n = S.warstwy.length; S.warstwy.forEach((w, i) => { const a = ogr(s.war * (n + 2) - i, 0, 1); if (a < 0.02) return; c.globalAlpha = a; c.fillStyle = (LEG[w.klucz] || {}).kolor || '#ccc'; c.beginPath(); w.wielokat.forEach((p, j) => (j ? c.lineTo(X(p[0]), Z(p[1])) : c.moveTo(X(p[0]), Z(p[1])))); c.closePath(); c.fill(); c.strokeStyle = 'rgba(60,45,25,.35)'; c.lineWidth = 0.7; c.stroke(); });
   c.globalAlpha = 1;
   if (ktory === 'lupawsko') {
@@ -495,37 +530,39 @@ function rysPrzekroj(c, R, s, ktory) {
   } else {
     c.strokeStyle = '#3c2d19'; c.lineWidth = 1.6; c.beginPath(); S.teren.forEach((p, j) => (j ? c.lineTo(X(p[0]), Z(p[1])) : c.moveTo(X(p[0]), Z(p[1])))); c.stroke();
     if (s.strop > 0.02) { c.globalAlpha = s.strop; c.setLineDash([6, 4]); c.strokeStyle = '#2f3b22'; c.lineWidth = 2; c.beginPath(); S.strop_trzeciorzedu.forEach((p, j) => (j ? c.lineTo(X(p[0]), Z(p[1])) : c.moveTo(X(p[0]), Z(p[1])))); c.stroke(); c.setLineDash([]); c.globalAlpha = 1; }
-    if (s.e60 > 0.02) { c.globalAlpha = s.e60; c.strokeStyle = '#1f5f99'; c.lineWidth = 2; c.beginPath(); c.moveTo(R.x, Z(DZIS)); c.lineTo(R.x + R.w, Z(DZIS)); c.stroke(); c.setLineDash([5, 5]); c.lineWidth = 1.5; c.beginPath(); c.moveTo(R.x, Z(DZIS - D.meta.gl_max)); c.lineTo(R.x + R.w, Z(DZIS - D.meta.gl_max)); c.stroke(); c.setLineDash([]); c.globalAlpha = 1; }
-    if (s.znak != null && s.znakA > 0.02) { const y = Z(DZIS - s.znak); c.globalAlpha = s.znakA; c.strokeStyle = KOL.akc; c.lineWidth = 2.5; c.beginPath(); c.moveTo(R.x, y); c.lineTo(R.x + R.w, y); c.stroke(); c.globalAlpha = 1; }
+    if (s.e60 > 0.02) { c.globalAlpha = s.e60; c.strokeStyle = '#1f5f99'; c.lineWidth = 2; c.beginPath(); c.moveTo(G.x, Z(DZIS)); c.lineTo(G.x + G.w, Z(DZIS)); c.stroke(); c.setLineDash([5, 5]); c.lineWidth = 1.5; c.beginPath(); c.moveTo(G.x, Z(DZIS - D.meta.gl_max)); c.lineTo(G.x + G.w, Z(DZIS - D.meta.gl_max)); c.stroke(); c.setLineDash([]); c.globalAlpha = 1; }
+    if (s.znak != null && s.znakA > 0.02) { const y = Z(DZIS - s.znak); c.globalAlpha = s.znakA; c.strokeStyle = KOL.akc; c.lineWidth = 2.5; c.beginPath(); c.moveTo(G.x, y); c.lineTo(G.x + G.w, y); c.stroke(); c.globalAlpha = 1; }
   }
   c.restore();
+  if (ZL) { c.save(); c.beginPath(); c.rect(G.x, G.y, G.w, G.h); c.clip(); }
   if (ktory === 'lupawsko') {
     const a = s.war, yW = Z(113.2) - 21;
     if (!s.bezEt) {
-      pod(pigulka(c, R.x + 6, R.y + 15, '← wschód', {w: 400, a, ogr: R}), 'wschód'); pod(pigulka(c, R.x + R.w - 6, R.y + R.h - 15, 'zachód →', {w: 400, kot: 'p', a, ogr: R}), 'zachód');
-      pod(pigulka(c, R.x + R.w - 6, Z(117.8) - 14, 'zachodni brzeg', {kot: 'p', a, ogr: R}), 'zachodni brzeg');
-      pod(pigulka(c, X(105), yW, 'wyspa', {kot: 's', a: Math.max(a * 0.999, s.wysEt || 0), ogr: R, tlo: s.wysEt > 0.5 ? KOL.akc : null, kol: s.wysEt > 0.5 ? '#fff' : null}), 'wyspa');
-      { const tx = X(318), ty = Z(110.75); wskaz(c, tx - 20, ty - 8, X(240), Z(111.05), a); pod(pigulka(c, tx, ty, 'torf – ciemne pasy', {kot: 's', a, ogr: R}), 'torf'); }
-      if (s.wodaD > 0.02) { const lx = X(232), ly = yW - 27; wskaz(c, lx, ly + 10, lx, Z(DZIS), s.wodaD); pod(pigulka(c, lx, ly, 'dzisiejsze lustro wody ' + fmt(DZIS, 1) + ' m', {a: s.wodaD, kol: '#1f5f99', kot: 's', ogr: R}), 'lustro'); }
+      pod(pigulka(c, G.x + 6, G.y + 15, '← wschód', {w: 400, a, ogr: G}), 'wschód'); pod(pigulka(c, G.x + G.w - 6, G.y + G.h - 15, 'zachód →', {w: 400, kot: 'p', a, ogr: G}), 'zachód');
+      if (wid(G.x + G.w / 2, Z(117.8) - 14) && (!ZL || X(437) < G.x + G.w + 60)) pod(pigulka(c, G.x + G.w - 6, Z(117.8) - 14, 'zachodni brzeg', {kot: 'p', a, ogr: G}), 'zachodni brzeg');
+      if (wid(X(105), yW)) pod(pigulka(c, X(105), yW, 'wyspa', {kot: 's', a: Math.max(a * 0.999, s.wysEt || 0), ogr: G, tlo: s.wysEt > 0.5 ? KOL.akc : null, kol: s.wysEt > 0.5 ? '#fff' : null}), 'wyspa');
+      { const tx = X(318), ty = Z(110.75); if (wid(tx, ty)) { wskaz(c, tx - 20, ty - 8, X(240), Z(111.05), a); pod(pigulka(c, tx, ty, 'torf – ciemne pasy', {kot: 's', a, ogr: G}), 'torf'); } }
+      if (s.wodaD > 0.02) { const lx = X(232), ly = yW - 27; if (wid(lx, ly)) { wskaz(c, lx, ly + 10, lx, Z(DZIS), s.wodaD); pod(pigulka(c, lx, ly, 'dzisiejsze lustro wody ' + fmt(DZIS, 1) + ' m', {a: s.wodaD, kol: '#1f5f99', kot: 's', ogr: G}), 'lustro'); } }
     }
-    if (s.l116 > 0.02) pod(pigulka(c, X(lerp(xa, xb, 0.02)), Z(116) - 15, 'dawny poziom wody 116 m · ok. 15,6 tys. lat temu', {a: s.l116, kol: '#8a3d17', ogr: R}), 'dawny poziom');
+    if (s.l116 > 0.02 && wid(G.x + G.w / 2, Z(116) - 15)) pod(pigulka(c, ZL ? G.x + 6 : X(lerp(xa, xb, 0.02)), Z(116) - 15, 'dawny poziom wody 116 m · ok. 15,5 tys. lat temu', {a: s.l116, kol: '#8a3d17', ogr: G}), 'dawny poziom');
     // daty: tylko te, o których mówi bieżąca plansza – każda z podpisem (lata kalendarzowe); pozostałe są ukryte, nie wyszarzone
     const GDZIE = {9200: [76, 110.05], 7410: [178, 110.95], 500: [178, 110.95]}, wyb = [[9200, 500], [9200, 7410], [500]][Math.round(s.wybr || 0)];
-    S.daty.filter(d => d.gdzie === 'przekrój' && wyb.includes(d.wiek_bp)).forEach(d => { const a = s.daty; if (a < 0.02) return; const x = X(d.x), z = Z(d.z), g = GDZIE[d.wiek_bp], lx = X(g[0]), ly = Z(g[1]);
+    S.daty.filter(d => d.gdzie === 'przekrój' && wyb.includes(d.wiek_bp)).forEach(d => { const a = s.daty; if (a < 0.02) return; const x = X(d.x), z = Z(d.z), g = GDZIE[d.wiek_bp], lx = X(g[0]), ly = Z(g[1]); if (!wid(x, z)) return;
       wskaz(c, lx, ly, x, z, a); c.save(); c.globalAlpha = a; c.beginPath(); c.arc(x, z, 5.5, 0, 7); c.fillStyle = KOL.akc; c.fill(); c.lineWidth = 2; c.strokeStyle = '#fff'; c.stroke(); c.restore();
-      const q = pigulka(c, lx, ly, d.kal_napis, {a, kol: '#fff', tlo: KOL.akc, obw: '#fff', kot: 's', ogr: R}); PRZEK.kropki.push({x, y: z, podpis: q ? d.kal_napis : '', wPolu: x >= R.x && x <= R.x + R.w && z >= R.y && z <= R.y + R.h}); });
+      const q = pigulka(c, lx, ly, d.kal_napis, {a, kol: '#fff', tlo: KOL.akc, obw: '#fff', kot: 's', ogr: G}); PRZEK.kropki.push({x, y: z, podpis: q ? d.kal_napis : '', wPolu: x >= G.x && x <= G.x + G.w && z >= G.y && z <= G.y + G.h}); });
   } else {
-    if (!s.bezEt) S.miejscowosci.forEach(m => { const x = X(m.x); if (x < R.x + 20 || x > R.x + R.w - 20 || !['Łupawsko', 'Chośnica', 'Bytów', 'Pomysk Wlk.', 'Nowy Folwark'].includes(m.nazwa)) return; pigulka(c, x, R.y + 16, m.nazwa, {kot: 's', ogr: R, w: 400, a: s.war}); });
+    if (!s.bezEt) S.miejscowosci.forEach(m => { const x = X(m.x); if (x < G.x + 20 || x > G.x + G.w - 20 || !['Łupawsko', 'Chośnica', 'Bytów', 'Pomysk Wlk.', 'Nowy Folwark'].includes(m.nazwa)) return; pigulka(c, x, G.y + 16, m.nazwa, {kot: 's', ogr: G, w: 400, a: s.war}); });
     const dd = S.punkty[0];
-    if (s.e60 > 0.02) { const x = X(dd.x), z = Z(dd.z_rycina); c.save(); c.globalAlpha = s.e60; c.beginPath(); c.arc(x, z, 5, 0, 7); c.fillStyle = KOL.akc; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#fff'; c.stroke(); c.restore(); pod(pigulka(c, x, z + 20, 'dno dawnej doliny · ok. 60 m n.p.m.', {a: s.e60, kot: 's', ogr: R}), 'dno doliny');
-      const xm = X(dd.x - 500), g = Z(DZIS), d = Z(60); strzalka(c, xm, g + 2, xm, d, KOL.woda, s.e60, 3); strzalka(c, xm, d - 2, xm, g, KOL.woda, s.e60, 3); pigulka(c, xm + 9, Z(94), 'ok. 50 m', {a: s.e60, ogr: R, kol: '#1f5f99'});
-      pod(pigulka(c, R.x + 6, g - 15, 'lustro jeziora ' + fmt(DZIS, 1) + ' m n.p.m.', {a: s.e60, ogr: R, w: 400, kol: '#1f5f99'}), 'lustro');
-      pod(pigulka(c, R.x + 6, Z(DZIS - D.meta.gl_max) + 15, 'najgłębsze miejsce · ' + fmt(D.meta.gl_max, 1) + ' m', {a: s.e60, ogr: R, w: 400, kol: '#1f5f99'}), 'najgłębsze miejsce'); }
-    if (s.eTr > 0.02) pod(pigulka(c, R.x + R.w - 6, Z(100) - 16, 'strop trzeciorzędu · ok. 100 m', {a: s.eTr, kot: 'p', ogr: R}), 'strop');
-    if (s.eDol > 0.02) pigulka(c, X(dd.x), Z(76), 'kopalna dolina', {a: s.eDol * (1 - s.e60), kot: 's', ogr: R});
-    if (!s.bezEt) pod(pigulka(c, R.x + R.w / 2, R.y + 43, 'przekrój na południe od jeziora', {w: 400, kot: 's', a: s.war, ogr: R}), 'gdzie');
-    if (s.znak != null && s.znakA > 0.02) pod(pigulka(c, R.x + R.w - 6, Z(DZIS - s.znak) - 15, 'suwak: ' + Math.round(s.znak) + ' m pod lustrem', {a: s.znakA, kot: 'p', ogr: R, tlo: KOL.akc, kol: '#fff', obw: '#fff'}), 'suwak');
+    if (s.e60 > 0.02) { const x = X(dd.x), z = Z(dd.z_rycina); c.save(); c.globalAlpha = s.e60; c.beginPath(); c.arc(x, z, 5, 0, 7); c.fillStyle = KOL.akc; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#fff'; c.stroke(); c.restore(); if (wid(x, z + 20)) pod(pigulka(c, x, z + 20, 'dno dawnej doliny · ok. 60 m n.p.m.', {a: s.e60, kot: 's', ogr: G}), 'dno doliny');
+      const xm = X(dd.x - 500), g = Z(DZIS), d = Z(60); strzalka(c, xm, g + 2, xm, d, KOL.woda, s.e60, 3); strzalka(c, xm, d - 2, xm, g, KOL.woda, s.e60, 3); if (wid(xm + 9, Z(94))) pigulka(c, xm + 9, Z(94), 'ok. 50 m', {a: s.e60, ogr: G, kol: '#1f5f99'});
+      if (wid(G.x + G.w / 2, g - 15)) pod(pigulka(c, G.x + 6, g - 15, 'lustro jeziora ' + fmt(DZIS, 1) + ' m n.p.m.', {a: s.e60, ogr: G, w: 400, kol: '#1f5f99'}), 'lustro');
+      if (wid(G.x + G.w / 2, Z(DZIS - D.meta.gl_max) + 15)) pod(pigulka(c, G.x + 6, Z(DZIS - D.meta.gl_max) + 15, 'najgłębsze miejsce · ' + fmt(D.meta.gl_max, 1) + ' m', {a: s.e60, ogr: G, w: 400, kol: '#1f5f99'}), 'najgłębsze miejsce'); }
+    if (s.eTr > 0.02 && wid(G.x + G.w / 2, Z(100) - 16)) pod(pigulka(c, G.x + G.w - 6, Z(100) - 16, 'strop trzeciorzędu · ok. 100 m', {a: s.eTr, kot: 'p', ogr: G}), 'strop');
+    if (s.eDol > 0.02 && wid(X(dd.x), Z(76))) pigulka(c, X(dd.x), Z(76), 'kopalna dolina', {a: s.eDol * (1 - s.e60), kot: 's', ogr: G});
+    if (!s.bezEt) pod(pigulka(c, G.x + G.w / 2, G.y + 43, 'przekrój na południe od jeziora', {w: 400, kot: 's', a: s.war, ogr: G}), 'gdzie');
+    if (s.znak != null && s.znakA > 0.02 && wid(G.x + G.w / 2, Z(DZIS - s.znak) - 15)) pod(pigulka(c, G.x + G.w - 6, Z(DZIS - s.znak) - 15, 'suwak: ' + Math.round(s.znak) + ' m pod lustrem', {a: s.znakA, kot: 'p', ogr: G, tlo: KOL.akc, kol: '#fff', obw: '#fff'}), 'suwak');
   }
+  if (ZL) c.restore();
 }
 
 // ---------- ROZDZIAŁY ----------
@@ -550,7 +587,7 @@ const PAGE = {      // zdania przeniesione dosłownie z dzisiejszej strony (stro
   pod3: 'Dolinę ograniczają krawędzie wysokie na ok. 40 m, wcięte w strop utworów trzeciorzędu (ok. 100 m n.p.m.): mioceńskie iły i drobne piaski z wkładkami węgla brunatnego.',
   podZr: 'Źródło: Petelski 2008 [P], s. 140–141. Przekrój uproszczony wg Petelskiego 2008, ryc. 3 (linia Bytów – Łupawsko – Nowy Folwark, biegnie na południe od jeziora). Rekonstrukcja poglądowa; dno doliny ok. 60 m n.p.m. wg tekstu, na rycinie wypada ok. 51 m.',
   przek: 'Przebieg linii jest przybliżony. Dowolnego cięcia nie ma, bo poza dwoma opublikowanymi przekrojami nikt nie zna warstw.',
-  maszZr: 'Rekonstrukcja uproszczona, poglądowa. Poziomy epok: Florek i Majewski 2008 [FM], ryc. 4, s. 40. Lata kalendarzowe: daty radiowęglowe z artykułu i oś ryc. 5 przeliczone krzywą IntCal20, wartość środkowa (13 tys. lat radiowęglowych to ok. 15,6 tys. kalendarzowych). Powierzchnia: nasze obliczenie z NMT GUGiK i batymetrii – woda rozlana po dzisiejszym dnie to uproszczenie, bo stożki napływowe i torfy narosły później, a we wczesnym holocenie w rynnie leżał jeszcze martwy lód ([FM] s. 36–38).'};
+  maszZr: 'Rekonstrukcja uproszczona, poglądowa. Poziomy epok: Florek i Majewski 2008 [FM], ryc. 4, s. 40. Lata kalendarzowe: daty radiowęglowe z artykułu i oś ryc. 5 przeliczone krzywą IntCal20, wartość środkowa (13 tys. lat radiowęglowych to ok. 15,5 tys. kalendarzowych). Powierzchnia: nasze obliczenie z NMT GUGiK i batymetrii – woda rozlana po dzisiejszym dnie to uproszczenie, bo stożki napływowe i torfy narosły później, a we wczesnym holocenie w rynnie leżał jeszcze martwy lód ([FM] s. 36–38).'};
 Object.assign(PAGE, {      // kolejne zdania przeniesione dosłownie ze strony (Rejs, karty wysp, przekrój)
   przesmyk: 'Wąski przesmyk z niskim mostem łączy obie części jeziora.',
   miel: 'Pośrodku Jasienia Północnego, z dala od brzegów, z wody wyrasta kępa szuwarów. To mielizna: wokół jest kilkanaście metrów wody, a tu dno podchodzi prawie pod powierzchnię.',
@@ -628,16 +665,16 @@ const ROZDZ = [
    {k: 'Szczelina i wał', hk: hk(), p: T('prolog_krok_3') + ' ' + RED.petelski, do: {tun: 0.42, szcz: 1, wal: 1, e2: 0, e3: 1}, okna: {szcz: [0, 0.5], wal: [0.35, 1], e2: [0, 0.2], e3: [0.5, 1]}, w: [T('prolog_skad_3'), ZR('prolog_krok_3')]},
    {k: 'Martwy lód', hk: hk(), p: T('prolog_krok_4') + ' ' + zdania(bezPrzyp(T('prolog_skad_4')))[0], do: {lodG: -2, tun: 0, szcz: 0, pias: 1, sl: 1, e3: 0, e1: 0, e4: 1}, okna: {pias: [0.55, 1], sl: [0, 0.5], e3: [0, 0.2], e4: [0.6, 1], lodG: [0, 0.6], szcz: [0, 0.3]}, w: [T('prolog_skad_4'), ZR('prolog_krok_4')]}]},
  {id: 'woda', tyt: 'Woda w górę i w dół', kiedy: '15 tys. lat lustra wody', zapow: 'Ponad piętnaście tysięcy lat: jezioro większe niż dziś, potem dużo mniejsze, i znów pełne.', scena: 'mapa', nota: 'widok z góry z danych modelu · lód poglądowo',
-  s0: Object.assign({}, M0, {L: -31, lod: 0.3, lat: 15600, v: V.cale}),
+  s0: Object.assign({}, M0, {L: -31, lod: 0.3, lat: 15500, v: V.cale}),
   kroki: [
    {k: kick('vistulian'), hk: hk(), p: T('prolog_krok_5'), do: {L: 3.3, lod: 10, lodEt: 1, odcz: 1}, okna: {lod: [0, 0.5], L: [0.25, 1], lodEt: [0.7, 1]}, w: [T('prolog_skad_5'), ZR('prolog_krok_5')]},
    {k: kick('vistulian'), hk: hk(), p: zd('epoka_vistulian', 0, 2), do: {v: V.polnoc, brzeg: 1, lodEt: 0, odp: 1}, okna: {odp: [0.6, 1]}, w: [zd('epoka_vistulian', 2, 3) + ' Cienka ciemna linia na mapie to dzisiejszy brzeg.', ZR('epoka_vistulian')]},
-   {k: kick('preboreal'), hk: hk(), p: T('epoka_preboreal'), do: {v: V.cale, L: -4.7, lat: 11600, odp: 0, bezodp: 1}, okna: {odp: [0, 0.2], bezodp: [0.7, 1]}, w: [duza(T('krzywa_minimum')) + '. ' + duza(T('licznik_zbiornikow')) + '.', ZR('epoka_preboreal')]},
+   {k: kick('preboreal'), hk: hk(), p: T('epoka_preboreal'), do: {v: V.cale, L: -4.7, lat: 11500, odp: 0, bezodp: 1}, okna: {odp: [0, 0.2], bezodp: [0.7, 1]}, w: [duza(T('krzywa_minimum')) + '. ' + duza(T('licznik_zbiornikow')) + '.', ZR('epoka_preboreal')]},
    {k: 'pierwsze torfy', hk: hk(), p: T('preboreal_pierwsze_torfy') + ' ' + RED.torf, do: {v: V.poludnie, bezodp: 0, lodEt: 0}, w: [duza(T('legenda_108')) + '.', ZR('preboreal_pierwsze_torfy')]},
    {k: kick('atlantyk'), hk: hk(), p: T('epoka_atlantyk'), do: {v: V.polnoc, L: -0.7, lod: 99, lat: 8300, odp: 1}, okna: {lod: [0, 0.6], odp: [0.7, 1]}, w: [T('terasa_1440'), ZR('epoka_atlantyk')]},
    {k: 'ok. 1,1–0,6 tys. lat temu · ' + fmt(epoka('subatlantyk').poziom, 1) + ' m n.p.m.', hk: hk(), p: T('epoka_subatlantyk') + ' ' + (CZ('przystan')[1] || ''), do: {v: V.przystan, L: 0.8, lat: 1000, odp: 0, zaw: 0, baza: 1}, okna: {odp: [0, 0.2], zaw: [0, 0.2], baza: [0.6, 1]}, w: ['Datowanie: ' + T('subatlantyk_datowanie') + '.', ZR('epoka_subatlantyk')]},
    {k: kick('dzis'), hk: hk(), p: T('epoka_dzis') + ' ' + PAGE.koryto, do: {v: V.polnoc, L: 0, lat: 0, odp: 1, baza: 0}, okna: {baza: [0, 0.2], odp: [0.7, 1]}, w: [T('dzis_czlowiek_krotko') + '.', ZR('dzis_czlowiek')]},
-   {k: '15 000 lat w 16 sekund', hk: hk(), p: PAGE.oddech + ' ' + RED.kropka, ms: 16000, klatka(u, s) { const lat = 15600 * (1 - Math.min(1, u / 0.9)); s.lat = lat; s.L = krzywaW(lat) - DZIS; s.lod = lat > 11600 ? 10 : lat > 8300 ? lerp(10, 31, (11600 - lat) / 3300) : 99; s.odp = lat > 13450 ? 1 : lat > 12950 ? (lat - 12950) / 500 : lat < 8300 ? 1 : lat < 8800 ? (8800 - lat) / 500 : 0;      /* lata kalendarzowe (04.12.2026); progi = dawne 13 / 11,5 / 11 / 10 / 7,9 / 7,4 tys. lat radiowęglowych po przeliczeniu IntCal20 */ s.bezodp = 1 - Math.min(1, s.odp * 3); s.zaw = 0; }, do: {v: V.cale, zaw: 0}, okna: {v: [0, 0.15]}, w: [duza(T('krzywa_podpis')) + '. ' + PAGE.maszZr, EP.zrodlo]}]},
+   {k: '15 000 lat w 16 sekund', hk: hk(), p: PAGE.oddech + ' ' + RED.kropka, ms: 16000, klatka(u, s) { const lat = 15500 * (1 - Math.min(1, u / 0.9)); s.lat = lat; s.L = krzywaW(lat) - DZIS; s.lod = lat > 11500 ? 10 : lat > 8300 ? lerp(10, 31, (11500 - lat) / 3200) : 99; s.odp = lat > 13450 ? 1 : lat > 12950 ? (lat - 12950) / 500 : lat < 8300 ? 1 : lat < 8800 ? (8800 - lat) / 500 : 0;      /* lata kalendarzowe (04.12.2026); progi = dawne 13 / 11,5 / 11 / 10 / 7,9 / 7,4 tys. lat radiowęglowych po przeliczeniu IntCal20 */ s.bezodp = 1 - Math.min(1, s.odp * 3); s.zaw = 0; }, do: {v: V.cale, zaw: 0}, okna: {v: [0, 0.15]}, w: [duza(T('krzywa_podpis')) + '. ' + PAGE.maszZr, EP.zrodlo]}]},
  {id: 'torf', tyt: 'Torf i wyspa', kiedy: 'co mówi przekrój', zapow: 'Wiercenie przy wyspie: dziewięć dat zapisanych w torfie i piasku.', scena: 'mieszana', ktory: 'lupawsko', nota: 'przekrój uproszczony wg [FM] 2008 · wiek w latach kalendarzowych',
   s0: Object.assign({}, M0, {v: V.poludnie, tryb: 0, px: L_CALY, war: 0, wodaD: 0, l116: 0, daty: 0, datyEt: 0, wysEt: 0, wybr: 0}),
   kroki: [
@@ -682,7 +719,7 @@ function rysujScene(c, W, H, R, r, i, s) {      // R – pole, w którym ma się
   s.ekran = R; s.caly = {x: 0, y: 0, w: W, h: H}; KADR_ET = R; const P2 = {x: R.x + 8, y: R.y + 4, w: R.w - 16, h: R.h - 8};
   if (r.scena === 'lod') rysLod(c, R, s);
   else if (r.scena === 'mapa') rysMapa(c, R, s);
-  else { const sc = r.kroki[i].scena === 'mapa' ? 0 : s.tryb == null ? 1 : s.tryb; if (sc < 0.99) rysMapa(c, R, s); if (sc > 0.01) { c.save(); c.globalAlpha = sc; c.fillStyle = '#e3ecdf'; c.fillRect(R.x, R.y, R.w, R.h); rysPrzekroj(c, P2, s, r.ktory); c.restore(); } }
+  else { const sc = r.kroki[i].scena === 'mapa' ? 0 : s.tryb == null ? 1 : s.tryb; if (sc < 0.99) rysMapa(c, R, s); if (sc > 0.01) { c.save(); c.globalAlpha = sc; c.fillStyle = '#e3ecdf'; c.fillRect(R.x, R.y, R.w, R.h); if (!s.bezEt && LUPA.z > 1.001) s.lupaR = {x: P2.x + P2.w / 2 - LUPA.cx * P2.w * LUPA.z, y: P2.y + P2.h / 2 - LUPA.cy * P2.h * LUPA.z, w: P2.w * LUPA.z, h: P2.h * LUPA.z}; rysPrzekroj(c, P2, s, r.ktory); c.restore(); } }
 }
 
 // ====================================================================================================================
@@ -729,7 +766,7 @@ function miara() { if (bok()) { $('zd').style.minHeight = ''; wysZaj = 0; return
   if (w && w !== zdSzer) { zdSzer = w; const h = $('hak'), t = $('zdanie'), bh = h.textContent, bt = t.textContent; z.style.minHeight = ''; let mx = 0; ROZDZ.forEach(R => R.kroki.forEach(K => { if (K.sam) return; h.textContent = K.h; t.textContent = K.t; mx = Math.max(mx, z.offsetHeight); })); h.textContent = bh; t.textContent = bt; zdMin = mx; z.style.minHeight = mx + 'px'; }
   if (!podn) { const n = ark.offsetHeight - pelny.offsetHeight; if (n !== wysZaj) { wysZaj = n; brudne = true; } } }
 let samoT = 0;
-function ustaw(r, k, o) { o = o || {}; rozdz = r; krok = k; const R = ROZDZ[r], K = R.kroki[k]; tKroku = o.koniec && !K.klatka && !K.sam ? K.ms * 0.62 : 0; pokaz = !!K.klatka && !o.koniec;
+function ustaw(r, k, o) { o = o || {}; rozdz = r; krok = k; latZwolnij(); lupaZeruj(); const R = ROZDZ[r], K = R.kroki[k]; tKroku = o.koniec && !K.klatka && !K.sam ? K.ms * 0.62 : 0; pokaz = !!K.klatka && !o.koniec;
   $('ktory').textContent = R.nr + '/' + NR; $('tyt').textContent = R.tyt; $('os').setAttribute('aria-label', 'Rozdział ' + R.nr + ' z ' + NR + ': ' + R.tyt + '. Pokaż spis rozdziałów');
   ark.classList.toggle('sam', !!R.sam); $('ster').hidden = !R.sam; opow.hidden = !!R.sam; if (R.sam) gra = false;
   if (!R.sam) { $('kicker').textContent = K.k; $('ile').textContent = (k + 1) + ' / ' + R.kroki.length; $('hak').textContent = K.h; $('zdanie').textContent = K.t; }
@@ -750,7 +787,7 @@ function nastepna(auto) { const R = ROZDZ[rozdz]; if (!auto) wiedza(); if (R.sam
   zalicz(rozdz); const n = rozdz + 1; idz(n, 0, 1); if (auto) chip(ROZDZ[n].sam ? '✓ Opowieść obejrzana – teraz zwiedzaj dno sam' : '✓ Rozdział ' + n + ' z ' + (NR - 1) + ' obejrzany', 2200); return true; }
 function poprzednia() { wiedza(); if (krok > 0) { idz(rozdz, krok - 1, -1, {koniec: true}); return true; } if (rozdz > 0) { idz(rozdz - 1, ROZDZ[rozdz - 1].kroki.length - 1, -1, {koniec: true}); return true; } odbij(-1); return false; }
 function pauzuj(cicho) { if (!gra && !pokaz) return; const byla = gra; gra = false; pokaz = false; grajStan(); if (byla && !cicho) chip('❚❚ pauza · ▶ wznawia'); }
-$('graj').onclick = () => { wiedza(); if (spokojnie) { nastepna(false); return; } gra = !gra; if (gra) { const K = ROZDZ[rozdz].kroki[krok]; if (tKroku >= K.ms - 1) { nastepna(true); gra = !ROZDZ[rozdz].sam; } } grajStan(); tOst = 0; };
+$('graj').onclick = () => { wiedza(); latZwolnij(); if (spokojnie) { nastepna(false); return; } gra = !gra; if (gra) { const K = ROZDZ[rozdz].kroki[krok]; if (tKroku >= K.ms - 1) { nastepna(true); gra = !ROZDZ[rozdz].sam; } } grajStan(); tOst = 0; };
 $('dalej').onclick = () => nastepna(false); $('wstecz').onclick = () => poprzednia();
 // każde dotknięcie ekranu (poza samym ▶) zatrzymuje odtwarzanie
 ekran.addEventListener('pointerdown', e => { if (gestWl) { gestSchowaj(); wiedza(); } if (!e.target.closest('#graj')) pauzuj(); }, true);
@@ -782,8 +819,9 @@ $('wiecej').onclick = () => { if (podn) opusc(); else podnies('opis'); };
 $('st-tonie').onclick = () => { if (podn) opusc(); else podnies('tonie'); };
 
 // ---------- GESTY: w bok = plansza, w górę = arkusz, w dół = zwiń ----------
-{ let g = null;
-  const start = (e, gdzie) => { if (g || (e.pointerType === 'mouse' && e.button) || bok() && gdzie === 'ark') return; const naOsi = !!e.target.closest('#os'); if (!naOsi && e.target.closest('button,input,a,#pelny')) return; if (gdzie === 'scena' && e.target.closest('#swob')) return;      // pasek z tytułem rozdziału też jest uchwytem: pociągnięcie go w górę podnosi arkusz, samo dotknięcie otwiera spis
+let gestAnuluj = () => {};
+{ let g = null; gestAnuluj = () => { if (!g) return; g.blok.style.transform = ''; g.blok.style.opacity = ''; g = null; };
+  const start = (e, gdzie) => { if (gdzie === 'scena' && powiekszony()) return; if (g || (e.pointerType === 'mouse' && e.button) || bok() && gdzie === 'ark') return; const naOsi = !!e.target.closest('#os'); if (!naOsi && e.target.closest('button,input,a,#pelny,#krz-uchwyt')) return; if (gdzie === 'scena' && e.target.closest('#swob')) return;      // pasek z tytułem rozdziału też jest uchwytem: pociągnięcie go w górę podnosi arkusz, samo dotknięcie otwiera spis
     g = {id: e.pointerId, gdzie, x: e.clientX, y: e.clientY, dx: 0, dy: 0, os: '', vx: 0, px: e.clientX, pt: performance.now(), el: e.currentTarget, naOsi, blok: ROZDZ[rozdz].sam ? $('ster') : opow}; if (!naOsi) { try { g.el.setPointerCapture(e.pointerId); } catch (er) {} } };
   const ruch = e => { if (!g || e.pointerId !== g.id) return; g.dx = e.clientX - g.x; g.dy = e.clientY - g.y; const t = performance.now(); if (t - g.pt > 8) { g.vx = (e.clientX - g.px) / (t - g.pt); g.px = e.clientX; g.pt = t; }
     if (!g.os && Math.hypot(g.dx, g.dy) > 10) g.os = Math.abs(g.dx) > Math.abs(g.dy) ? 'x' : 'y';
@@ -797,25 +835,26 @@ $('st-tonie').onclick = () => { if (podn) opusc(); else podnies('tonie'); };
   [ark, scena].forEach(el => { el.addEventListener('pointermove', ruch); el.addEventListener('pointerup', e => koniec(e, false)); el.addEventListener('pointercancel', e => koniec(e, true)); });
   scena.addEventListener('contextmenu', e => e.preventDefault()); }
 addEventListener('keydown', e => { if (e.altKey || e.ctrlKey || e.metaKey) return; const wPolu = e.target && e.target.closest && e.target.closest('input,button,a');
-  if (e.key === 'Escape') opusc(); else if (e.target && e.target.id === 'st-suwak') return; else if (e.key === 'ArrowRight') nastepna(false); else if (e.key === 'ArrowLeft') poprzednia(); else if (e.key === ' ' && !wPolu && !ROZDZ[rozdz].sam) { e.preventDefault(); $('graj').click(); } });
+  if (e.key === 'Escape') opusc(); else if (e.target && (e.target.id === 'st-suwak' || e.target.id === 'krz-uchwyt')) return; else if (e.key === 'ArrowRight') nastepna(false); else if (e.key === 'ArrowLeft') poprzednia(); else if (e.key === ' ' && !wPolu && !ROZDZ[rozdz].sam) { e.preventDefault(); $('graj').click(); } });
 
 // ---------- RYSOWANIE ----------
 function rozmiar() { const w = plotno.clientWidth, h = plotno.clientHeight; if (!w || !h) return; const d = Math.min(3, devicePixelRatio || 1, Math.sqrt(9e6 / (w * h)));
   if (plotno.width !== Math.round(w * d) || plotno.height !== Math.round(h * d)) { plotno.width = Math.round(w * d); plotno.height = Math.round(h * d); }
   if (!bok() && podn) pelny.style.height = Math.max(140, ekran.clientHeight - 8 - wysZaj) + 'px'; if (bok() && podn) { podn = null; ark.classList.remove('podn'); pelny.style.height = ''; } zdSzer = 0; miara(); trescOdswiez(); brudne = true; }
-function pole() { const W = plotno.clientWidth, H = plotno.clientHeight, dn = $('dane'); let y0 = 6; if (!dn.hidden) y0 = dn.offsetTop + dn.offsetHeight + 6; return {x: 0, y: y0, w: W, h: Math.max(120, H - (bok() ? 0 : wysZaj) - y0 - 6)}; }
+function pole() { const W = plotno.clientWidth, H = plotno.clientHeight, dn = $('dane'); let y0 = 6; if (!dn.hidden) y0 = dn.offsetTop + Math.min(52, dn.offsetHeight) + 6;      /* rozwinięty wykres (suwak lat) nakłada się na scenę – pole sceny nie skacze */ return {x: 0, y: y0, w: W, h: Math.max(120, H - (bok() ? 0 : wysZaj) - y0 - 6)}; }
 const KY = p => 42 - (p - 107) / (117.3 - 107) * 40;
-{ const K = EP.krzywa, X = l => 140 * (1 - l / 15600), d = K.map((q, i) => (i ? 'L' : 'M') + X(q[0]).toFixed(1) + ' ' + KY(q[1]).toFixed(1)).join(' '); $('krz-linia').setAttribute('d', d); $('krz-pole').setAttribute('d', d + ' L140 44 L0 44Z'); $('krz-dzis').setAttribute('y1', KY(DZIS)); $('krz-dzis').setAttribute('y2', KY(DZIS)); }
+{ const K = EP.krzywa, X = l => 140 * (1 - l / 15500), d = K.map((q, i) => (i ? 'L' : 'M') + X(q[0]).toFixed(1) + ' ' + KY(q[1]).toFixed(1)).join(' '); $('krz-linia').setAttribute('d', d); $('krz-pole').setAttribute('d', d + ' L140 44 L0 44Z'); $('krz-dzis').setAttribute('y1', KY(DZIS)); $('krz-dzis').setAttribute('y2', KY(DZIS)); }
 const OBJ = {tonie: 'pomarańczowe kropki: tonie z nazwą · szare: bez nazwy',
   '1/2': 'przekrój w poprzek rynny', '1/3': 'przekrój w poprzek rynny', '1/4': 'przekrój w poprzek rynny · po stopieniu lądolodu',
-  '2/1': 'jezioro ok. 15,6 tys. lat temu – szersze niż dziś', '2/3': 'beż: dno, z którego zeszła woda · białe: martwy lód', '2/4': 'południowa część jeziora · białe pola: martwy lód',
+  '2/1': 'jezioro ok. 15,5 tys. lat temu – szersze niż dziś', '2/3': 'beż: dno, z którego zeszła woda · białe: martwy lód', '2/4': 'południowa część jeziora · białe pola: martwy lód',
   '2/6': 'cienka ciemna linia: dzisiejszy brzeg', '4/3': 'pomarańczowe kropki: tonie z nazwą · szare: bez nazwy',
   '5/3': 'beż: odsłonięte dno · niebieskie: woda, która została', '5/4': 'numery: wyspy · beż: odsłonięte dno', '5/6': 'całe dno jeziora bez wody · ciemniej = głębiej'};
 let objTekst = ''; let podA = 0, podT = 0;
 function rysuj() { const R = ROZDZ[rozdz], K = R.kroki[krok], u = spokojnie || K.sam ? 1 : Math.min(1, tKroku / K.ms), W = plotno.clientWidth, H = plotno.clientHeight; if (!W || !H) return; const d = plotno.width / W, s = stanKroku(R, krok, u), dn = $('dane');
+  if (latR != null && R.id === 'woda') { KL16(0.9 * (1 - latR / 15500), s); s.lodEt = 0; s.baza = 0; s.odcz = 1; }      // suwak lat: ten sam kod, którym leci plansza „15 000 lat w 16 sekund”
   // za dnem scena przełącza się na przekrój w czasie (ok. 0,45 s), a nie wraz z położeniem suwaka – nie da się zatrzymać w pół drogi na dwóch obrazach naraz
   if (K.sam) { const cel = poz3 > GL_MAX + 0.9 ? 1 : 0; if (podA !== cel) { const n = performance.now(), d = spokojnie ? 1 : podT ? (n - podT) / 450 : 0.04; podT = n; podA = cel > podA ? Math.min(1, podA + d) : Math.max(0, podA - d); brudne = true; } else podT = 0; }
-  if (K.sam) { s.L = -Math.min(poz3, GL_MAX); s.lat = -1; s.odcz = 0; s.tonie = 1; s.glebie = 1; s.tryb = ss(podA); s.eDol = 0; s.znak = poz3; s.znakA = s.tryb; s.v = miejsce ? [miejsce.p[0] - 150, miejsce.p[1] - 165, miejsce.p[0] + 150, miejsce.p[1] + 165] : V.cale; }
+  if (K.sam) { s.L = -Math.min(poz3, GL_MAX); s.lat = -1; s.odcz = 0; s.tonie = 1; s.glebie = 1; s.tryb = ss(podA); s.eDol = 0; s.znak = poz3; s.znakA = s.tryb; mzKrok(); s.v = mzV(MZ); s.sam = 1; s.ileGl = MZ.z < 1.6 ? 5 : 7; s.tonieEt = ss((MZ.z - 1.9) / 0.6); }
   if (pulpit.matches) s.bezObr = 1;
   const zMapy = naMapie(R, krok, s) && s.lat >= 0, bylo = dn.hidden; dn.hidden = !!K.sam || !(naMapie(R, krok, s) && (zMapy || s.odcz > 0.5)); $('krzywa').hidden = !zMapy; const P = pole();
   ctx.setTransform(d, 0, 0, d, 0, 0); ctx.fillStyle = '#e3ecdf'; ctx.fillRect(0, 0, W, H);
@@ -823,11 +862,13 @@ function rysuj() { const R = ROZDZ[rozdz], K = R.kroki[krok], u = spokojnie || K
   // rozdział 6 za dnem: i model 3D, i mapa z góry ustępują przekrojowi przez rynnę (z podpisami) – półprzezroczysty model z lotu ptaka nic nie mówił
   if (K.sam) { const op = plaski() ? '' : (1 - s.tryb).toFixed(2); if (swob.style.opacity !== op) swob.style.opacity = op; swob.classList.toggle('pod', s.tryb > 0.5); swob.classList.toggle('schodzi', s.tryb > 0.02); }
   PRZEK = null;
-  if (!K.sam || plaski() || s.tryb > 0.01) { rysujScene(ctx, W, H, P, R, krok, s); if (K.sam && s.tryb < 0.5) naMapieSam(s); }
+  if (!K.sam || plaski() || s.tryb > 0.01) { rysujScene(ctx, W, H, P, R, krok, s); if (K.sam && s.tryb < 0.5) naMapieSam(s); if (K.sam && MAPA.kOst && s.tryb < 0.99) MAPA.k0 = MAPA.kOst / MZ.z; }
+  celLupy = !K.sam ? (R.scena === 'mieszana' && !naMapie(R, krok, s) && PRZEK ? 'przek' : null) : s.tryb > 0.5 ? (PRZEK ? 'przek' : null) : plaski() && MAPA.ok && s.tryb < 0.02 ? 'mapa' : null; lupaGuzik();
   // objaśnienie barw i znaków tam, gdzie sama mapa nie mówi, na co się patrzy (przegląd 29 plansz, 04.12)
   { const t = K.sam ? (plaski() && s.tryb < 0.3 ? OBJ.tonie : '') : OBJ[(rozdz + 1) + '/' + (krok + 1)]; objTekst = t || ''; if (t) pigulka(ctx, P.x + P.w / 2, P.y + 15, t, {kot: 's', w: 400, r: 13.5, a: K.sam ? 1 : ss((u - 0.45) / 0.15), ogr: P}); }
   osRysuj();
-  if (!dn.hidden) { const poz = DZIS + s.L; if (zMapy) { $('krz-kropka').setAttribute('cx', (140 * (1 - s.lat / 15600)).toFixed(1)); $('krz-kropka').setAttribute('cy', KY(ogr(poz, 107, 117.3)).toFixed(1)); }
+  if (!dn.hidden) { const poz = DZIS + s.L; if (zMapy) { const pk = $('krz-pkt'); pk.style.left = (100 * (1 - s.lat / 15500)).toFixed(2) + '%'; pk.style.top = (KY(ogr(poz, 107, 117.3)) / 44 * 100).toFixed(1) + '%'; latOst = s.lat;
+      const kl2 = Math.round(s.lat / 10) + '|' + fmt(poz, 1); if (kl2 !== latKl) { latKl = kl2; const tn = latNapis(s.lat), uu = $('krz-uchwyt'); $('krz-rok').textContent = tn; uu.setAttribute('aria-valuenow', String(Math.round(15500 - s.lat))); uu.setAttribute('aria-valuetext', tn.replace(/^ok\. /, '') + ', poziom ' + fmt(poz, 1) + ' m'); } }
     const ha = haDla(poz), ep = s.odcz < 1.5, a = ep ? fmt(poz, 1) + ' m n.p.m.' : 'woda niżej o ' + fmt(Math.max(0, -s.L), 1) + ' m', b = ep ? (Math.abs(s.L) < 0.05 ? 'jak dziś' : (s.L > 0 ? '+' : '−') + fmt(Math.abs(s.L), 1) + ' m wobec dziś') + (ha != null ? ' · ' + (Math.abs(s.L) < 0.05 ? D.meta.pow_ha : Math.round(ha)) + ' ha' : '') : 'lustro dziś: ' + fmt(DZIS, 1) + ' m n.p.m.', kl = a + b;
     if (kl !== odczytKl) { odczytKl = kl; $('od-1').textContent = a; $('od-2').textContent = b; } }
   if (bylo !== dn.hidden) brudne = true; }
@@ -853,10 +894,11 @@ function odsw3(ms) { const k = performance.now() + (ms || 0); if (k > zyje3) zyj
 function petla3(t) { kl3 = 0; if (!samWl) return; const dt = t3 ? Math.min(0.1, Math.max(0, (t - t3) / 1000)) : 1 / 60; t3 = t;
   if (anim3) { const u = Math.min(1, (t - anim3.t0) / anim3.czas), e = u * u * (3 - 2 * u); poziom3(anim3.od + (anim3.doP - anim3.od) * e, true); if (u >= 1) { anim3 = null; spuscStan(); } }
   if (S3 && !plaski()) { const O = S3.O;
-    if (lot3) { const u = Math.min(1, (t - lot3.t0) / lot3.czas), e = ss(u); O.cel.x = lerp(lot3.x0, lot3.x1, e); O.cel.z = lerp(lot3.z0, lot3.z1, e); O.r = lerp(lot3.r0, lot3.r1, e); if (lot3.th1 != null) { O.th = lerp(lot3.th0, lot3.th1, e); O.ph = lerp(lot3.ph0, lot3.ph1, e); } if (u >= 1) { const zn = lot3.zn; lot3 = null; znacznik(zn); } }
+    if (lotN) lotKlatka(t);
+    else if (lot3) { const u = Math.min(1, (t - lot3.t0) / lot3.czas), e = ss(u); O.cel.x = lerp(lot3.x0, lot3.x1, e); O.cel.z = lerp(lot3.z0, lot3.z1, e); O.r = lerp(lot3.r0, lot3.r1, e); if (lot3.th1 != null) { O.th = lerp(lot3.th0, lot3.th1, e); O.ph = lerp(lot3.ph0, lot3.ph1, e); } if (u >= 1) { const zn = lot3.zn; lot3 = null; znacznik(zn); } }
     else if (!O.ruszona) { const d = dom6(), th = d.th + (spokojnie ? 0 : 0.1 * Math.sin(t / 1000 * 0.4)), q = S3.kadr(th, d.ph), e = skok3 ? 1 : Math.min(1, dt * 6); skok3 = false; O.th += (th - O.th) * e; O.ph += (d.ph - O.ph) * e; O.r += (q.r * d.zb - O.r) * e; O.cel.x += (q.x - O.cel.x) * e; O.cel.z += (q.z - O.cel.z) * e; }      // dopóki nikt nie dotknął: kadr startowy i spokojne kołysanie (nie pełny obrót)
     S3.epoka(null); S3.pod(poz3); S3.ciecieKlatka(poz3); S3.U.uCzas.value = t / 1000; S3.U.uPoziom.value = poz3; if (!document.hidden && poz3 < GL_MAX + 1.8) { S3.rysuj(); klatki3++; znaczniki(); } }
-  if (anim3 || lot3 || (S3 && !plaski() && performance.now() < zyje3)) kl3 = requestAnimationFrame(petla3); else t3 = 0; }
+  if (anim3 || lot3 || lotN || (S3 && !plaski() && performance.now() < zyje3)) kl3 = requestAnimationFrame(petla3); else t3 = 0; }
 // rzut punktu modelu na ekran – z parametrów kamery silnika (pozycja z O.th / O.ph / O.r, patrzy w O.cel, kąt widzenia 32°); bez sięgania do wnętrza glebiny.js
 // kadr startowy: na telefonie w pionie kamera patrzy wzdłuż jeziora (jak dom() silnika) i podchodzi bliżej, żeby jezioro wypełniało pole
 const dom6 = () => (bok() ? Object.assign({zb: 0.68}, S3.dom()) : {th: 0.06, ph: 0.6, zb: 0.8});
@@ -872,21 +914,21 @@ function laduj3D() { if (S3 || s3 === 'laduje' || s3 === 'brak') return; s3 = 'l
   const naModel = (e, n, h) => new THREE.Vector3((e - MD.x0) / 1000 - MD.szer_m / 2000, (h || 0) * 5 / 1000, (MD.y1 - n) / 1000 - MD.wys_m / 2000);
   ['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', BAZA + 'drzewa.js', BAZA + 'glebiny.js'].reduce((p, a) => p.then(() => skrypt3(a)), Promise.resolve())
     .then(() => { swob.classList.remove('plaski'); return window.JASIEN_ZBUDUJ3D({scena: scena3d, etyk: $('etykiety'), podp: $('podp3d'), D, MD, PRZEW: 5, naModel, spokojnie, PRp: Promise.resolve(null), okolica: true, obraz: a => BAZA + a, telefon: () => innerWidth < 700 || innerHeight < 500,
-      poziom: () => Math.min(poz3, GL_MAX), prolog: () => null, przerwijLoty: () => { lot3 = null; }, odswiez: odsw3, dotyk: () => { odsw3(8000); }, wolnoRysowac: () => samWl && !document.hidden, zapasDol: () => 0, stukniecie: () => {}}); })
+      poziom: () => Math.min(poz3, GL_MAX), prolog: () => null, przerwijLoty: () => { lot3 = null; if (lotN) lotStop(); }, odswiez: odsw3, dotyk: () => { odsw3(8000); }, wolnoRysowac: () => samWl && !document.hidden, zapasDol: () => 0, stukniecie: () => {}}); })
     .then(m => { S3 = m; s3 = 'ok'; komunikat(''); m.rozmiar(); podp6();
       // JEDNA liczba największej głębokości: podpis najgłębszej misy w modelu i odczyt po dotknięciu pokazują pomiar z danych (meta.gl_max), nie wygładzoną wartość modelu
       const naj = String(MD.glebie[0].gl).replace('.', ',') + ' m'; $('etykiety').querySelectorAll('span.gl').forEach(e => { if (e.textContent === naj) e.classList.add('naj'); });
       new MutationObserver(() => { const e = $('etykiety').querySelector('span.pom'); if (!e || e.hidden) return; const m = /^głębokość (\d+(?:,\d)?) m/.exec(e.textContent), z = m && jednaLiczba(parseFloat(m[1].replace(',', '.'))); if (z) e.textContent = z; pomTekst = e.textContent; }).observe($('etykiety'), {childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden']});
       scena3d.addEventListener('webglcontextlost', e => { e.preventDefault(); S3 = null; s3 = 'brak'; widok6 = 'gora'; widokStan(); chip('Model 3D przestał działać – zostaje widok z góry', 3200); });
-      widokStan(); if (miejsce) pokazMiejsce(miejsce, true); })
+      widokStan(); if (lotChce) lotStart(); else if (miejsce) pokazMiejsce(miejsce, true); })
     .catch(e => { s3 = 'brak'; S3 = null; widok6 = 'gora'; komunikat(''); widokStan(); chip(e && e.webgl ? 'Ta przeglądarka nie wyświetla modelu 3D – zostaje widok z góry' : 'Model 3D się nie wczytał – zostaje widok z góry', 3600); }); }
 // podpowiedź obracania modelu: tylko przy pierwszym wejściu w rozdział 6; znika po pierwszym dotknięciu modelu albo po 8 s
 let podp6T = 0;
 function podp6() { clearTimeout(podp6T); if (pam.podp6 || plaski()) { swob.classList.add('bezpodp'); return; } swob.classList.remove('bezpodp'); podp6T = setTimeout(podp6Koniec, 8000); }
 function podp6Koniec() { clearTimeout(podp6T); swob.classList.add('bezpodp'); if (!pam.podp6) { pam.podp6 = 1; zapisz(); } }
-swob.addEventListener('pointerdown', () => { if (samWl && !pam.podp6 && !plaski()) podp6Koniec(); }, true);
+swob.addEventListener('pointerdown', () => { if (lotN) lotStop(); if (samWl && !pam.podp6 && !plaski()) podp6Koniec(); }, true);      // dotknięcie modelu przerywa lot
 function samUstaw(wl) { if (wl === samWl) { if (wl) widokStan(); return; } samWl = wl; if (wl) skok3 = true; swob.hidden = !wl;
-  if (!wl) { anim3 = null; lot3 = null; if (kl3) cancelAnimationFrame(kl3); kl3 = 0; t3 = 0; return; }
+  if (!wl) { anim3 = null; lot3 = null; if (lotN) lotStop(); lotChce = false; if (kl3) cancelAnimationFrame(kl3); kl3 = 0; t3 = 0; return; }
   $('podp3d').textContent = mysz.matches ? 'Przeciągnij, żeby obrócić · kółko przybliża · kliknij dno, żeby zmierzyć głębokość' : 'przeciągnij – obrót · dotknij dna – głębokość'; poziom3(poz3, true); spuscStan(); widokStan();
   podp6();
   if (widok6 === '3d' && !S3) laduj3D(); }
@@ -903,13 +945,13 @@ function spuscStan() { const b = $('st-spusc'), t = poz3 > 1 ? '▲ Napełnij je
 function poziom3(p, zProgramu) { poz3 = ogr(p, 0, POD_MAX); if (zProgramu) $('st-suwak').value = poz3.toFixed(1); const sucho = poz3 >= GL_MAX - 0.05, pod = poz3 > GL_MAX + 0.3, ha = sucho ? null : haPrzy(poz3);
   $('st-ile').textContent = poz3 < 0.05 ? 'pełne jezioro' : pod ? 'pod dnem · ' + Math.round(poz3) + ' m pod lustrem' : sucho ? 'suche dno' : 'woda niżej o ' + fmt(poz3, 1) + ' m';
   $('st-ha').textContent = pod ? 'przekrój: pod rynną leży dolina dawnej rzeki' : (ha == null ? '' : 'lustro ' + ha + ' ha') + (miejsce ? (ha == null ? '' : ' · ') + (miejsce.naj ? 'najgłębsze miejsce' : 'toń ' + miejsce.n) : '');
-  $('st-suwak').setAttribute('aria-valuetext', pod ? 'pod dnem, ' + Math.round(poz3) + ' metrów pod lustrem' : sucho ? 'suche dno' : 'woda niżej o ' + fmt(poz3, 1) + ' metra'); if (!anim3) spuscStan(); clearTimeout(tFakty); tFakty = setTimeout(fakty3, anim3 ? 250 : 90); brudne = true; if (!anim3) odsw3(500); }
+  $('st-suwak').setAttribute('aria-valuetext', pod ? 'pod dnem, ' + Math.round(poz3) + ' metrów pod lustrem' : sucho ? 'suche dno' : 'woda niżej o ' + fmt(poz3, 1) + ' metra'); if (!anim3) spuscStan(); clearTimeout(tFakty); tFakty = setTimeout(fakty3, anim3 ? 250 : 90); brudne = true; if (!anim3) odsw3(500); if (lotN && poz3 > GL_MAX + 0.5) lotStop(); }
 $('st-suwak').addEventListener('input', e => { anim3 = null; poziom3(+e.target.value); });
 const plyn3 = cel => { if (Math.abs(cel - poz3) < 0.05) return; if (spokojnie) { poziom3(cel, true); return; } anim3 = {t0: performance.now(), od: poz3, doP: cel, czas: 2500 + 6500 * Math.abs(cel - poz3) / GL_MAX}; t3 = 0; if (!kl3) kl3 = requestAnimationFrame(petla3); };
 $('st-spusc').onclick = () => { const cel = poz3 > 1 ? 0 : GL_MAX; $('st-spusc').textContent = cel ? '▲ Napełnij jezioro' : '▼ Spuść wodę'; plyn3(cel); };
-$('st-widok').onclick = () => { if (s3 === 'brak') return; widok6 = plaski() && widok6 === 'gora' ? '3d' : 'gora'; if (widok6 === '3d' && !S3) laduj3D(); widokStan(); if (!plaski() && miejsce) pokazMiejsce(miejsce, true); };
+$('st-widok').onclick = () => { if (s3 === 'brak') return; if (lotN) lotStop(); lotChce = false; widok6 = plaski() && widok6 === 'gora' ? '3d' : 'gora'; if (widok6 === '3d' && !S3) laduj3D(); widokStan(); if (!plaski() && miejsce) pokazMiejsce(miejsce, true); };
 // miejsce na jeziorze (toń albo najgłębsze miejsce): w 3D kamera leci nad nie i znacznik staje pośrodku kadru (kamera patrzy dokładnie w ten punkt); z góry – kadr mapy i pierścień
-function pokazMiejsce(m, cicho) { miejsce = m; pom2 = null; poziom3(poz3, true); tonieStan(); brudne = true; znacznik(m ? (m.naj ? m.n : 'toń ' + m.n) : ''); if (!m) $('znacznik').hidden = true;
+function pokazMiejsce(m, cicho) { if (lotN) lotStop(); miejsce = m; pom2 = null; mzNa(m); poziom3(poz3, true); tonieStan(); brudne = true; znacznik(m ? (m.naj ? m.n : 'toń ' + m.n) : ''); if (!m) $('znacznik').hidden = true;
   if (S3 && !plaski()) { const O = S3.O; O.ruszona = true; let x1, z1, r1, th1 = null, ph1 = null; if (m) { [x1, z1] = naModelXZ(m.p); r1 = 2.6; } else { const d = S3.dom(), q = S3.kadr(d.th, d.ph); x1 = q.x; z1 = q.z; r1 = q.r; th1 = d.th; ph1 = d.ph; }
     lot3 = {t0: performance.now(), czas: spokojnie ? 1 : 1100, x0: O.cel.x, z0: O.cel.z, r0: O.r, x1, z1, r1, th0: O.th, ph0: O.ph, th1, ph1, zn: m ? m.n : ''}; t3 = 0; odsw3(4000); if (!kl3) kl3 = requestAnimationFrame(petla3); } }
 // widok z góry w rozdziale 6: pierścień wybranego miejsca i odczyt głębokości po dotknięciu
@@ -922,11 +964,102 @@ function pomiar2(x, y) { if (!samWl || !plaski() || !MAPA.ok || !MAPA.odwOst || 
 // lista toni (arkusz w górę w rozdziale 6): całe jezioro, najgłębsze miejsce, 28 nazw
 { const t = $('p-tonie'); dod(t, 'h3', '', 'Tonie rybackie i miejsca'); const L = dod(t, 'div', 'lista');
   const guz = (napis, m, kl) => { const b = dod(L, 'button', kl || '', napis); b.type = 'button'; b.onclick = () => { opusc(); trescBok = null; pokazMiejsce(m); }; b.m = m; return b; };
+  { const b = dod(L, 'button', 'szer', '✈ Lot nad jeziorem'); b.type = 'button'; b.id = 'st-lot'; b.onclick = () => { opusc(); trescBok = null; lotStart(); }; }      // E2: pierwsza pozycja nad listą toni; w zajawce limit 5 kontrolek jest wyczerpany
   guz('↺ Całe jezioro', null, 'szer'); guz('★ Najgłębsze miejsce · ' + GLM + ' m', NAJ, 'szer'); TONIE.forEach(q => guz(q.n, {n: q.n, p: q.p}));
   dod(t, 'p', '', PAGE.ton1 + ' ' + PAGE.ton2 + ' ' + PAGE.ton3); dod(t, 'p', '', '').id = 'st-fakty';
   dod(t, 'h4', '', 'Pod dnem'); dod(t, 'p', '', PAGE.zaDnem + ' ' + PAGE.pod1 + ' ' + PAGE.pod2 + ' ' + PAGE.pod3);
   dod(t, 'h4', '', 'Skąd to wiemy?'); dod(t, 'p', 'zr', PAGE.przew + ' ' + PAGE.linie + ' ' + PAGE.most + ' ' + NOTA_GL + ' ' + PAGE.ton4); dod(t, 'p', 'zr', PAGE.podZr + ' Lista toni: rycina rybacka (opis na stronie).'); }
-function tonieStan() { $('p-tonie').querySelectorAll('.lista button').forEach(b => b.setAttribute('aria-pressed', (b.m && miejsce && b.m.n === miejsce.n) ? 'true' : 'false')); }
+function tonieStan() { $('p-tonie').querySelectorAll('.lista button').forEach(b => b.id === 'st-lot' || b.setAttribute('aria-pressed', (b.m && miejsce && b.m.n === miejsce.n) ? 'true' : 'false')); }
+
+// ====================================================================================================================
+// ETAP E2 (04.12.2026): suwak lat · lupa przekroju · powiększanie mapy z góry · lot nad jeziorem
+// ====================================================================================================================
+// ---------- E2/1 SUWAK LAT (rozdział 2): kropkę na krzywej poziomu wody da się przeciągać; rok → woda, lód, odpływ, podpisy – kodem planszy „15 000 lat w 16 sekund” ----------
+// Wykres w zwiniętym pasku ma 122 px – za mało na palec. Po złapaniu kropki pasek się rozwija: wykres na całą szerokość, kropka 26 px, pod nim rok.
+// Rozwinięty zostaje, dopóki trwa stan ustawiony ręcznie; zmiana planszy (‹ ›, przesunięcie, ▶) wraca do zwykłego toku.
+let latR = null, latOst = 0, latKl = '';
+const KL16 = ROZDZ.find(r => r.id === 'woda').kroki.find(k => k.klatka).klatka;
+const latNapis = lat => (lat < 50 ? 'dziś' : lat < 950 ? 'ok. ' + Math.round(lat / 50) * 50 + ' lat temu' : 'ok. ' + fmt(lat / 1000, 1) + ' tys. lat temu');
+function latUstaw(lat) { latR = ogr(lat, 0, 15500); pauzuj(true); $('dane').classList.add('ciag'); brudne = true; }
+function latZwolnij() { if (latR == null) return; latR = null; $('dane').classList.remove('ciag'); brudne = true; }
+{ const u = $('krz-uchwyt'); let id = null;
+  const zX = e => { const b = $('krz-rys').getBoundingClientRect(); return 15500 * (1 - ogr((e.clientX - b.left) / b.width, 0, 1)); };
+  u.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button) return; id = e.pointerId; try { u.setPointerCapture(id); } catch (er) {} wiedza(); $('dane').classList.add('ciag'); latUstaw(zX(e)); });
+  u.addEventListener('pointermove', e => { if (e.pointerId === id) latUstaw(zX(e)); });
+  const kon = e => { if (e.pointerId === id) id = null; }; u.addEventListener('pointerup', kon); u.addEventListener('pointercancel', kon);
+  u.addEventListener('keydown', e => { const lat = latR != null ? latR : Math.max(0, latOst), d = {ArrowRight: -250, ArrowUp: -250, ArrowLeft: 250, ArrowDown: 250, PageUp: -1000, PageDown: 1000}[e.key];
+    if (e.key === 'Home') latUstaw(15500); else if (e.key === 'End') latUstaw(0); else if (d) latUstaw(Math.round((lat + d) / 250) * 250); else return; e.preventDefault(); e.stopPropagation(); }); }
+
+// ---------- E2/2 i E2/4 POWIĘKSZANIE: lupa przekroju (do 4×) i mapa z góry w rozdziale 6 (do ok. 5×) ----------
+// Jeden zestaw gestów dla obu: dwa palce – powiększenie wokół punktu między palcami; jeden palec – przesuwanie (tylko gdy powiększone, inaczej zmienia planszę);
+// podwójne dotknięcie – powiększ / wróć; kółko myszy i przeciąganie na komputerze. Nic nie jest rozciąganą bitmapą: przekrój i mapa rysują się od nowa w nowej skali.
+const LUPA = {z: 1, cx: 0.5, cy: 0.5}, LUPA_MAX = 4;      // przekrój: powiększenie i środek kadru w ułamkach pola rysunku
+const VC = V.cale, MZ0 = {z: 1, x: (VC[0] + VC[2]) / 2, y: (VC[1] + VC[3]) / 2}, MZ = Object.assign({}, MZ0), MZc = Object.assign({}, MZ0);      // mapa: powiększenie i środek kadru w pikselach modelu; MZc – cel (dolot), MZ – stan bieżący
+let celLupy = null, mzT = 0;
+const mzV = m => { const w = (VC[2] - VC[0]) / m.z / 2, h = (VC[3] - VC[1]) / m.z / 2; return [m.x - w, m.y - h, m.x + w, m.y + h]; };
+const mzMax = () => (MAPA.k0 ? ogr(POW_MAX / (plotno.width / (plotno.clientWidth || 1)) / MAPA.k0, 1, 5) : 5);      // nie dalej niż 1 piksel modelu = 4 piksele urządzenia (granica ostrości danych)
+// granice: nie da się pomniejszyć poniżej całości ani wyjechać kadrem poza mapę
+function mzOgr(m) { m.z = ogr(m.z, 1, mzMax()); const k0 = MAPA.k0, G = MAPA.RR; if (!k0 || !G) return m; let hw = G.w / 2 / (k0 * m.z), hh = G.h / 2 / (k0 * m.z); if (MAPA.obOst) [hw, hh] = [hh, hw];
+  m.x = 2 * hw >= VC[2] - VC[0] ? MZ0.x : ogr(m.x, VC[0] + hw, VC[2] - hw); m.y = 2 * hh >= VC[3] - VC[1] ? MZ0.y : ogr(m.y, VC[1] + hh, VC[3] - hh); return m; }
+const mzOdw = (m, fx, fy) => { const G = MAPA.RR, k = MAPA.k0 * m.z, dx = (fx - G.x - G.w / 2) / k, dy = (fy - G.y - G.h / 2) / k; return MAPA.obOst ? [m.x - dy, m.y + dx] : [m.x + dx, m.y + dy]; };
+function mzKrok() { const dz = MZc.z - MZ.z, dx = MZc.x - MZ.x, dy = MZc.y - MZ.y; if (Math.abs(dz) < 0.003 && Math.abs(dx) + Math.abs(dy) < 0.4) { MZ.z = MZc.z; MZ.x = MZc.x; MZ.y = MZc.y; mzT = 0; return; }
+  const n = performance.now(), e = spokojnie ? 1 : Math.min(1, (mzT ? Math.min(100, n - mzT) : 16) / 1000 * 8); mzT = n; MZ.z += dz * e; MZ.x += dx * e; MZ.y += dy * e; brudne = true; }
+function mzNa(m) { if (m) { MZc.z = 4.7; MZc.x = m.p[0]; MZc.y = m.p[1]; mzOgr(MZc); } else Object.assign(MZc, MZ0); brudne = true; }      // dolot do toni z listy; „Całe jezioro” zeruje widok
+const powiekszony = () => (celLupy === 'przek' ? LUPA.z > 1.01 : celLupy === 'mapa' ? MZ.z > 1.01 || MZc.z > 1.01 : false);
+function lupaOgr() { LUPA.z = ogr(LUPA.z, 1, LUPA_MAX); const m = 0.5 / LUPA.z; LUPA.cx = ogr(LUPA.cx, m, 1 - m); LUPA.cy = ogr(LUPA.cy, m, 1 - m); brudne = true; }
+function lupaZeruj() { LUPA.z = 1; LUPA.cx = LUPA.cy = 0.5; if (miejsce) mzNa(miejsce); else { Object.assign(MZc, MZ0); Object.assign(MZ, MZ0); } brudne = true; }
+function powieksz(fx, fy, f, plynnie) {      // fx, fy – punkt na płótnie (piksele CSS), wokół którego rośnie obraz; f – mnożnik
+  if (celLupy === 'przek') { const G = PRZEK && PRZEK.pole; if (!G) return; const z0 = LUPA.z, z1 = ogr(z0 * f, 1, LUPA_MAX), ax = fx - G.x - G.w / 2, ay = fy - G.y - G.h / 2;
+    LUPA.cx += ax / (G.w * z0) - ax / (G.w * z1); LUPA.cy += ay / (G.h * z0) - ay / (G.h * z1); LUPA.z = z1; lupaOgr(); }
+  else if (celLupy === 'mapa' && MAPA.k0 && MAPA.RR) { const T = plynnie ? MZc : MZ, q = mzOdw(T, fx, fy), z1 = ogr(T.z * f, 1, mzMax()); T.x = q[0] + (T.x - q[0]) * (T.z / z1); T.y = q[1] + (T.y - q[1]) * (T.z / z1); T.z = z1; mzOgr(T); if (!plynnie) Object.assign(MZc, MZ); brudne = true; } }
+function przesun(dx, dy) {
+  if (celLupy === 'przek') { const G = PRZEK && PRZEK.pole; if (!G) return; LUPA.cx -= dx / (G.w * LUPA.z); LUPA.cy -= dy / (G.h * LUPA.z); lupaOgr(); }
+  else if (celLupy === 'mapa' && MAPA.k0) { const k = MAPA.k0 * MZ.z; if (MAPA.obOst) { MZ.y -= dx / k; MZ.x += dy / k; } else { MZ.x -= dx / k; MZ.y -= dy / k; } mzOgr(MZ); Object.assign(MZc, MZ); brudne = true; } }
+function lupaGuzik() { const b = $('lupa-zero'), w = powiekszony(); if (b.hidden === !w && !w) return; b.hidden = !w; if (!w) return;
+  const t = celLupy === 'mapa' ? '⟲ całe jezioro' : '⟲ cały rysunek'; if (b.textContent !== t) b.textContent = t; const d = ((bok() ? 0 : wysZaj) + 10) + 'px'; if (b.style.bottom !== d) b.style.bottom = d; }
+$('lupa-zero').onclick = () => { if (celLupy === 'mapa') { if (miejsce) pokazMiejsce(null); else Object.assign(MZc, MZ0); } else { LUPA.z = 1; LUPA.cx = LUPA.cy = 0.5; } brudne = true; };
+{ const pal = new Map(); let rozst = 0, sr = null, moj = false, ruszyl = false, t0 = 0, p0 = null, ostTap = null, dwa = false;
+  const xy = e => { const b = plotno.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }, para = () => { const p = [...pal.values()]; return {d: Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]), s: [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2]}; };
+  scena.addEventListener('pointerdown', e => { if (!celLupy || (e.pointerType === 'mouse' && e.button) || e.target.closest('button,#swob,#dane,#gest')) return; const p = xy(e); pal.set(e.pointerId, p);
+    if (pal.size === 1) { moj = powiekszony(); ruszyl = false; dwa = false; t0 = performance.now(); p0 = p; if (moj) { try { scena.setPointerCapture(e.pointerId); } catch (er) {} } }
+    else if (pal.size === 2) { moj = true; ruszyl = true; dwa = true; gestAnuluj(); const q = para(); rozst = q.d; sr = q.s; } });
+  scena.addEventListener('pointermove', e => { const st = pal.get(e.pointerId); if (!st) return; const p = xy(e); pal.set(e.pointerId, p);
+    if (pal.size >= 2) { const q = para(); if (rozst > 0) powieksz(q.s[0], q.s[1], q.d / rozst, false); przesun(q.s[0] - sr[0], q.s[1] - sr[1]); rozst = q.d; sr = q.s; }
+    else if (moj) { if (!ruszyl && Math.hypot(p[0] - p0[0], p[1] - p0[1]) > 8) ruszyl = true; if (ruszyl) przesun(p[0] - st[0], p[1] - st[1]); } });
+  const kon = e => { if (!pal.has(e.pointerId)) return; const p = pal.get(e.pointerId); pal.delete(e.pointerId); if (pal.size) { rozst = 0; return; }
+    const n = performance.now(), byl = moj; moj = false; if (e.type === 'pointercancel' || ruszyl || dwa || n - t0 > 450 || !celLupy) return;
+    if (ostTap && n - ostTap.t < 380 && Math.hypot(p[0] - ostTap.p[0], p[1] - ostTap.p[1]) < 34) { ostTap = null; const duzo = celLupy === 'przek' ? LUPA.z > 1.9 : MZc.z > 1.9;      // podwójne dotknięcie: powiększ w tym miejscu albo wróć do całości
+      if (duzo) $('lupa-zero').onclick(); else powieksz(p[0], p[1], 2.2, true); return; }
+    ostTap = {t: n, p}; if (byl && celLupy === 'mapa') pomiar2(p[0], p[1]); };      // krótkie dotknięcie powiększonej mapy nadal mierzy głębokość (przy 1× robi to zwykła obsługa gestów)
+  scena.addEventListener('pointerup', kon); scena.addEventListener('pointercancel', kon);
+  scena.addEventListener('wheel', e => { if (!celLupy || e.target.closest('#swob,#dane')) return; e.preventDefault(); const p = xy(e); powieksz(p[0], p[1], Math.exp(-ogr(e.deltaY, -240, 240) * 0.0022), false); }, {passive: false}); }
+
+// ---------- E2/3 LOT NAD JEZIOREM (rozdział 6, widok 3D): od przystani przez wyspy i przesmyk do północnego krańca i z powrotem do widoku całości ----------
+// Trasa jak w starym locie strony (strona/index.html, LOT), ale kamera idzie krzywą gładką przez punkty, a poziom wody zostaje taki, jaki ustawił suwak.
+// Punkt: [sekunda, E, N (PL-1992), kierunek kamery th, pochylenie ph, odległość r, podpis]. Dotknięcie modelu przerywa lot. Przy ograniczonym ruchu: statyczne kadry co 3,5 s.
+// Czasy odcinków są proporcjonalne do drogi (długie odcinki: dolot do przystani, północ jeziora, powrót), żeby kamera nigdzie nie gnała; całość ok. 32–35 s.
+const LOT_T = [[6.5, 408346, 713258, 0.55, 1.08, 3.3, 'przystań ekajaki.pl'], [9.7, 409050, 713400, -0.35, 1.12, 3.9, 'południowa część jeziora · wyspy'], [12.9, 409367, 714082, 0.3, 1.14, 3.2, 'Wyspa z kutrem (nr 3)'],
+  [16.2, 409574, 715079, 0.1, 1.1, 2.8, 'przesmyk pod mostem'], [19.7, 409908, 716308, -0.3, 1.12, 3.6, 'najgłębsze miejsce · ' + GLM + ' m'], [25.5, 410030, 718900, 0.4, 1.08, 3.6, 'północny kraniec · odpływ Łupawy']], LOT_KON = 32, LOT_KADR = 3.5, LOT_P = ['x', 'z', 'th', 'ph', 'r'];
+let lotN = null, lotChce = false;
+function lotStan() { const b = $('st-lot'); if (b) b.textContent = lotN ? '■ Zatrzymaj lot' : '✈ Lot nad jeziorem'; swob.classList.toggle('lot', !!lotN); if (!lotN) $('lot-nap').hidden = true; }
+function lotStop(doKonca) { if (!lotN) return; lotN = null; lotStan(); if (doKonca && S3) { S3.O.ruszona = false; odsw3(8000); } }
+function lotStart() { if (lotN) { lotStop(); return; } if (s3 === 'brak') { chip('Lot wymaga modelu 3D – zostaje widok z góry', 3200); return; }
+  if (widok6 !== '3d' || !S3) { lotChce = true; widok6 = '3d'; if (!S3) laduj3D(); widokStan(); if (!S3) return; }
+  lotChce = false; miejsce = null; pom2 = null; lot3 = null; anim3 = null; $('znacznik').hidden = true; mzNa(null); tonieStan(); poziom3(Math.min(poz3, GL_MAX), true); spuscStan();
+  const O = S3.O, d = dom6(), q = S3.kadr(d.th, d.ph), P = LOT_T.map(w => { const a = naModelXZ(naPx(w[1], w[2])); return {t: w[0], x: a[0], z: a[1], th: w[3], ph: w[4], r: w[5], n: w[6]}; });
+  O.th = P[0].th + ((((O.th - P[0].th) % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI) - Math.PI);      // kąt startu sprowadzony do najbliższego obrotu – kamera nie odwija wcześniejszych okrążeń
+  P.unshift({t: 0, x: O.cel.x, z: O.cel.z, th: O.th, ph: O.ph, r: O.r}); P.push({t: LOT_KON, x: q.x, z: q.z, th: d.th, ph: d.ph, r: q.r * d.zb});
+  // dolot do przystani i powrót zależą od tego, skąd kamera startuje i jak szeroki jest kadr całości: te dwa odcinki dostają czas z drogi (średnio najwyżej 0,7 km/s)
+  { const dr = (a, b) => Math.hypot(b.x - a.x, b.z - a.z), n = P.length - 1, prz = Math.max(0, dr(P[0], P[1]) / 0.7 - P[1].t); for (let i = 1; i < n; i++) P[i].t += prz; P[n].t = P[n - 1].t + Math.max(6.5, dr(P[n - 1], P[n]) / 0.7); }
+  // nachylenia w punktach: średnia z sąsiednich odcinków (z uwzględnieniem ich czasu), na końcach zero – łagodny start i koniec bez osobnego hamowania
+  P.forEach((p, i) => { p.m = {}; LOT_P.forEach(k => { p.m[k] = i === 0 || i === P.length - 1 ? 0 : ((P[i + 1][k] - p[k]) / (P[i + 1].t - p.t) + (p[k] - P[i - 1][k]) / (p.t - P[i - 1].t)) / 2; }); });
+  O.ruszona = true; lotN = {t0: performance.now(), P, kon: P[P.length - 1].t}; lotStan(); t3 = 0; odsw3(1000); if (!kl3) kl3 = requestAnimationFrame(petla3); }
+function lotKlatka(t) { const P = lotN.P, O = S3.O, s = Math.max(0, (t - lotN.t0) / 1000); let nap = '';
+  if (spokojnie) { if (s >= LOT_KADR * (P.length - 1)) { lotStop(true); return; } const p = P[Math.min(P.length - 1, 1 + Math.floor(s / LOT_KADR))]; O.cel.x = p.x; O.cel.z = p.z; O.th = p.th; O.ph = p.ph; O.r = p.r; nap = p.n || ''; }
+  else { if (s >= lotN.kon) { lotStop(true); return; } let i = 0; while (i < P.length - 2 && s > P[i + 1].t) i++; const b = P[i], c = P[i + 1], dt = c.t - b.t, u = ogr((s - b.t) / dt, 0, 1), u2 = u * u, u3 = u2 * u;
+    const h = k => (2 * u3 - 3 * u2 + 1) * b[k] + (u3 - 2 * u2 + u) * dt * b.m[k] + (3 * u2 - 2 * u3) * c[k] + (u3 - u2) * dt * c.m[k];      // krzywa Hermite’a przez punkty trasy
+    O.cel.x = h('x'); O.cel.z = h('z'); O.th = h('th'); O.ph = ogr(h('ph'), 0.3, 1.3); O.r = ogr(h('r'), 1.8, 26); const m = P.find(p => p.n && Math.abs(p.t - s) < 1.6); nap = m ? m.n : ''; }
+  const el = $('lot-nap'); if (el.textContent !== nap) el.textContent = nap; if (el.hidden === !!nap) el.hidden = !nap; }
 
 // ---------- START ----------
 addEventListener('resize', rozmiar); if (window.ResizeObserver) new ResizeObserver(rozmiar).observe(ekran);
@@ -1026,9 +1159,11 @@ if (DZW.jest) { const b = document.createElement('button'); b.type = 'button'; b
   const ust = () => { const p = document.getElementById('pomoc'); if (!p) return; b.style.top = p.style.top; b.style.left = (parseFloat(p.style.left) - 38) + 'px'; };
   ust(); try { new ResizeObserver(ust).observe(ark); } catch (e) {} addEventListener('resize', ust); setTimeout(ust, 300);
   b.addEventListener('pointerdown', e => e.stopPropagation()); b.addEventListener('click', e => { e.stopPropagation(); const w = DZW.przelacz(); b.setAttribute('aria-pressed', w ? 'true' : 'false'); chip(w ? '♪ muzyka włączona' : 'muzyka wyłączona'); }); }
-window.GLEBINY = {DZW, ROZDZ, HK, stan: () => ({rozdz, krok, tKroku, ms: ROZDZ[rozdz].kroki[krok].ms, gra, pokaz, podn, trescBok, bok: bok(), wysZaj, obejrzane: Object.assign({}, pam.ob), mapa: MAPA.ok, rysMs: Math.round(rysMs * 10) / 10, adres: location.hash, obj: objTekst, przekroj: PRZEK, pom: pomTekst, miejsce: miejsce ? miejsce.n : null}),
-  s3: () => ({stan: s3, widok: widok6, plaski: plaski(), poz: poz3, klatki: klatki3, petla: !!kl3, th: S3 ? S3.O.th : null, ph: S3 ? S3.O.ph : null, r: S3 ? S3.O.r : null, cel: S3 ? [S3.O.cel.x, S3.O.cel.z] : null, znacznik: $('znacznik').hidden ? null : $('znacznik').textContent, najWid: !$('zn-naj').hidden}),
-  idz: (r, k) => idz(r, k, 0), poziom3, przyspiesz: u => { tKroku = u * ROZDZ[rozdz].kroki[krok].ms; brudne = true; }};
+window.GLEBINY = {DZW, ROZDZ, HK, stan: () => ({rozdz, krok, tKroku, ms: ROZDZ[rozdz].kroki[krok].ms, gra, pokaz, podn, trescBok, bok: bok(), wysZaj, obejrzane: Object.assign({}, pam.ob), mapa: MAPA.ok, rysMs: Math.round(rysMs * 10) / 10, adres: location.hash, obj: objTekst, przekroj: PRZEK, pom: pomTekst, miejsce: miejsce ? miejsce.n : null, lat: latR, lupa: Object.assign({}, LUPA), mz: Object.assign({}, MZ), mzCel: Object.assign({}, MZc), cel: celLupy, etGl: MAPA.etGl, pole: pole()}),
+  s3: () => ({stan: s3, widok: widok6, plaski: plaski(), poz: poz3, klatki: klatki3, petla: !!kl3, th: S3 ? S3.O.th : null, ph: S3 ? S3.O.ph : null, r: S3 ? S3.O.r : null, cel: S3 ? [S3.O.cel.x, S3.O.cel.z] : null, znacznik: $('znacznik').hidden ? null : $('znacznik').textContent, najWid: !$('zn-naj').hidden, lot: !!lotN, lotNap: $('lot-nap').hidden ? '' : $('lot-nap').textContent, ruszona: S3 ? !!S3.O.ruszona : null}),
+  idz: (r, k) => idz(r, k, 0), poziom3, lotStart, latUstaw,
+  lotTor: () => { if (!lotN || spokojnie) return null; const O = S3.O, W = []; for (let s = 0; s < lotN.kon - 0.05; s += 0.1) { lotKlatka(lotN.t0 + s * 1000); W.push([O.cel.x, O.cel.z, O.th, O.ph, O.r]); } lotKlatka(performance.now()); return W; },      /* tor lotu co 0,1 s – do testu płynności */
+  przyspiesz: u => { tKroku = u * ROZDZ[rozdz].kroki[krok].ms; brudne = true; }};
 })();
 </script>
 </body>

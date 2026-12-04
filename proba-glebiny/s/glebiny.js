@@ -108,7 +108,7 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
     // jak wysoczyzna wokół jeziora). Włączane przez K.okolica; chowane przy cięciu, pod dnem i w prologu lodowym (okolicaStan niżej).
     let okol = null; const OKOL_LAS = [];
     if (K.okolica) { const BXo = MD.szer_m / 2000, BZo = MD.wys_m / 2000, M = 6, kr = 0.08, nxw = MD.w / 2, nzw = MD.h / 2;
-      const los = (a, b) => { let h = (Math.imul(a, 374761393) + Math.imul(b, 668265263)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+      const los = (a, b) => { let h = (Math.imul(a, 0x165667b1) + Math.imul(b, 0x27d4eb2f)) | 0; h = Math.imul(h ^ (h >>> 13), 0x4bf19a21); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
       const szum = (x, z) => { const xi = Math.floor(x), zi = Math.floor(z), fx = x - xi, fz = z - zi, u = fx * fx * (3 - 2 * fx), v = fz * fz * (3 - 2 * fz);
         return (los(xi, zi) * (1 - u) + los(xi + 1, zi) * u) * (1 - v) + (los(xi, zi + 1) * (1 - u) + los(xi + 1, zi + 1) * u) * v; };
       const fbm = (x, z) => 0.55 * szum(x, z) + 0.28 * szum(x * 2.1 + 5.3, z * 2.1 + 1.7) + 0.17 * szum(x * 4.3 + 9.1, z * 4.3 + 3.3);

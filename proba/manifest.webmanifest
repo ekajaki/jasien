@@ -1,0 +1,31 @@
+{
+ "name": "Jezioro Jasień – rejs, głębiny, wyspy",
+ "short_name": "Jasień",
+ "description": "Interaktywna mapa Jeziora Jasień: rejs kajakiem obok ośmiu wysp, model dna w 3D, maszyna czasu od zlodowacenia do dziś i przekrój geologiczny rynny. Przygotowane przez ekajaki.pl z Łupawska.",
+ "lang": "pl",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#f3f6f4",
+ "theme_color": "#2f6fa8",
+ "icons": [
+  {
+   "src": "ikony/ikona-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "ikony/ikona-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "ikony/ikona-maska-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

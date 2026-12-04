@@ -895,7 +895,10 @@ addEventListener('resize', rozmiar); if (window.ResizeObserver) new ResizeObserv
 document.addEventListener('visibilitychange', () => { tOst = 0; if (document.hidden) pauzuj(true); });
 mapaLaduj().then(() => { miniatury(); brudne = true; if (samWl) poziom3(poz3, true); }).catch(() => {});
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { zdSzer = 0; miara(); miniatury(); brudne = true; });
-{ const a = zAdresu(), z = pam.r != null && ROZDZ[pam.r] ? [pam.r, ogr(pam.k || 0, 0, ROZDZ[pam.r].kroki.length - 1)] : [0, 0], [r, k] = a || z; rozmiar(); ustaw(r, k, {koniec: !!(a || pam.r != null) && !(r === 0 && k === 0)}); rozmiar(); raf = requestAnimationFrame(klatka); }
+// Andrzej 04.12.2026: "czemu jak uruchamiam ciągle jestem na ostatniej oglądanej pozycji i nie cofa mnie do startu?" – każde uruchomienie
+// zaczyna od planszy 1. Wyjątek: świeże wejście z odnośnika z adresem planszy (kod QR, link); odświeżenie i powrót do karty zaczynają od startu.
+{ let nowe = true; try { const n = performance.getEntriesByType('navigation')[0]; nowe = !n || n.type === 'navigate'; } catch (e) {}
+  const a = nowe ? zAdresu() : null, [r, k] = a || [0, 0]; rozmiar(); ustaw(r, k, {koniec: !!a && !(r === 0 && k === 0)}); rozmiar(); raf = requestAnimationFrame(klatka); }
 // do testów
 window.GLEBINY = {ROZDZ, HK, stan: () => ({rozdz, krok, tKroku, ms: ROZDZ[rozdz].kroki[krok].ms, gra, pokaz, podn, trescBok, bok: bok(), wysZaj, obejrzane: Object.assign({}, pam.ob), mapa: MAPA.ok, rysMs: Math.round(rysMs * 10) / 10, adres: location.hash, obj: objTekst, przekroj: PRZEK, pom: pomTekst, miejsce: miejsce ? miejsce.n : null}),
   s3: () => ({stan: s3, widok: widok6, plaski: plaski(), poz: poz3, klatki: klatki3, petla: !!kl3, th: S3 ? S3.O.th : null, ph: S3 ? S3.O.ph : null, r: S3 ? S3.O.r : null, cel: S3 ? [S3.O.cel.x, S3.O.cel.z] : null, znacznik: $('znacznik').hidden ? null : $('znacznik').textContent, najWid: !$('zn-naj').hidden}),

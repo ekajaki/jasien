@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="pl">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script>window.JASIEN_GLEBINY_ADRES='glebiny/'</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jezioro Jasień – rejs kajakiem, głębiny i 13 000 lat historii</title>
+<title>Jezioro Jasień – rejs kajakiem, głębiny i 15 000 lat historii</title>
 <link rel="preload" href="img/podklad.1088.3eec9f75f8.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="preload" href="dane/jasien.12f5f53826.json" as="fetch" crossorigin>
 <link rel="preload" href="vendor/leaflet.576bf4234c.js" as="script">
-<link rel="preload" href="dane/czas.cc346fe358.json" as="fetch" crossorigin>
-<link rel="preload" href="dane/teksty_epok.f84e89b5e2.json" as="fetch" crossorigin>
+<link rel="preload" href="dane/czas.96bc3f262e.json" as="fetch" crossorigin>
+<link rel="preload" href="dane/teksty_epok.b7b7c3617c.json" as="fetch" crossorigin>
 <meta name="description" content="Interaktywna mapa Jeziora Jasień: rejs kajakiem obok ośmiu wysp, model dna w 3D, maszyna czasu od zlodowacenia do dziś i przekrój geologiczny rynny. Przygotowane przez ekajaki.pl z Łupawska.">
 <link rel="canonical" href="https://jasien.lupawsko.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6fa8'/%3E%3Cpath d='M8 40c6-5 10-5 16 0s10 5 16 0 10-5 16 0' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M14 30h36l-6 5H20z' fill='%23c8501e'/%3E%3C/svg%3E">
@@ -23,12 +23,12 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:site_name" content="ekajaki.pl">
-<meta property="og:title" content="Jezioro Jasień – rejs kajakiem, głębiny i 13 000 lat historii">
+<meta property="og:title" content="Jezioro Jasień – rejs kajakiem, głębiny i 15 000 lat historii">
 <meta property="og:description" content="Interaktywna mapa Jeziora Jasień: rejs kajakiem obok ośmiu wysp, model dna w 3D, maszyna czasu od zlodowacenia do dziś i przekrój geologiczny rynny. Przygotowane przez ekajaki.pl z Łupawska.">
 <meta property="og:url" content="https://jasien.lupawsko.com/">
 <meta property="og:image" content="https://jasien.lupawsko.com/img/dron/otwarcie.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="jasien-wydanie" content="b818afb4f7">
+<meta name="jasien-wydanie" content="fd34d30bf2">
 <style>
 @font-face{font-family:"Alegreya";font-style:normal;font-weight:500 700;font-display:swap;src:url(kroje/alegreya.764b417130.woff2) format("woff2")}
 @font-face{font-family:"Alegreya";font-style:italic;font-weight:500;font-display:swap;src:url(kroje/alegreya-kursywa.0d549916d0.woff2) format("woff2")}
@@ -39,8 +39,8 @@
 /* A1: rozmyty podgląd jeziora widać od pierwszej klatki – zanim wczyta się Leaflet i dane; gdy mapa powstaje (klasa leaflet-container), ten sam podgląd kładzie już ona, dokładnie w miejscu podkładu */
 #mapa:not(.leaflet-container){background:var(--woda-jasna) url(data:image/webp;base64,UklGRpACAABXRUJQVlA4IIQCAAAwEgCdASpAAH0APwFyr1CrJyQiqxi7yWAgCWNg61uTuin1gT2FA4hZwiTPJEeMjXYhNla/aYGKAKUQsczvWWYnGTVUoqRm0j44aq37X9rSj7GI7oPS3YrhVwTocyDCgpgF+JOkjyjyr6P1LGmtJtj1qFJRmYKQTirk4Ft+uuV+IHqH5/Jy5EMsu/ulzjP+giVHelaV8202Ox1AAP7vzEjpp2NYs1m/mDiQ3sD4ik450L0a56DUmZnQCsA11D4xVUGHLW3s8f+whmyXiBA+eAAOu72JrKAnrJTJz77sXUJa4vku1w771FlmeHCi5tTDBvqBvfpI8+shfEGj4+QcfnKYoONzzEl+rgk+QutxYfQSt7FFreOkd3SbapRtyt07ITVTsL+TrbaJPd2FUigRSK5np9jhXHDB6XSmopLX4UxhVtM7JrIyCFPAra1eQd65RYW2ZYLoTOcthEt/uU64PgW7jOfuOXMp30ey/a1cHdDxiq0dXmcIKLlNw6V6M4fEIe+avJbk14dgL4pphi7rfCnhnRi/OiOsMDZdf8EY6T5NKtYWU2+APNrCj9sg0FrlAFtNbjXWDg1kMwV/GPlVJge1f7XzWmGTaNFp/1/3NVg3OjXkOLK1PB+LzK8eeYQbbV+4JzGow3OVqinRZnicGPpsccneUtCaFLncBTCneQ0AsZqOdHVWdM0cEhKrYMuA0YvKSilm3Cqw2dSzFjuv+s1wjloZY0x7wgYaF8s14mFEr2fyr0O5vU77tFMjbxDtsrDZoP4r5tj3VEPcajV88r6POe9tU3zN65ZH9UQ/9JmPtge51L8JGz0jDbrPw19l89aAiEOzjGVXhrC7GYg5uz1twz8AAA==) center/contain no-repeat}
 </style>
-<script>(function(){var Z={"img/dron/g-1.jpg":["2a9b82b72c",[480,800,1280],[8676,22540,54922]],"img/dron/g-10.jpg":["b0c6317f23",[480,800,1280],[4930,10122,20204]],"img/dron/g-11.jpg":["41086ec03c",[480,800,1280],[5456,11012,21930]],"img/dron/g-12.jpg":["642782191e",[480,800,1280],[8850,19852,40222]],"img/dron/g-13.jpg":["43e9b28faa",[480,800,1280],[12366,31662,72862]],"img/dron/g-14.jpg":["3b9271a491",[480,800,1280],[5522,11650,23878]],"img/dron/g-15.jpg":["963f3d80a6",[480,800,1280],[23148,69962,183678]],"img/dron/g-16.jpg":["4f137cbb6a",[480,800,960],[18892,37486,48608]],"img/dron/g-17.jpg":["ccbb0295b2",[480,800,1280],[8210,17980,39848]],"img/dron/g-18.jpg":["15c13390b8",[480,800,1280],[13734,31626,69194]],"img/dron/g-2.jpg":["1b7672864f",[480,800,960],[19082,47926,64936]],"img/dron/g-3.jpg":["9d2e4f10f1",[480,800,1280],[12494,33908,83454]],"img/dron/g-4.jpg":["c49f1c265a",[480,800,1280],[6860,16596,38666]],"img/dron/g-5.jpg":["e64bddb37c",[480,800,1280],[6348,12942,24840]],"img/dron/g-6.jpg":["073a34fe95",[480,800,1280],[7104,14602,28716]],"img/dron/g-7.jpg":["b003b5c09a",[480,800,1280],[7312,15320,30252]],"img/dron/g-8.jpg":["a8a3011e77",[480,800,1280],[19944,47288,104996]],"img/dron/g-9.jpg":["e94df603dc",[480,800,1280],[15438,32936,63262]],"img/dron/otwarcie.jpg":["a9ebe436ac",[480,800,1280],[5848,12962,27700]],"img/dron/r-bunkier.jpg":["b9a2f1f231",[480,800,1280],[7442,16436,35738]],"img/dron/r-mielizna.jpg":["2438c48c54",[480,800,1280],[10658,43310,129354]],"img/dron/r-mielizna2.jpg":["7d8804528f",[480,800,1280],[19120,43422,92942]],"img/dron/r-most.jpg":["32bd92a6cc",[480,800,1280],[16420,39248,89576]],"img/dron/r-most2.jpg":["6bf741d250",[480,800,1280],[22488,66092,171218]],"img/dron/r-pierwsza-kajak.jpg":["9929964544",[480,800,1280],[11828,29412,67584]],"img/dron/r-pn-wyspy.jpg":["449bd334db",[480,800,1280],[9660,24508,63938]],"img/dron/r-polnoc.jpg":["bf4eda3c79",[480,800,1280],[6604,16488,36086]],"img/dron/r-smazalnia.jpg":["1b6e848c57",[480,800,1280],[18686,49446,122790]],"img/dron/r-start.jpg":["751d2687b8",[480,800,1280],[14490,35380,80012]],"img/dron/r-ujscie.jpg":["a55a4ff1cf",[480,800,1280],[18366,45628,107078]],"img/dron/r-ujscie2.jpg":["0128c70ad2",[480,800,1280],[12710,35866,91268]],"img/dron/r-widok.jpg":["e4e99576e2",[480,800,1280],[6584,16460,41596]],"img/dron/w1-1.jpg":["bbf2bcf0e5",[480,800,1280],[14346,35792,85528]],"img/dron/w1-2.jpg":["16e93948f6",[480,800,1280],[8894,25046,67238]],"img/dron/w2-1.jpg":["ce5dbd521b",[480,800,1280],[14732,39178,97842]],"img/dron/w2-2.jpg":["5164098ee9",[480,800,1280],[8696,24874,72376]],"img/dron/w3-1.jpg":["682959ba31",[480,800,1280],[14438,37124,86876]],"img/dron/w3-2.jpg":["d93ccb81bb",[480,800,1280],[9450,22706,49770]],"img/dron/w3-3.jpg":["586f4ab7c8",[480,800,1280],[44692,120078,278502]],"img/dron/w4-1.jpg":["56787d4ebe",[480,800,1280],[14314,35500,82752]],"img/dron/w4-2.jpg":["a21ccb6957",[480,800,1280],[12136,31782,77594]],"img/dron/w4-3.jpg":["e4c69c2d1e",[480,800,1280],[8800,21426,47664]],"img/dron/w5-1.jpg":["1eda81c030",[480,800,1280],[11016,30294,72142]],"img/dron/w5-2.jpg":["161dfb10cb",[480,800,1280],[5756,13440,29190]],"img/dron/w6-1.jpg":["8cee836020",[480,800,1280],[11336,31476,74882]],"img/dron/w6-2.jpg":["5593a226cf",[480,800,1280],[5286,15656,39662]],"img/dron/w7-1.jpg":["4a24c703f5",[480,800,1280],[15810,36782,79008]],"img/dron/w7-2.jpg":["5336968006",[480,800,1280],[17512,47444,112432]],"img/dron/w7-3.jpg":["0aad5672d3",[480,800,1280],[8270,19112,40702]],"img/dron/w8-1.jpg":["32c4107a97",[480,800,1280],[15480,44038,108438]],"img/dron/w8-2.jpg":["972b2d792f",[480,800,1280],[3638,12216,44622]],"img/czas/bunkier.jpg":["ed54e2523d",[480,800,1280],[10624,24820,55772]],"img/czas/przystan.jpg":["c69796fdcf",[480,800,1280],[7316,13628,24532]],"img/czas/widok.jpg":["54ba547a5a",[480,800,1280],[8480,20080,48928]],"img/czas/wyspa3.jpg":["a448a59b5d",[480,800,1280],[15096,27836,49774]]},J={"img/model.png":"img/model.fe9f8e27ee.webp","img/las.png":"img/las.34bf282728.webp","img/epoki.png":"img/epoki.1f2ec48694.webp","img/teren.jpg":"img/teren.f4c6dc227e.webp"};window.JASIEN_OBRAZ=function(s,szer){if(J[s])return J[s];var z=Z[s];if(!z)return s;var w=z[1],k=w.length-1,trzeba=(szer?Math.min(szer,window.innerWidth||szer):1e9)*Math.min(window.devicePixelRatio||1,2);for(var i=0;i<w.length;i++)if(w[i]>=trzeba*0.9){k=i;break}return s.replace(/\.[a-z]+$/i,"."+w[k]+"."+z[0]+".webp")};window.JASIEN_PODKLAD={"lq":"data:image/webp;base64,UklGRpACAABXRUJQVlA4IIQCAAAwEgCdASpAAH0APwFyr1CrJyQiqxi7yWAgCWNg61uTuin1gT2FA4hZwiTPJEeMjXYhNla/aYGKAKUQsczvWWYnGTVUoqRm0j44aq37X9rSj7GI7oPS3YrhVwTocyDCgpgF+JOkjyjyr6P1LGmtJtj1qFJRmYKQTirk4Ft+uuV+IHqH5/Jy5EMsu/ulzjP+giVHelaV8202Ox1AAP7vzEjpp2NYs1m/mDiQ3sD4ik450L0a56DUmZnQCsA11D4xVUGHLW3s8f+whmyXiBA+eAAOu72JrKAnrJTJz77sXUJa4vku1w771FlmeHCi5tTDBvqBvfpI8+shfEGj4+QcfnKYoONzzEl+rgk+QutxYfQSt7FFreOkd3SbapRtyt07ITVTsL+TrbaJPd2FUigRSK5np9jhXHDB6XSmopLX4UxhVtM7JrIyCFPAra1eQd65RYW2ZYLoTOcthEt/uU64PgW7jOfuOXMp30ey/a1cHdDxiq0dXmcIKLlNw6V6M4fEIe+avJbk14dgL4pphi7rfCnhnRi/OiOsMDZdf8EY6T5NKtYWU2+APNrCj9sg0FrlAFtNbjXWDg1kMwV/GPlVJge1f7XzWmGTaNFp/1/3NVg3OjXkOLK1PB+LzK8eeYQbbV+4JzGow3OVqinRZnicGPpsccneUtCaFLncBTCneQ0AsZqOdHVWdM0cEhKrYMuA0YvKSilm3Cqw2dSzFjuv+s1wjloZY0x7wgYaF8s14mFEr2fyr0O5vU77tFMjbxDtsrDZoP4r5tj3VEPcajV88r6POe9tU3zN65ZH9UQ/9JmPtge51L8JGz0jDbrPw19l89aAiEOzjGVXhrC7GYg5uz1twz8AAA==","maly":"img/podklad.1088.3eec9f75f8.webp","malySzer":1088,"duzy":"img/podklad.2176.b6ff7e91c3.webp"};window.JASIEN_INTRO={"plakat":"intro/plakat.ea3942d783.webp","plakatZapas":"intro/plakat.682167026c.jpg","lq":"data:image/webp;base64,UklGRmQBAABXRUJQVlA4IFgBAABwCgCdASowAFUAPu1qrFEppaSipzQNsTAdiWMAxNg194Rk4Vh8THWPVrj/dkCOO5ChmtU2ad3dggZBRC9VW1CK3+mRPKqxAreiouXGIxCS87h8MCk/+7DW+i9wAACI5xtICyJk0D0LH/JL1J+VhPfh3c3sTAFxfeV7d5ryUlPChxbcu2TUs2+TPZUUgiSLS/wWkuRUzvfCJxUt9lMY0JMh8332SdJ55nx/1YfXKrfHHuBr72Q1x/tEmocOyzQGzyvC18Idk9NuwGzVmfhj8GAbWoGvYOOc8WYLKlcI0B7kdrl5l8SY9PvRabeOD3htFQ8tZkD00IIrXoVgzTDFpVj2kBWlz4rbd08/JqpD1OrA9WGQwTAUWIKqZGa+byRktSdSPc4/9QCEH+doT5WzXOGT+19dg7oZjpx9Xq23X3qjOI9WisDUSuFkQPjtAiSJVRWdfxNDuAAAAA==","film":"intro/film.55dd864477.mp4","dron":["intro/dron-wyspy.9eb3feeaa8.webp","intro/dron-kuter.69f193d55f.webp"],"dzwiek":{"ptaki":"intro/ptaki.6c52f90653.mp3","woda":null,"drzewa":null},"plakatMaly":"intro/plakat.360.e783a18249.webp","skrypt":"intro.08ddc8ac8b.js"};window.JASIEN_ZASOBY={"wydanie":"b818afb4f7","glebiny":[["vendor/three.7a7802bf4f.js",148739],["drzewa.6126368862.js",9299],["glebiny.c70e26cead.js",31552],["img/model.fe9f8e27ee.webp",744498],["img/teren.f4c6dc227e.webp",386592],["img/las.34bf282728.webp",470254],["img/epoki.1f2ec48694.webp",10404],["img/blokdiagram.1100.fd92232da5.webp",62268],["img/blokdiagram.f04a048993.webp",205596],["img/podklad.2176.b6ff7e91c3.webp",447736]],"zdj":{"img/dron/g-1.jpg":["2a9b82b72c",[480,800,1280],[8676,22540,54922]],"img/dron/g-10.jpg":["b0c6317f23",[480,800,1280],[4930,10122,20204]],"img/dron/g-11.jpg":["41086ec03c",[480,800,1280],[5456,11012,21930]],"img/dron/g-12.jpg":["642782191e",[480,800,1280],[8850,19852,40222]],"img/dron/g-13.jpg":["43e9b28faa",[480,800,1280],[12366,31662,72862]],"img/dron/g-14.jpg":["3b9271a491",[480,800,1280],[5522,11650,23878]],"img/dron/g-15.jpg":["963f3d80a6",[480,800,1280],[23148,69962,183678]],"img/dron/g-16.jpg":["4f137cbb6a",[480,800,960],[18892,37486,48608]],"img/dron/g-17.jpg":["ccbb0295b2",[480,800,1280],[8210,17980,39848]],"img/dron/g-18.jpg":["15c13390b8",[480,800,1280],[13734,31626,69194]],"img/dron/g-2.jpg":["1b7672864f",[480,800,960],[19082,47926,64936]],"img/dron/g-3.jpg":["9d2e4f10f1",[480,800,1280],[12494,33908,83454]],"img/dron/g-4.jpg":["c49f1c265a",[480,800,1280],[6860,16596,38666]],"img/dron/g-5.jpg":["e64bddb37c",[480,800,1280],[6348,12942,24840]],"img/dron/g-6.jpg":["073a34fe95",[480,800,1280],[7104,14602,28716]],"img/dron/g-7.jpg":["b003b5c09a",[480,800,1280],[7312,15320,30252]],"img/dron/g-8.jpg":["a8a3011e77",[480,800,1280],[19944,47288,104996]],"img/dron/g-9.jpg":["e94df603dc",[480,800,1280],[15438,32936,63262]],"img/dron/otwarcie.jpg":["a9ebe436ac",[480,800,1280],[5848,12962,27700]],"img/dron/r-bunkier.jpg":["b9a2f1f231",[480,800,1280],[7442,16436,35738]],"img/dron/r-mielizna.jpg":["2438c48c54",[480,800,1280],[10658,43310,129354]],"img/dron/r-mielizna2.jpg":["7d8804528f",[480,800,1280],[19120,43422,92942]],"img/dron/r-most.jpg":["32bd92a6cc",[480,800,1280],[16420,39248,89576]],"img/dron/r-most2.jpg":["6bf741d250",[480,800,1280],[22488,66092,171218]],"img/dron/r-pierwsza-kajak.jpg":["9929964544",[480,800,1280],[11828,29412,67584]],"img/dron/r-pn-wyspy.jpg":["449bd334db",[480,800,1280],[9660,24508,63938]],"img/dron/r-polnoc.jpg":["bf4eda3c79",[480,800,1280],[6604,16488,36086]],"img/dron/r-smazalnia.jpg":["1b6e848c57",[480,800,1280],[18686,49446,122790]],"img/dron/r-start.jpg":["751d2687b8",[480,800,1280],[14490,35380,80012]],"img/dron/r-ujscie.jpg":["a55a4ff1cf",[480,800,1280],[18366,45628,107078]],"img/dron/r-ujscie2.jpg":["0128c70ad2",[480,800,1280],[12710,35866,91268]],"img/dron/r-widok.jpg":["e4e99576e2",[480,800,1280],[6584,16460,41596]],"img/dron/w1-1.jpg":["bbf2bcf0e5",[480,800,1280],[14346,35792,85528]],"img/dron/w1-2.jpg":["16e93948f6",[480,800,1280],[8894,25046,67238]],"img/dron/w2-1.jpg":["ce5dbd521b",[480,800,1280],[14732,39178,97842]],"img/dron/w2-2.jpg":["5164098ee9",[480,800,1280],[8696,24874,72376]],"img/dron/w3-1.jpg":["682959ba31",[480,800,1280],[14438,37124,86876]],"img/dron/w3-2.jpg":["d93ccb81bb",[480,800,1280],[9450,22706,49770]],"img/dron/w3-3.jpg":["586f4ab7c8",[480,800,1280],[44692,120078,278502]],"img/dron/w4-1.jpg":["56787d4ebe",[480,800,1280],[14314,35500,82752]],"img/dron/w4-2.jpg":["a21ccb6957",[480,800,1280],[12136,31782,77594]],"img/dron/w4-3.jpg":["e4c69c2d1e",[480,800,1280],[8800,21426,47664]],"img/dron/w5-1.jpg":["1eda81c030",[480,800,1280],[11016,30294,72142]],"img/dron/w5-2.jpg":["161dfb10cb",[480,800,1280],[5756,13440,29190]],"img/dron/w6-1.jpg":["8cee836020",[480,800,1280],[11336,31476,74882]],"img/dron/w6-2.jpg":["5593a226cf",[480,800,1280],[5286,15656,39662]],"img/dron/w7-1.jpg":["4a24c703f5",[480,800,1280],[15810,36782,79008]],"img/dron/w7-2.jpg":["5336968006",[480,800,1280],[17512,47444,112432]],"img/dron/w7-3.jpg":["0aad5672d3",[480,800,1280],[8270,19112,40702]],"img/dron/w8-1.jpg":["32c4107a97",[480,800,1280],[15480,44038,108438]],"img/dron/w8-2.jpg":["972b2d792f",[480,800,1280],[3638,12216,44622]],"img/czas/bunkier.jpg":["ed54e2523d",[480,800,1280],[10624,24820,55772]],"img/czas/przystan.jpg":["c69796fdcf",[480,800,1280],[7316,13628,24532]],"img/czas/widok.jpg":["54ba547a5a",[480,800,1280],[8480,20080,48928]],"img/czas/wyspa3.jpg":["a448a59b5d",[480,800,1280],[15096,27836,49774]]},"intro":[["intro/film.55dd864477.mp4",1172177],["intro/dron-wyspy.9eb3feeaa8.webp",81026],["intro/dron-kuter.69f193d55f.webp",89700],["intro/ptaki.6c52f90653.mp3",113678]]}})();</script>
-<script defer src="pwa.a081a2c630.js"></script>
+<script>(function(){var Z={"img/dron/g-1.jpg":["2a9b82b72c",[480,800,1280],[8676,22540,54922]],"img/dron/g-10.jpg":["b0c6317f23",[480,800,1280],[4930,10122,20204]],"img/dron/g-11.jpg":["41086ec03c",[480,800,1280],[5456,11012,21930]],"img/dron/g-12.jpg":["642782191e",[480,800,1280],[8850,19852,40222]],"img/dron/g-13.jpg":["43e9b28faa",[480,800,1280],[12366,31662,72862]],"img/dron/g-14.jpg":["3b9271a491",[480,800,1280],[5522,11650,23878]],"img/dron/g-15.jpg":["963f3d80a6",[480,800,1280],[23148,69962,183678]],"img/dron/g-16.jpg":["4f137cbb6a",[480,800,960],[18892,37486,48608]],"img/dron/g-17.jpg":["ccbb0295b2",[480,800,1280],[8210,17980,39848]],"img/dron/g-18.jpg":["15c13390b8",[480,800,1280],[13734,31626,69194]],"img/dron/g-2.jpg":["1b7672864f",[480,800,960],[19082,47926,64936]],"img/dron/g-3.jpg":["9d2e4f10f1",[480,800,1280],[12494,33908,83454]],"img/dron/g-4.jpg":["c49f1c265a",[480,800,1280],[6860,16596,38666]],"img/dron/g-5.jpg":["e64bddb37c",[480,800,1280],[6348,12942,24840]],"img/dron/g-6.jpg":["073a34fe95",[480,800,1280],[7104,14602,28716]],"img/dron/g-7.jpg":["b003b5c09a",[480,800,1280],[7312,15320,30252]],"img/dron/g-8.jpg":["a8a3011e77",[480,800,1280],[19944,47288,104996]],"img/dron/g-9.jpg":["e94df603dc",[480,800,1280],[15438,32936,63262]],"img/dron/otwarcie.jpg":["a9ebe436ac",[480,800,1280],[5848,12962,27700]],"img/dron/r-bunkier.jpg":["b9a2f1f231",[480,800,1280],[7442,16436,35738]],"img/dron/r-mielizna.jpg":["2438c48c54",[480,800,1280],[10658,43310,129354]],"img/dron/r-mielizna2.jpg":["7d8804528f",[480,800,1280],[19120,43422,92942]],"img/dron/r-most.jpg":["32bd92a6cc",[480,800,1280],[16420,39248,89576]],"img/dron/r-most2.jpg":["6bf741d250",[480,800,1280],[22488,66092,171218]],"img/dron/r-pierwsza-kajak.jpg":["9929964544",[480,800,1280],[11828,29412,67584]],"img/dron/r-pn-wyspy.jpg":["449bd334db",[480,800,1280],[9660,24508,63938]],"img/dron/r-polnoc.jpg":["bf4eda3c79",[480,800,1280],[6604,16488,36086]],"img/dron/r-smazalnia.jpg":["1b6e848c57",[480,800,1280],[18686,49446,122790]],"img/dron/r-start.jpg":["751d2687b8",[480,800,1280],[14490,35380,80012]],"img/dron/r-ujscie.jpg":["a55a4ff1cf",[480,800,1280],[18366,45628,107078]],"img/dron/r-ujscie2.jpg":["0128c70ad2",[480,800,1280],[12710,35866,91268]],"img/dron/r-widok.jpg":["e4e99576e2",[480,800,1280],[6584,16460,41596]],"img/dron/w1-1.jpg":["bbf2bcf0e5",[480,800,1280],[14346,35792,85528]],"img/dron/w1-2.jpg":["16e93948f6",[480,800,1280],[8894,25046,67238]],"img/dron/w2-1.jpg":["ce5dbd521b",[480,800,1280],[14732,39178,97842]],"img/dron/w2-2.jpg":["5164098ee9",[480,800,1280],[8696,24874,72376]],"img/dron/w3-1.jpg":["682959ba31",[480,800,1280],[14438,37124,86876]],"img/dron/w3-2.jpg":["d93ccb81bb",[480,800,1280],[9450,22706,49770]],"img/dron/w3-3.jpg":["586f4ab7c8",[480,800,1280],[44692,120078,278502]],"img/dron/w4-1.jpg":["56787d4ebe",[480,800,1280],[14314,35500,82752]],"img/dron/w4-2.jpg":["a21ccb6957",[480,800,1280],[12136,31782,77594]],"img/dron/w4-3.jpg":["e4c69c2d1e",[480,800,1280],[8800,21426,47664]],"img/dron/w5-1.jpg":["1eda81c030",[480,800,1280],[11016,30294,72142]],"img/dron/w5-2.jpg":["161dfb10cb",[480,800,1280],[5756,13440,29190]],"img/dron/w6-1.jpg":["8cee836020",[480,800,1280],[11336,31476,74882]],"img/dron/w6-2.jpg":["5593a226cf",[480,800,1280],[5286,15656,39662]],"img/dron/w7-1.jpg":["4a24c703f5",[480,800,1280],[15810,36782,79008]],"img/dron/w7-2.jpg":["5336968006",[480,800,1280],[17512,47444,112432]],"img/dron/w7-3.jpg":["0aad5672d3",[480,800,1280],[8270,19112,40702]],"img/dron/w8-1.jpg":["32c4107a97",[480,800,1280],[15480,44038,108438]],"img/dron/w8-2.jpg":["972b2d792f",[480,800,1280],[3638,12216,44622]],"img/czas/bunkier.jpg":["ed54e2523d",[480,800,1280],[10624,24820,55772]],"img/czas/przystan.jpg":["c69796fdcf",[480,800,1280],[7316,13628,24532]],"img/czas/widok.jpg":["54ba547a5a",[480,800,1280],[8480,20080,48928]],"img/czas/wyspa3.jpg":["a448a59b5d",[480,800,1280],[15096,27836,49774]]},J={"img/model.png":"img/model.fe9f8e27ee.webp","img/las.png":"img/las.34bf282728.webp","img/epoki.png":"img/epoki.1f2ec48694.webp","img/teren.jpg":"img/teren.f4c6dc227e.webp","img/model-maly.png":"img/model-maly.a647acbbb8.webp"};window.JASIEN_OBRAZ=function(s,szer){if(J[s])return J[s];var z=Z[s];if(!z)return s;var w=z[1],k=w.length-1,trzeba=(szer?Math.min(szer,window.innerWidth||szer):1e9)*Math.min(window.devicePixelRatio||1,2);for(var i=0;i<w.length;i++)if(w[i]>=trzeba*0.9){k=i;break}return s.replace(/\.[a-z]+$/i,"."+w[k]+"."+z[0]+".webp")};window.JASIEN_PODKLAD={"lq":"data:image/webp;base64,UklGRpACAABXRUJQVlA4IIQCAAAwEgCdASpAAH0APwFyr1CrJyQiqxi7yWAgCWNg61uTuin1gT2FA4hZwiTPJEeMjXYhNla/aYGKAKUQsczvWWYnGTVUoqRm0j44aq37X9rSj7GI7oPS3YrhVwTocyDCgpgF+JOkjyjyr6P1LGmtJtj1qFJRmYKQTirk4Ft+uuV+IHqH5/Jy5EMsu/ulzjP+giVHelaV8202Ox1AAP7vzEjpp2NYs1m/mDiQ3sD4ik450L0a56DUmZnQCsA11D4xVUGHLW3s8f+whmyXiBA+eAAOu72JrKAnrJTJz77sXUJa4vku1w771FlmeHCi5tTDBvqBvfpI8+shfEGj4+QcfnKYoONzzEl+rgk+QutxYfQSt7FFreOkd3SbapRtyt07ITVTsL+TrbaJPd2FUigRSK5np9jhXHDB6XSmopLX4UxhVtM7JrIyCFPAra1eQd65RYW2ZYLoTOcthEt/uU64PgW7jOfuOXMp30ey/a1cHdDxiq0dXmcIKLlNw6V6M4fEIe+avJbk14dgL4pphi7rfCnhnRi/OiOsMDZdf8EY6T5NKtYWU2+APNrCj9sg0FrlAFtNbjXWDg1kMwV/GPlVJge1f7XzWmGTaNFp/1/3NVg3OjXkOLK1PB+LzK8eeYQbbV+4JzGow3OVqinRZnicGPpsccneUtCaFLncBTCneQ0AsZqOdHVWdM0cEhKrYMuA0YvKSilm3Cqw2dSzFjuv+s1wjloZY0x7wgYaF8s14mFEr2fyr0O5vU77tFMjbxDtsrDZoP4r5tj3VEPcajV88r6POe9tU3zN65ZH9UQ/9JmPtge51L8JGz0jDbrPw19l89aAiEOzjGVXhrC7GYg5uz1twz8AAA==","maly":"img/podklad.1088.3eec9f75f8.webp","malySzer":1088,"duzy":"img/podklad.2176.b6ff7e91c3.webp"};window.JASIEN_INTRO={"plakat":"intro/plakat.ea3942d783.webp","plakatZapas":"intro/plakat.682167026c.jpg","lq":"data:image/webp;base64,UklGRmQBAABXRUJQVlA4IFgBAABwCgCdASowAFUAPu1qrFEppaSipzQNsTAdiWMAxNg194Rk4Vh8THWPVrj/dkCOO5ChmtU2ad3dggZBRC9VW1CK3+mRPKqxAreiouXGIxCS87h8MCk/+7DW+i9wAACI5xtICyJk0D0LH/JL1J+VhPfh3c3sTAFxfeV7d5ryUlPChxbcu2TUs2+TPZUUgiSLS/wWkuRUzvfCJxUt9lMY0JMh8332SdJ55nx/1YfXKrfHHuBr72Q1x/tEmocOyzQGzyvC18Idk9NuwGzVmfhj8GAbWoGvYOOc8WYLKlcI0B7kdrl5l8SY9PvRabeOD3htFQ8tZkD00IIrXoVgzTDFpVj2kBWlz4rbd08/JqpD1OrA9WGQwTAUWIKqZGa+byRktSdSPc4/9QCEH+doT5WzXOGT+19dg7oZjpx9Xq23X3qjOI9WisDUSuFkQPjtAiSJVRWdfxNDuAAAAA==","film":"intro/film.55dd864477.mp4","dron":["intro/dron-wyspy.9eb3feeaa8.webp","intro/dron-kuter.69f193d55f.webp"],"dzwiek":{"ptaki":"intro/ptaki.6c52f90653.mp3","woda":null,"drzewa":null},"plakatMaly":"intro/plakat.360.e783a18249.webp","skrypt":"intro.ccfe755fd6.js"};window.JASIEN_ZASOBY={"wydanie":"fd34d30bf2","glebiny":[["vendor/three.7a7802bf4f.js",148739],["drzewa.6126368862.js",9299],["glebiny.34b448cb76.js",35308],["img/model-maly.a647acbbb8.webp",243666],["img/model.fe9f8e27ee.webp",744498],["img/teren.f4c6dc227e.webp",386592],["img/las.34bf282728.webp",470254],["img/epoki.1f2ec48694.webp",10404],["img/blokdiagram.1100.28248e6a6a.webp",62256],["img/blokdiagram.50f775e52e.webp",205658],["img/podklad.2176.b6ff7e91c3.webp",447736]],"zdj":{"img/dron/g-1.jpg":["2a9b82b72c",[480,800,1280],[8676,22540,54922]],"img/dron/g-10.jpg":["b0c6317f23",[480,800,1280],[4930,10122,20204]],"img/dron/g-11.jpg":["41086ec03c",[480,800,1280],[5456,11012,21930]],"img/dron/g-12.jpg":["642782191e",[480,800,1280],[8850,19852,40222]],"img/dron/g-13.jpg":["43e9b28faa",[480,800,1280],[12366,31662,72862]],"img/dron/g-14.jpg":["3b9271a491",[480,800,1280],[5522,11650,23878]],"img/dron/g-15.jpg":["963f3d80a6",[480,800,1280],[23148,69962,183678]],"img/dron/g-16.jpg":["4f137cbb6a",[480,800,960],[18892,37486,48608]],"img/dron/g-17.jpg":["ccbb0295b2",[480,800,1280],[8210,17980,39848]],"img/dron/g-18.jpg":["15c13390b8",[480,800,1280],[13734,31626,69194]],"img/dron/g-2.jpg":["1b7672864f",[480,800,960],[19082,47926,64936]],"img/dron/g-3.jpg":["9d2e4f10f1",[480,800,1280],[12494,33908,83454]],"img/dron/g-4.jpg":["c49f1c265a",[480,800,1280],[6860,16596,38666]],"img/dron/g-5.jpg":["e64bddb37c",[480,800,1280],[6348,12942,24840]],"img/dron/g-6.jpg":["073a34fe95",[480,800,1280],[7104,14602,28716]],"img/dron/g-7.jpg":["b003b5c09a",[480,800,1280],[7312,15320,30252]],"img/dron/g-8.jpg":["a8a3011e77",[480,800,1280],[19944,47288,104996]],"img/dron/g-9.jpg":["e94df603dc",[480,800,1280],[15438,32936,63262]],"img/dron/otwarcie.jpg":["a9ebe436ac",[480,800,1280],[5848,12962,27700]],"img/dron/r-bunkier.jpg":["b9a2f1f231",[480,800,1280],[7442,16436,35738]],"img/dron/r-mielizna.jpg":["2438c48c54",[480,800,1280],[10658,43310,129354]],"img/dron/r-mielizna2.jpg":["7d8804528f",[480,800,1280],[19120,43422,92942]],"img/dron/r-most.jpg":["32bd92a6cc",[480,800,1280],[16420,39248,89576]],"img/dron/r-most2.jpg":["6bf741d250",[480,800,1280],[22488,66092,171218]],"img/dron/r-pierwsza-kajak.jpg":["9929964544",[480,800,1280],[11828,29412,67584]],"img/dron/r-pn-wyspy.jpg":["449bd334db",[480,800,1280],[9660,24508,63938]],"img/dron/r-polnoc.jpg":["bf4eda3c79",[480,800,1280],[6604,16488,36086]],"img/dron/r-smazalnia.jpg":["1b6e848c57",[480,800,1280],[18686,49446,122790]],"img/dron/r-start.jpg":["751d2687b8",[480,800,1280],[14490,35380,80012]],"img/dron/r-ujscie.jpg":["a55a4ff1cf",[480,800,1280],[18366,45628,107078]],"img/dron/r-ujscie2.jpg":["0128c70ad2",[480,800,1280],[12710,35866,91268]],"img/dron/r-widok.jpg":["e4e99576e2",[480,800,1280],[6584,16460,41596]],"img/dron/w1-1.jpg":["bbf2bcf0e5",[480,800,1280],[14346,35792,85528]],"img/dron/w1-2.jpg":["16e93948f6",[480,800,1280],[8894,25046,67238]],"img/dron/w2-1.jpg":["ce5dbd521b",[480,800,1280],[14732,39178,97842]],"img/dron/w2-2.jpg":["5164098ee9",[480,800,1280],[8696,24874,72376]],"img/dron/w3-1.jpg":["682959ba31",[480,800,1280],[14438,37124,86876]],"img/dron/w3-2.jpg":["d93ccb81bb",[480,800,1280],[9450,22706,49770]],"img/dron/w3-3.jpg":["586f4ab7c8",[480,800,1280],[44692,120078,278502]],"img/dron/w4-1.jpg":["56787d4ebe",[480,800,1280],[14314,35500,82752]],"img/dron/w4-2.jpg":["a21ccb6957",[480,800,1280],[12136,31782,77594]],"img/dron/w4-3.jpg":["e4c69c2d1e",[480,800,1280],[8800,21426,47664]],"img/dron/w5-1.jpg":["1eda81c030",[480,800,1280],[11016,30294,72142]],"img/dron/w5-2.jpg":["161dfb10cb",[480,800,1280],[5756,13440,29190]],"img/dron/w6-1.jpg":["8cee836020",[480,800,1280],[11336,31476,74882]],"img/dron/w6-2.jpg":["5593a226cf",[480,800,1280],[5286,15656,39662]],"img/dron/w7-1.jpg":["4a24c703f5",[480,800,1280],[15810,36782,79008]],"img/dron/w7-2.jpg":["5336968006",[480,800,1280],[17512,47444,112432]],"img/dron/w7-3.jpg":["0aad5672d3",[480,800,1280],[8270,19112,40702]],"img/dron/w8-1.jpg":["32c4107a97",[480,800,1280],[15480,44038,108438]],"img/dron/w8-2.jpg":["972b2d792f",[480,800,1280],[3638,12216,44622]],"img/czas/bunkier.jpg":["ed54e2523d",[480,800,1280],[10624,24820,55772]],"img/czas/przystan.jpg":["c69796fdcf",[480,800,1280],[7316,13628,24532]],"img/czas/widok.jpg":["54ba547a5a",[480,800,1280],[8480,20080,48928]],"img/czas/wyspa3.jpg":["a448a59b5d",[480,800,1280],[15096,27836,49774]]},"intro":[["intro/film.55dd864477.mp4",1172177],["intro/dron-wyspy.9eb3feeaa8.webp",81026],["intro/dron-kuter.69f193d55f.webp",89700],["intro/ptaki.6c52f90653.mp3",113678]]}})();</script>
+<script defer src="pwa.4e67f99f82.js"></script>
 </head>
 <body style="margin:0">
 <!-- INTRO:START – decyzja, czy intro „O jeziorze” pokazać samo (pierwsza wizyta). Ten mały skrypt zostaje w stronie; samą nakładkę (styl, treść, skrypt – niżej,
@@ -225,6 +225,7 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
 #pn-post{position:absolute;left:0;right:0;top:0;height:4px;background:var(--linia)}#pn-post i{display:block;height:100%;width:0;background:var(--akcent)}
 #prolog-napis #pn-pauza{font-size:1rem;padding:0}#prolog-napis #pn-opis{width:auto;height:auto;min-height:44px;padding:0 16px;border-radius:22px;font:700 1rem var(--f-tekst);background:var(--atrament);color:var(--karta);border-color:transparent}
 #prolog-napis button[hidden],#pokaz-zamknij[hidden]{display:none}
+#prolog-napis #pn-uchwyt,#pn-odc,#pn-nad,#pn-pelny,#pn-pelny-sr[hidden]{display:none}      /* części arkusza pokazu – tylko telefon w pionie (niżej) */
 #pokaz-zamknij{display:none}
 #prolog-napis[hidden]{display:none}
 #prolog-napis p{margin:0;flex:1;min-width:0;font:400 1rem/1.3 var(--f-tekst)}#prolog-napis b{display:block;font-size:1rem}
@@ -512,9 +513,119 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
   .tryb-pokazu #wstega{top:calc(10px + env(safe-area-inset-top,0px))}
   .tryb-pokazu #pokaz-zamknij{display:grid;place-items:center;position:absolute;z-index:910;top:calc(8px + env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));width:48px;height:48px;border-radius:50%;border:1px solid var(--linia);background:var(--karta);color:var(--atrament);font:700 1.25rem/1 var(--f-tekst);box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer;padding:0}
 }
-@media (max-width:520px){.tryb-pokazu #prolog-napis p{flex-basis:100%;order:-1;padding:0 6px}.tryb-pokazu #prolog-napis #pn-opis{margin-left:auto}}
+/* ARKUSZ POKAZU (R-460, 04.12.2026, Andrzej: dolne menu Głębin na telefonie „taki sam arkusz jak w Rejsie”). Telefon poza układem poziomym:
+   napis pokazu staje się arkuszem od krawędzi do krawędzi – uchwyt, pasek odcinków (sceny maszyny czasu albo kroki zlodowacenia), duże ▶ po lewej,
+   nadtytuł i tytuł, ‹ › po prawej, pod spodem zdanie-zajawka; podniesiony (uchwyt, przeciągnięcie w górę) pokazuje pełny opis sceny, przewijany.
+   Wysokość części z opisem ustawia skrypt (pnUstaw). W układzie poziomym i na komputerze zostaje dotychczasowa karta. */
+@media (max-width:559.98px),(max-width:899.98px) and (orientation:portrait),(max-width:899.98px) and (min-height:520.02px){
+  .tryb-pokazu #prolog-napis:not([hidden]){left:0;right:0;bottom:0;top:auto;width:auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:0 8px;
+    padding:0 max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));border:0;border-radius:16px 16px 0 0;
+    background:var(--tlo);box-shadow:0 -3px 16px rgba(0,0,0,.22);touch-action:none;-webkit-user-select:none;user-select:none}
+  .tryb-pokazu #pn-post{display:none}
+  .tryb-pokazu #prolog-napis #pn-uchwyt{grid-column:1/-1;grid-row:1;display:grid;justify-items:center;align-items:start;width:100%;height:44px;margin-bottom:-18px;border:0;border-radius:0;background:none;padding:9px 0 0;cursor:grab;touch-action:none}
+  .tryb-pokazu #prolog-napis #pn-uchwyt:disabled{visibility:hidden;height:16px;margin-bottom:0}      /* nie ma czego podnosić (spuszczanie wody, lot): arkusz bez uchwytu */
+  #pn-uchwyt span{width:44px;height:5px;border-radius:3px;background:var(--tekst2);opacity:.55}
+  .tryb-pokazu #pn-odc{grid-column:1/-1;grid-row:2;display:flex;gap:3px;height:8px;align-items:center;margin:2px 0 8px;pointer-events:none;position:relative}
+  #pn-odc i b{font-size:0}
+  .tryb-pokazu #prolog-napis>p{display:contents}
+  .tryb-pokazu #prolog-napis #pn-pauza{grid-column:1;grid-row:3/span 2;width:56px;height:56px;margin-right:4px;border:0;background:var(--akcent);color:var(--tlo);font-size:1.25rem;padding:0 0 0 2px}
+  .tryb-pokazu #pn-nad{display:block;grid-column:2;grid-row:3;align-self:end;font:700 .875rem/1.2 var(--f-tekst);letter-spacing:.04em;text-transform:uppercase;color:var(--akcent);pointer-events:none}
+  .tryb-pokazu #pn-nad:empty{display:none}
+  #pn-nad span{display:block}
+  .tryb-pokazu #prolog-napis #pn-tyt{grid-column:2;grid-row:4;align-self:start;font:700 1.12rem/1.2 var(--f-tytul);text-wrap:balance;pointer-events:none}
+  .tryb-pokazu #pn-nad:empty+#pn-tyt{grid-row:3/span 2;align-self:center}
+  .tryb-pokazu #prolog-napis #pn-wstecz,.tryb-pokazu #prolog-napis #pn-dalej{grid-row:3/span 2;background:var(--karta);font-size:1.5rem;font-weight:400;padding:0 0 3px}
+  .tryb-pokazu #prolog-napis #pn-wstecz{grid-column:3}.tryb-pokazu #prolog-napis #pn-dalej{grid-column:4}
+  .tryb-pokazu #prolog-napis #pn-opis{grid-column:3/span 2;grid-row:3/span 2;justify-self:end}
+  .tryb-pokazu #pn-zd{grid-column:1/-1;grid-row:5;display:block;margin-top:8px;min-height:2.6em;font-size:1rem;line-height:1.3;pointer-events:none}      /* miejsce na dwa wiersze: arkusz nie skacze przy zmianie sceny */
+  .tryb-pokazu #pn-nad,.tryb-pokazu #pn-tyt,.tryb-pokazu #pn-zd{will-change:transform}
+  .tryb-pokazu #pn-pelny{grid-column:1/-1;grid-row:6;display:block;height:0;overflow:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;transition:height .32s cubic-bezier(.2,.8,.2,1);-webkit-user-select:text;user-select:text}
+  .tryb-pokazu #prolog-napis.podniesiony #pn-pelny{overflow-y:auto}
+  #pn-pelny-sr{display:grid;gap:10px;padding:10px 0 6px;font-size:1rem;line-height:1.45}
+  #pn-pelny-sr p{margin:0;flex:none}
+  #pn-pelny-sr .okres{font-size:.875rem;line-height:1.3;color:var(--akcent);font-weight:700;font-variant-numeric:tabular-nums}
+  #pn-pelny-sr .zrodlo{font-size:.875rem;color:var(--tekst2)}
+  #pn-pelny-sr .liczby{grid-template-columns:1fr 1fr}
+  #pn-pelny-sr .liczby:empty{display:none}
+  #prolog-napis #pn-pelny-sr .liczby b{font-size:1.3rem}
+}
+@media (prefers-reduced-motion:reduce){.tryb-pokazu #pn-pelny{transition:none}}
 @media (max-width:360px){.pasek-karta #auto-km{display:none}.tryby button{font-size:.875rem}.naglowek>div{width:4.1rem}.naglowek h1{font-size:.95rem}}
 @media (prefers-reduced-motion:reduce){.tresc{transition:none}}
+/* KOMPUTER (≥ 900 px) – 04.12.2026, po zrzucie Andrzeja z MacBooka 13": „nie wiadomo o co chodzi”, „sterowanie rejsem zasłania część południową jeziora”.
+   Wzór: przewijana opowieść z przyklejoną mapą (scrollytelling) + pasek odtwarzania jak w przewodniku po trasie. Zasady:
+   1. nagłówek w jednym wierszu, przyklejony; mapa pod nim na całą wysokość okna;
+   2. mapa płaska ma szerokość DOPASOWANĄ DO JEZIORA (wąskie, długie N–S: ok. 2/3 wysokości) – bez pustych pasów; model 3D (Głębiny) zostaje szeroki;
+   3. na mapie leżą tylko jej własne przyciski (lewy górny róg – nad lądem); sterowanie rejsem stoi w pasku nad kartami (ten sam pasek co w zajawce telefonu);
+   4. kolumna treści: wstęp z jednym przyciskiem głównym → pasek rejsu → przystanki (zdjęcie obok tekstu, bieżący wyraźnie wyróżniony).
+   Telefonu (< 900 px) te reguły nie dotyczą. */
+.rejs-wstep,#panel-miejsce-k:empty{display:none}
+@media (min-width:900px){
+  :root{--gk:60px;--mapa-szer:clamp(330px,calc((100vh - var(--gk) - 60px) * .58),42vw)}      /* .58 = szerokość podkładu mapy do wysokości kadru „całe jezioro” (60 px = zapas na znaki, jak w caleJezioro) */
+  .mapa-ramka,#mapa.leaflet-container{background:#dde8d5}      /* kolor brzegu podkładu (ląd), nie wody – wąski margines nie udaje jeziora */
+  .naglowek{position:sticky;top:0;z-index:20;height:var(--gk);padding-block:0;flex-wrap:nowrap;align-items:center;gap:10px 20px;background:var(--tlo)}
+  .naglowek .tytul{flex:1;min-width:0;flex-wrap:nowrap;gap:14px}
+  .naglowek h1{font-size:1.75rem;white-space:nowrap}
+  .naglowek .pod{flex:1;flex-basis:auto;min-width:0;font-size:.9375rem;line-height:1.25}
+  .tryby{flex:none;flex-wrap:nowrap}
+  .tryby button{min-height:44px}
+  .uklad{grid-template-columns:var(--mapa-szer) minmax(0,1fr)}
+  .model-3d .uklad{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .mapa-ramka,.mapa-ramka.trojwymiar{top:var(--gk);height:calc(100vh - var(--gk))}
+  :root:not(.model-3d) .mapa-przyciski{left:10px;right:auto;align-items:flex-start}      /* nad lądem: północny koniec jeziora leży po prawej stronie kadru */
+  .tresc{padding-top:0;padding-inline:28px;scroll-margin-top:var(--gk)}
+  .tresc>section{padding-top:20px}
+  .wyspa{scroll-margin-top:calc(var(--gk) + 12px)}
+  .arkusz-glowa{top:var(--gk)}
+  .zakladki{padding-top:12px}
+  /* wstęp trybu Rejs: co to jest i jeden przycisk główny */
+  .rejs-wstep{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;max-width:62rem;margin-inline:auto;padding:26px 0 22px}
+  .rw-tekst{display:grid;gap:12px;justify-items:start}
+  .rw-nad{font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--akcent);font-weight:700}
+  .rejs-wstep h2{font-size:clamp(1.7rem,2.5vw,2.5rem);color:var(--atrament)}
+  .rw-opis{font-size:1.06rem;color:var(--tekst2);max-width:34rem}
+  .rw-opis b{color:var(--atrament)}
+  .rw-akcja{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:4px}
+  #rejs-glowny{min-height:54px;padding:12px 28px;border-radius:999px;font-size:1.2rem;box-shadow:0 3px 12px color-mix(in srgb,var(--akcent) 35%,transparent)}
+  #rejs-glowny:hover{filter:brightness(1.08)}
+  .rw-albo{font-size:.9375rem;color:var(--tekst2)}
+  .rw-zdj{margin:0;border-radius:12px;overflow:hidden;background:var(--woda-jasna)}
+  .rw-zdj img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+  #rejs #otwarcie,#rejs>.wstep{display:none}
+  #rejs{max-width:62rem}
+  /* pasek rejsu: przyklejony pod nagłówkiem – ▶ / ❚❚, przystanek N z 16 i tytuł, tempo, kilometry, ‹ ›, pod spodem 16 odcinków pętli */
+  .arkusz-glowa .pasek-karta[data-dla="rejs"]:not([hidden]){display:grid;gap:8px;max-width:62rem;margin-inline:auto;padding:10px 0 9px;border-bottom:1px solid var(--linia)}
+  .pasek-karta[data-dla="rejs"] .wiersz{gap:12px;order:-1}
+  .pasek-karta[data-dla="rejs"] .zajawka{display:none}
+  .pasek-karta #auto-start{min-width:7.2rem;height:48px;border-radius:999px;border:0;background:var(--akcent);color:var(--tlo);font-weight:700;cursor:pointer;padding:0 18px}
+  .pasek-karta #auto-start[aria-pressed="false"]{background:var(--karta);color:var(--akcent);box-shadow:inset 0 0 0 2px var(--akcent)}      /* jeden przycisk pełny naraz: przed startem – „Popłyń w rejs” we wstępie, w grze – „Pauza” tutaj */
+  .pasek-karta[data-dla="rejs"] .kto b{font-size:1.2rem}
+  #panel-miejsce-k .panel-rejsu{position:static;max-width:none;flex-wrap:nowrap;gap:14px;background:none;border:0;border-radius:0;box-shadow:none;padding:0;font-size:.9375rem}
+  #panel-miejsce-k .tempo::before{content:"tempo";margin-right:2px}
+  #panel-miejsce-k #auto-zanami{display:none}      /* to samo mówi „przystanek N z 16” obok */
+  .pasek-karta[data-dla="rejs"] .postep{display:flex;gap:4px;height:8px;align-items:center}
+  .postep i{flex:1;min-width:0;height:4px;border-radius:2px;background:var(--linia);overflow:hidden;position:relative}
+  .postep i b{position:absolute;inset:0;background:var(--woda);transform:scaleX(0);transform-origin:left center}
+  .postep i.za b{transform:none}
+  .postep i.tu{height:8px;border-radius:3px;background:color-mix(in srgb,var(--akcent) 30%,var(--linia))}
+  .postep i.tu b{background:var(--akcent)}
+  /* karty przystanków: niższe, bieżąca wyraźnie wyróżniona */
+  .przystanek{min-height:0;opacity:.8;scroll-margin-top:calc(var(--gk) + 96px)}
+  .przystanek.teraz{opacity:1;border-color:var(--akcent);box-shadow:0 0 0 2px var(--akcent),0 8px 24px rgba(20,40,63,.14)}
+  .przystanek.teraz .etap::after{content:" · teraz"}
+}
+@media (min-width:900px) and (max-width:1099.98px){.rejs-wstep{grid-template-columns:minmax(0,1fr)}.rw-zdj{display:none}#panel-miejsce-k .tempo::before{display:none}}
+@media (min-width:1100px){      /* szeroka kolumna treści: zdjęcie obok tekstu – widać naraz bieżący przystanek i następny */
+  .przystanek{grid-template-columns:minmax(0,42%) minmax(0,1fr);grid-template-rows:minmax(13rem,1fr) auto auto}
+  .przystanek .pokaz{grid-column:1;grid-row:1;aspect-ratio:auto;height:100%}
+  .przystanek .kropki{grid-column:1;grid-row:2;padding:2px 0}
+  .przystanek .srodek{grid-column:2;grid-row:1 / span 2;align-content:center;padding:16px 20px}
+  .przystanek .czas-blok{grid-column:1 / -1;padding-top:14px;border-top:1px solid var(--linia);grid-template-columns:minmax(0,42%) minmax(0,1fr);grid-auto-flow:dense;column-gap:20px;align-items:start;margin-right:4px}
+  .czas-blok>*{grid-column:2}      /* suwak „przed / po” po lewej (pod zdjęciem), opis i „Z dziejów jeziora” obok */
+  .czas-blok>.tyt-czas{grid-column:1 / -1}
+  .czas-blok>.przedpo,.czas-blok>input[type=range],.czas-blok>.skala{grid-column:1}
+  .czas-blok:not(:has(.przedpo))>*{grid-column:1 / -1}
+}
 /* niezbędne reguły Leafleta (arkusz biblioteki nie może być wczytany z zewnątrz) */
 .leaflet-pane,.leaflet-marker-icon,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-image-layer canvas,.leaflet-image-layer,.leaflet-layer,.leaflet-zoom-box{position:absolute;left:0;top:0}
 .leaflet-container{overflow:hidden;-webkit-tap-highlight-color:transparent;background:var(--woda-jasna);font:inherit}
@@ -548,6 +659,18 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
       <button type="button" data-tryb="wyspy" aria-pressed="false">Osiem wysp</button>
       <!-- Andrzej 2.12.2026: w górnym menu tylko trzy kafle; „Przekrój” i „Zlodowacenie” są zakładkami na górze arkusza Głębin (adresy z kodów QR działają dalej) -->
     </nav>
+    <script>
+    // Dotknięcie kafla, zanim skrypt strony dojdzie do końca (słaby zasięg: pierwsze 2–3 s): wybór czeka w JASIEN_PO_INTRO – skrypt strony odbiera go na końcu.
+    // Przy Głębinach od razu zamawiamy kod 3D i lekki model wysokości (wydanie podaje adresy w JASIEN_ZASOBY.glebiny); bez wydania – samo zapamiętanie wyboru.
+    document.querySelector('.tryby').addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('button[data-tryb]'); if (!b || window.jasienStrona) return;
+      var t = b.getAttribute('data-tryb'); window.JASIEN_PO_INTRO = [t, false];
+      [].forEach.call(this.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      if (t === 'glebiny' && !window.JASIEN_3D_ZAMOWIONE) { window.JASIEN_3D_ZAMOWIONE = 1;
+        ((window.JASIEN_ZASOBY || {}).glebiny || []).forEach(function (g) { if (!/\.js$|model-maly/.test(g[0])) return;
+          var l = document.createElement('link'); l.rel = 'preload'; l.as = /\.js$/.test(g[0]) ? 'script' : 'image'; l.href = g[0]; document.head.appendChild(l); }); }
+    });
+    </script>
   </header>
 
   <div class="uklad">
@@ -555,7 +678,7 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
       <div id="mapa" role="application" aria-label="Mapa Jeziora Jasień"></div>
       <canvas id="scena" hidden aria-label="Trójwymiarowy model jeziora: przeciągnij, żeby obrócić"></canvas>
       <div id="etykiety" hidden aria-hidden="true"></div>
-      <div id="wstega" hidden aria-hidden="true" title="Poziom lustra przez 13 000 lat: krzywa wg Florka i Majewskiego 2008, ryc. 5 (odczyt przybliżony), kółka – poziomy epok z ryc. 4. Dotknij, żeby przenieść się w czasie."></div>
+      <div id="wstega" hidden aria-hidden="true" title="Poziom lustra przez ponad 15 000 lat: krzywa wg Florka i Majewskiego 2008, ryc. 5 (odczyt przybliżony), kółka – poziomy epok z ryc. 4. Dotknij, żeby przenieść się w czasie."></div>
       <div id="prolog-rys" hidden aria-hidden="true"><svg id="pr-svg" focusable="false">
         <defs>
           <linearGradient id="pr-gLod" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="400"><stop offset="0" stop-color="var(--pr-lod1)"/><stop offset=".5" stop-color="var(--pr-lod1)"/><stop offset="1" stop-color="var(--pr-lod2)"/></linearGradient>
@@ -580,7 +703,7 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
         <g id="pr-dodatki"></g>
         <g id="pr-podpisy"></g>
       </svg></div>
-      <div id="prolog-napis" hidden><i id="pn-post" aria-hidden="true"><i></i></i><button type="button" id="pn-wstecz" aria-label="Poprzedni krok">‹</button><p><b id="pn-tyt"></b><span id="pn-zd"></span></p><button type="button" id="pn-pauza" hidden aria-label="Zatrzymaj pokaz">❚❚</button><button type="button" id="pn-dalej" aria-label="Następny krok">›</button><button type="button" id="pn-opis" hidden>Opis ›</button></div>
+      <div id="prolog-napis" hidden><i id="pn-post" aria-hidden="true"><i></i></i><button type="button" id="pn-uchwyt" aria-expanded="false" aria-controls="pn-pelny" aria-label="Rozwiń opis"><span aria-hidden="true"></span></button><div class="postep" id="pn-odc" aria-hidden="true"></div><button type="button" id="pn-wstecz" aria-label="Poprzedni krok">‹</button><p><small id="pn-nad"></small><b id="pn-tyt"></b><span id="pn-zd"></span></p><button type="button" id="pn-pauza" hidden aria-label="Zatrzymaj pokaz">❚❚</button><button type="button" id="pn-dalej" aria-label="Następny krok">›</button><button type="button" id="pn-opis" hidden>Opis ›</button><div id="pn-pelny"><div id="pn-pelny-sr" hidden><p class="okres"></p><p class="opis"></p><div class="liczby"></div><details class="skad"><summary>Skąd to wiemy?</summary><p class="zrodlo"></p></details></div></div></div>
       <button type="button" id="pokaz-zamknij" hidden aria-label="Zamknij pokaz i wróć do opisu">✕</button>
       <p id="prolog-podp" hidden style="position:absolute;left:0;right:0;bottom:8px;margin:0 auto;width:max-content;max-width:calc(100% - 24px);z-index:900;background:var(--karta);color:var(--tekst2);border:1px solid var(--linia);border-radius:999px;padding:3px 12px;font-size:.875rem;text-align:center;pointer-events:none">rysunek poglądowy · nie w skali</p>
       <div id="brak3d" hidden role="alert"><p id="brak3d-tekst"></p><button type="button" id="brak3d-ponow">Spróbuj ponownie</button></div>
@@ -615,6 +738,16 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
     <main class="tresc" id="arkusz">
       <!-- R-460 (Andrzej na iPhonie: „masz połowę ekranu to tekst”): na telefonie treść jest dolnym arkuszem nad mapą. Głowa arkusza zostaje
            przyklejona u góry: uchwyt (zwiń/rozwiń) i pasek bieżącego trybu – w stanie zwiniętym to on jest „skrótem” treści. Na komputerze widać tylko zakładki Głębin. -->
+      <!-- KOMPUTER (04.12, Andrzej: „nie wiadomo o co chodzi na macbook 13”): pierwszy ekran trybu Rejs – co to jest i jeden przycisk główny. Na telefonie niewidoczny (tam to samo mówi intro i zajawka arkusza). -->
+      <div class="rejs-wstep" id="rejs-wstep">
+        <div class="rw-tekst">
+          <p class="rw-nad">Wirtualny rejs kajakiem po Jeziorze Jasień</p>
+          <h2 id="rw-tyt">575 hektarów wody, osiem wysp i ani jednej motorówki</h2>
+          <p class="rw-opis">Kajak płynie po mapie pętlą od przystani w Łupawsku obok wszystkich ośmiu wysp i z powrotem: <b id="rw-ile">16 przystanków, ok. 12 km</b>. Na każdym przystanku zdjęcia i krótki opis. Wyspy mijamy zawsze lewą burtą.</p>
+          <div class="rw-akcja"><button type="button" class="graj" id="rejs-glowny"><span aria-hidden="true">▶</span> Popłyń w rejs</button><span class="rw-albo">albo przewijaj w dół — kajak popłynie razem z Tobą</span></div>
+        </div>
+        <figure class="rw-zdj" id="rw-zdj"></figure>
+      </div>
       <div class="arkusz-glowa" id="arkusz-glowa" data-tryb="rejs">
         <button type="button" class="uchwyt" id="uchwyt" aria-expanded="false" aria-controls="arkusz" aria-label="Rozwiń treść"><span aria-hidden="true"></span></button>
         <div class="pasek-trybu pasek-karta" data-dla="rejs">
@@ -622,6 +755,7 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
           <div class="postep" id="rejs-postep" aria-hidden="true"></div>      <!-- 16 odcinków pętli: wypełnia je droga kajaka, wyższy = przystanek na karcie -->
           <div class="wiersz"><span id="start-miejsce"></span>
             <div class="kto"><small id="rejs-etap" aria-live="polite">przystanek 1 z 16</small><b id="rejs-tyt">Przystań w Łupawsku</b></div>
+            <span id="panel-miejsce-k"></span>      <!-- komputer (04.12): tempo i licznik km stoją w pasku rejsu nad kartami, nie na mapie -->
             <button type="button" class="strz" id="rejs-wstecz" aria-label="Poprzedni przystanek" disabled>‹</button>
             <button type="button" class="strz" id="rejs-dalej" aria-label="Następny przystanek">›</button></div>
           <p class="zajawka" id="rejs-opis" data-peek>Tu zaczyna się rejs: przy bazie ekajaki.pl, skąd płyniemy na południe.</p>
@@ -643,8 +777,6 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
       </div>
       <section id="rejs">
         <figure class="otwarcie" id="otwarcie"></figure>
-        <!-- A5 (R-460): miejsce na przycisk „Pobierz na rejs” na komputerze (na telefonie: #pwa-miejsce-tel w głowie arkusza) – wypełnia je skrypt dokładany przez wydanie (skrypty/www/pwa.js); w podglądzie (bez wydania) zostaje puste -->
-        <div id="pwa-miejsce" hidden></div>
         <p class="wstep">Przewijaj albo płyń przyciskiem ▶ — kajak popłynie razem z Tobą: pętlą od przystani w Łupawsku obok wszystkich ośmiu wysp do zatoki przy toni Bunkier i z powrotem. Wyspy mijamy zawsze lewą burtą.</p>
         <div id="przystanki" style="display:grid;gap:16px"></div>
         <!-- telefon (03.12, audyt: głowa pełnego arkusza zabierała ok. 200 px): tempo z licznikami i „Pobierz na rejs” stoją pod kartami, w głowie zostaje jedna linia -->
@@ -652,13 +784,16 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
         <div id="pwa-miejsce-tel" hidden></div>      <!-- A5: „Pobierz na rejs” na telefonie; wypełnia skrypt z wydania -->
         <h2 style="font-size:1.4rem;margin-top:12px">Jezioro o każdej porze</h2>
         <div class="galeria" id="galeria" tabindex="0" aria-label="Galeria zdjęć jeziora — przewiń w bok"></div>
+        <!-- A5 (R-460): „Pobierz na rejs” na komputerze (na telefonie: #pwa-miejsce-tel) – wypełnia skrypt z wydania (skrypty/www/pwa.js); w podglądzie zostaje puste.
+             04.12: przeniesione spod zdjęcia otwarcia na koniec trybu – zapis strony „na jezioro bez zasięgu” przydaje się w telefonie, na komputerze nie może być pierwszą akcją. -->
+        <div id="pwa-miejsce" hidden></div>
       </section>
 
       <section id="glebiny" hidden>
         <p class="wstep">Obróć jezioro palcem i spuść z niego wodę. Odsłonięte dno pokazuje górki, stoki i misy, których z kajaka nie widać.</p>
         <div class="czas" id="maszyna">
-          <h2>Maszyna czasu: 13 000 lat jeziora</h2>
-          <p>Przez 13 tys. lat lustro Jasienia podnosiło się i opadało: od ok. 3,3 m wyżej (116 m n.p.m.) do ok. 4,7 m niżej (108 m n.p.m.) niż dziś (112,7 m n.p.m.). Wybierz epokę albo przesuń suwak lat — model pokaże, gdzie wtedy stała woda.</p>
+          <h2>Maszyna czasu: 15 000 lat jeziora</h2>
+          <p>Przez ponad 15 tys. lat lustro Jasienia podnosiło się i opadało: od ok. 3,3 m wyżej (116 m n.p.m.) do ok. 4,7 m niżej (108 m n.p.m.) niż dziś (112,7 m n.p.m.). Wybierz epokę albo przesuń suwak lat — model pokaże, gdzie wtedy stała woda.</p>
           <div class="prolog" id="prolog">
             <p class="prolog-tyt"><b>Zanim powstało jezioro: zlodowacenie</b> — lądolód, woda pod lodem, szczelina i wał, martwy lód i jezioro – w pięciu krokach (rysunek poglądowy).</p>
             <div class="guziki"><button type="button" id="prolog-graj" class="graj drugi">❄ Jak powstała rynna</button></div>
@@ -667,12 +802,12 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
           <div class="epoki" id="epoki" role="group" aria-label="Epoki jeziora"></div>
           <label for="czas">Lata temu</label>
           <div class="czas-odczyt"><output id="czas-lat" for="czas">dziś</output><output id="czas-poziom" for="czas">lustro 112,7 m n.p.m.</output></div>
-          <input type="range" id="czas" min="0" max="13000" step="50" value="13000">
-          <div class="skala"><span>13 tys. lat temu</span><span>dziś</span></div>
-          <div class="guziki"><button type="button" id="czas-graj" class="graj">▶ 13 000 lat w 40 sekund</button></div>
+          <input type="range" id="czas" min="0" max="15600" step="50" value="15600">
+          <div class="skala"><span>15,6 tys. lat temu</span><span>dziś</span></div>
+          <div class="guziki"><button type="button" id="czas-graj" class="graj">▶ 15 000 lat w 40 sekund</button></div>
           <div class="liczby" id="czas-liczby"></div>
           <article class="scena-opis" id="scena-opis" hidden><h3></h3><p class="okres"></p><p class="opis"></p><details class="skad"><summary>Skąd to wiemy?</summary><p class="zrodlo"></p></details></article>
-          <details class="skad"><summary>Skąd to wiemy?</summary><p class="uwaga">Rekonstrukcja uproszczona, poglądowa. Poziomy epok (przyciski i kółka na wykresie): Florek i Majewski 2008 [FM], ryc. 4, s. 40. Suwak lat i wykres w rogu modelu: krzywa [FM] ryc. 5, s. 40 – odczyt z wykresu, przybliżony; ryciny 4 i 5 różnią się miejscami do ok. 1 m. Lata to wiek radiowęglowy (BP), podawany jako „ok. X tys. lat temu”. Powierzchnia, objętość i liczba zbiorników (od 1 ha): nasze obliczenie z NMT GUGiK i batymetrii – woda rozlana po dzisiejszym dnie to uproszczenie, bo stożki napływowe i torfy narosły później, a we wczesnym holocenie w rynnie leżał jeszcze martwy lód ([FM] s. 36–38); dla 108 m ryc. 4 rysuje jeden zbiornik w osi rynny. Białe bryły martwego lodu w scenie sprzed ok. 10 tys. lat to wizualizacja poglądowa. Las na modelu jest dzisiejszy – roślinność była wtedy inna (wiedza ogólna); drzewa na zalanym gruncie chowamy.</p></details>
+          <details class="skad"><summary>Skąd to wiemy?</summary><p class="uwaga">Rekonstrukcja uproszczona, poglądowa. Poziomy epok (przyciski i kółka na wykresie): Florek i Majewski 2008 [FM], ryc. 4, s. 40. Suwak lat i wykres w rogu modelu: krzywa [FM] ryc. 5, s. 40 – odczyt z wykresu, przybliżony; ryciny 4 i 5 różnią się miejscami do ok. 1 m. Lata na tej stronie to lata kalendarzowe: daty radiowęglowe z artykułu i oś ryciny 5 (w latach radiowęglowych, BP) przeliczyliśmy krzywą IntCal20 i podajemy wartość środkową, zaokrągloną do 100 lat – np. 13 tys. lat radiowęglowych to ok. 15,6 tys. lat kalendarzowych. Powierzchnia, objętość i liczba zbiorników (od 1 ha): nasze obliczenie z NMT GUGiK i batymetrii – woda rozlana po dzisiejszym dnie to uproszczenie, bo stożki napływowe i torfy narosły później, a we wczesnym holocenie w rynnie leżał jeszcze martwy lód ([FM] s. 36–38); dla 108 m ryc. 4 rysuje jeden zbiornik w osi rynny. Białe bryły martwego lodu w scenie sprzed ok. 11,6 tys. lat to wizualizacja poglądowa. Las na modelu jest dzisiejszy – roślinność była wtedy inna (wiedza ogólna); drzewa na zalanym gruncie chowamy.</p></details>
           <p class="ukryty" id="czas-ogl" aria-live="polite"></p>
         </div>
         <div class="suwak">
@@ -686,7 +821,7 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
             <b>Drugie dno: dolina z ciepłej przerwy między zlodowaceniami (interglacjał mazowiecki)</b>
             <p>Pod rynną jeziora leży kopalna dolina rzeczna o przebiegu północ–południe, z interglacjału mazowieckiego. Jej dno, wyścielone piaskami dawnej rzeki, leży na ok. 60 m n.p.m. — ok. 50 m pod dzisiejszym lustrem i ok. 20 m pod najgłębszym miejscem jeziora. Dolinę ograniczają krawędzie wysokie na ok. 40 m, wcięte w strop utworów trzeciorzędu (ok. 100 m n.p.m.): mioceńskie iły i drobne piaski z wkładkami węgla brunatnego.</p>
             <details class="skad"><summary>Skąd to wiemy?</summary><p class="zrodlo">Źródło: Petelski 2008 [P], s. 140–141. Powierzchnia pod modelem to rekonstrukcja uproszczona, poglądowa: wysokości z tekstu [P], oś doliny poprowadzona pod najgłębszymi miejscami jeziora, szerokość przyjęta. Nie jest to mapa stropu.</p></details>
-            <figure class="ryc-blok"><img src="img/blokdiagram.1100.fd92232da5.webp" width="2181" height="1495" alt="Blokdiagram rynny Jeziora Jasień: jezioro na powierzchni, pod nim osady epoki lodowej i kopalna dolina wcięta w strop trzeciorzędu" loading="lazy"><figcaption>Ta sama rynna w przekroju – rycina z tablicy „Rynna wyryta pod lodem” (schemat uproszczony, przewyższony; [P] i [FM]).</figcaption></figure>
+            <figure class="ryc-blok"><img src="img/blokdiagram.1100.28248e6a6a.webp" width="2181" height="1495" alt="Blokdiagram rynny Jeziora Jasień: jezioro na powierzchni, pod nim osady epoki lodowej i kopalna dolina wcięta w strop trzeciorzędu" loading="lazy"><figcaption>Ta sama rynna w przekroju – rycina z tablicy „Rynna wyryta pod lodem” (schemat uproszczony, przewyższony; [P] i [FM]).</figcaption></figure>
           </div>
         </div>
         <div class="przekroj" id="przekroj">
@@ -694,7 +829,7 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
           <p>Przetnij jezioro jak tort — wzdłuż jednej, stałej linii przy Wyspie z kutrem (nr 3), ok. 1,1 km na północny wschód od przystani w Łupawsku. To prawdopodobnie tutaj badacze wywiercili i opisali osady; swoje stanowisko nazwali „Łupawsko”. Przebieg linii jest przybliżony. Dowolnego cięcia nie ma, bo poza dwoma opublikowanymi przekrojami nikt nie zna warstw.</p>
           <div class="guziki"><button type="button" id="tnij" class="graj" aria-pressed="false" aria-controls="przekladaniec">✂ Przetnij jezioro</button></div>
           <div class="przekladaniec" id="przekladaniec" hidden></div>
-          <dialog id="lupa-blok" aria-label="Blokdiagram: cała rynna w przekroju"><form method="dialog"><span>Rynna wyryta pod lodem – przekrój uproszczony wg [P] i [FM], przewyższenie 5× (przewiń lub rozsuń palcami)</span><button type="submit" class="graj drugi">✕ Zamknij</button></form><div class="ramka"><img src="img/blokdiagram.f04a048993.webp" width="2181" height="1495" alt="Blokdiagram rynny Jeziora Jasień w powiększeniu" loading="lazy"></div></dialog>
+          <dialog id="lupa-blok" aria-label="Blokdiagram: cała rynna w przekroju"><form method="dialog"><span>Rynna wyryta pod lodem – przekrój uproszczony wg [P] i [FM], przewyższenie 5× (przewiń lub rozsuń palcami)</span><button type="submit" class="graj drugi">✕ Zamknij</button></form><div class="ramka"><img src="img/blokdiagram.50f775e52e.webp" width="2181" height="1495" alt="Blokdiagram rynny Jeziora Jasień w powiększeniu" loading="lazy"></div></dialog>
         </div>
         <div class="liczby" id="liczby"></div>
         <h2 style="font-size:1.4rem" id="tonie-tyt">Tonie rybackie</h2>
@@ -706,7 +841,7 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
       <section id="wyspy" hidden style="max-width:none">
         <p class="wstep" style="max-width:38rem">Osiem wysp liczonych od mostu: dwie na Jasieniu Północnym, sześć na Południowym. Wyspy oglądamy z wody — to ostoje ptaków, na jednej gniazduje kolonia kormoranów.</p>
         <div class="wyspy" id="karty"></div>
-        <details class="skad" style="max-width:38rem"><summary>Skąd to wiemy?</summary><div class="uwaga" style="display:grid;gap:6px"><p><b>Skąd się wzięły wyspy.</b> K. Petelski [P] opisuje je łącznie, nie każdą osobno: „Pośrodku rynny ciągną się formy szczelinowe, tworzące obecnie wyspy na jeziorze” ([P] s. 139). Formy szczelinowe to zwykle piasek i żwir usypane przez wody płynące szczelinami w lodzie – to wiedza ogólna, nie opis tych wysp. W. Florek i M. Majewski [FM] zaznaczają, że nie wiadomo, czy ozy – wały piasku i żwiru w osi rynny – powstały w martwym lodzie, czy jeszcze wcześniej ([FM] s. 37). Najniższe wyspy (nr 5, 6 i 8, ok. 0,5–0,6 m nad wodą) mogą być też łachami usypanymi przez samo jezioro – źródła tego nie rozstrzygają.</p><p>Dawne poziomy wody w metryczkach: [FM] ryc. 4, s. 40; lata to wiek radiowęglowy („ok. X tys. lat temu”). Wysokość wysp wobec dawnej wody liczymy z dzisiejszej rzeźby – to rekonstrukcja uproszczona, poglądowa. [P] = K. Petelski 2008, Landform Analysis 7: 138–142; [FM] = W. Florek, M. Majewski 2008, Landform Analysis 7: 35–42.</p></div></details>
+        <details class="skad" style="max-width:38rem"><summary>Skąd to wiemy?</summary><div class="uwaga" style="display:grid;gap:6px"><p><b>Skąd się wzięły wyspy.</b> K. Petelski [P] opisuje je łącznie, nie każdą osobno: „Pośrodku rynny ciągną się formy szczelinowe, tworzące obecnie wyspy na jeziorze” ([P] s. 139). Formy szczelinowe to zwykle piasek i żwir usypane przez wody płynące szczelinami w lodzie – to wiedza ogólna, nie opis tych wysp. W. Florek i M. Majewski [FM] zaznaczają, że nie wiadomo, czy ozy – wały piasku i żwiru w osi rynny – powstały w martwym lodzie, czy jeszcze wcześniej ([FM] s. 37). Najniższe wyspy (nr 5, 6 i 8, ok. 0,5–0,6 m nad wodą) mogą być też łachami usypanymi przez samo jezioro – źródła tego nie rozstrzygają.</p><p>Dawne poziomy wody w metryczkach: [FM] ryc. 4, s. 40; lata kalendarzowe – oś ryc. 5 w latach radiowęglowych przeliczona krzywą IntCal20 (13 i 10 tys. lat radiowęglowych to ok. 15,6 i 11,6 tys. kalendarzowych). Wysokość wysp wobec dawnej wody liczymy z dzisiejszej rzeźby – to rekonstrukcja uproszczona, poglądowa. [P] = K. Petelski 2008, Landform Analysis 7: 138–142; [FM] = W. Florek, M. Majewski 2008, Landform Analysis 7: 35–42.</p></div></details>
         <p class="uwaga" style="max-width:38rem">Paszport wysp z pieczątkami za podpłynięcie kajakiem jest w przygotowaniu.</p>
       </section>
 
@@ -730,7 +865,7 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
   const obraz = (s, szer) => { try { return (window.JASIEN_OBRAZ && window.JASIEN_OBRAZ(s, szer || 0)) || s; } catch (e) { return s; } };
   // --- A3 (R-460): three.js (119 KB), drzewa.js i glebiny.js (model 3D) ładujemy dopiero, gdy są potrzebne ---
   // zaladuj3D() woła: prefetch w bezczynności po starcie (nie przy oszczędzaniu danych ani na 2G), dotknięcie kafla „Głębiny” i każde wejście w model.
-  const SKRYPTY_3D = ['vendor/three.7a7802bf4f.js', 'drzewa.6126368862.js', 'glebiny.c70e26cead.js'];
+  const SKRYPTY_3D = ['vendor/three.7a7802bf4f.js', 'drzewa.6126368862.js', 'glebiny.34b448cb76.js'];
   // swiezo(): plik pobrany osobnym żądaniem (fetch z pominięciem pamięci podręcznej przeglądarki) i podany jako adres blob: – ponowna próba po zawieszonym
   // pobraniu nie może podpiąć się pod to samo, wciąż wiszące żądanie (przeglądarka łączy żądania tego samego adresu).
   const bladSieci = co => Object.assign(new Error('nie wczytano ' + co), {siec: true});
@@ -755,14 +890,32 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
       o.onload = () => { ja.gotowy = true; ok(o); }; o.onerror = blad; if (odNowa) swiezo(obraz(s)).then(u => { o.src = u; }, blad); else o.src = obraz(s); });
     return ja; }
   // na zapas: kod 3D i dane wysokości (największy plik) równolegle, mapa terenu zaraz po nich – dotknięcie „Głębin” zastaje wtedy wszystko na miejscu
-  const naZapas3D = () => { zaladuj3D().catch(() => {}); wezObraz('img/model.png').then(() => wezObraz('img/teren.jpg')).catch(() => {}); };
-  const CZp = fetch('dane/czas.cc346fe358.json').then(r => (r.ok ? r.json() : null)).catch(() => null);      // Rejs przez czas (R-460, ETAP 3); null = karty bez suwaka przed/po
-  const TXp = fetch('dane/teksty_epok.f84e89b5e2.json').then(r => (r.ok ? r.json() : null)).catch(() => null);      // wspólne zdania strony i tablicy (R-460, po recenzji 2.12)
+  const MALY3D = 'img/model-maly.png', pierwszy3D = () => (obraz(MALY3D) !== MALY3D ? wezObraz(MALY3D).catch(() => wezObraz('img/model.png')) : wezObraz('img/model.png'));      // lekki model wysokości (adres z wydania) – patrz glebiny.js
+  const naZapas3D = () => { zaladuj3D().catch(() => {}); pierwszy3D().then(() => wezObraz('img/teren.jpg')).catch(() => {}); };
+  const CZp = fetch('dane/czas.96bc3f262e.json').then(r => (r.ok ? r.json() : null)).catch(() => null);      // Rejs przez czas (R-460, ETAP 3); null = karty bez suwaka przed/po
+  const TXp = fetch('dane/teksty_epok.b7b7c3617c.json').then(r => (r.ok ? r.json() : null)).catch(() => null);      // wspólne zdania strony i tablicy (R-460, po recenzji 2.12)
   const D = await (await fetch('dane/jasien.12f5f53826.json')).json();
   const CZ = await CZp, TX = await TXp;
-  const tx = (k, zapas) => (TX && TX[k] && TX[k].tekst) || zapas;      // zdanie z teksty_epok.json; zapas = to samo zdanie wpisane na wypadek braku pliku
-  const M = D.meta, granice = L.latLngBounds(M.granice);
-  const mapa = L.map('mapa', {zoomControl: false, attributionControl: false, minZoom: 11, maxZoom: 17, maxBounds: granice.pad(0.05), zoomSnap: 0.25});
+  const tx = (k, zapas) => (TX && TX[k] && (TX[k].tekst_www || TX[k].tekst)) || zapas;      // zdanie z teksty_epok.json; zapas = to samo zdanie wpisane na wypadek braku pliku. tekst_www = wersja strony z datami kalendarzowymi (04.12.2026; pole tekst zostaje dla tablic)
+  const M = D.meta, pelne = L.latLngBounds(M.granice);
+  // Andrzej 04.12.2026: "Krawędzie zielone zostają". Podkład jest lekko skręcony względem obrazu, więc przy brzegach ma jasnozielone kliny
+  // (do 86 px z 2176 w poziomie i 42 px z 4251 w pionie). Kadr mapy to wnętrze bez klinów; obraz podkładu jest do niego przycinany.
+  const KLIN = {l: 86 / 2176, p: 80 / 2176, g: 42 / 4251, d: 42 / 4251};
+  const granice = (() => { const dz = pelne.getEast() - pelne.getWest(), ds = pelne.getNorth() - pelne.getSouth();
+    return L.latLngBounds([pelne.getSouth() + ds * KLIN.d, pelne.getWest() + dz * KLIN.l], [pelne.getNorth() - ds * KLIN.g, pelne.getEast() - dz * KLIN.p]); })();
+  (() => { const st = document.createElement('style'); const pr = x => (x * 100).toFixed(3) + '%';
+    st.textContent = '.leaflet-podklad-pane img.leaflet-image-layer{clip-path:inset(' + [pr(KLIN.g), pr(KLIN.p), pr(KLIN.d), pr(KLIN.l)].join(' ') + ')}'; document.head.appendChild(st); })();
+  const mapa = L.map('mapa', {zoomControl: false, attributionControl: false, minZoom: 11, maxZoom: 17, maxBounds: granice, maxBoundsViscosity: 1, bounceAtZoomLimits: false, zoomSnap: 0.25});
+  // Andrzej 04.12.2026 (zrzut z telefonu: mapa jak znaczek na pustym tle): „Nie dopuszczaj do takich pomniejszeń - pomniejszenie do wielkości całej mapy,
+  // przesuwanie przy powiększaniu do krawędzi mapy nie dalej”. Najmniejszy zoom = cały podkład mieści się w ramce (liczony od nowa przy każdej zmianie ramki),
+  // nie mniejszy niż potrzeba widokowi „całe jezioro”; przesuwanie kończy się na krawędzi podkładu (maxBounds bez zapasu, sztywno).
+  function pilnujZoomu() {
+    const r = mapa.getSize(); if (!r.x || !r.y) return;
+    const snap = mapa.options.zoomSnap; mapa.options.zoomSnap = 0; let z;
+    try { z = mapa.getBoundsZoom(granice, false); try { z = Math.min(z, mapa.getBoundsZoom(jezioro, false, L.point(60, 60))); } catch (e) {} } finally { mapa.options.zoomSnap = snap; }
+    if (isFinite(z) && Math.abs(z - mapa.getMinZoom()) > 0.01) mapa.setMinZoom(Math.min(z, mapa.getMaxZoom()));
+  }
+  mapa.on('resize', pilnujZoomu); mapa.whenReady(pilnujZoomu);
   mapa.createPane('podklad').style.zIndex = 300;
   // A1 (R-460): podkład stopniowo. Wydanie (skrypty/wydanie_www.py) podaje window.JASIEN_PODKLAD = {lq: 'data:…' (rozmyty podgląd wpisany w stronę),
   // maly: adres lekkiej wersji, malySzer: jej szerokość [px], duzy: adres pełnej wersji}; bez tego (sam podgląd, bez wydania) – jeden plik img/podklad.jpg jak dotąd.
@@ -783,7 +936,16 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
     mapa.on('zoomend', sprawdzPodklad); mapaGotowa.then(() => setTimeout(sprawdzPodklad, 1500));
   }
   const jezioro = L.latLngBounds(D.jezioro.flat(2));
-  mapa.fitBounds(jezioro, {animate: false});
+  // KOMPUTER (04.12, Andrzej: „sterowanie rejsem zasłania część południową jeziora”, widok „całe jezioro” ucięty u dołu): na szerokim ekranie
+  // „całe jezioro” to obrys jeziora RAZEM ze wszystkimi kwadratami miejsc (Soszyca na południu, Zawiaty na północy, Jasień na wschodzie),
+  // z zapasem na znaki, dopasowany co do piksela (bez skoku zoomu co 0,25 – panel mapy ma proporcje jeziora). Telefon: bez zmian.
+  const szeroki = matchMedia('(min-width: 900px)'), jezZnaki = L.latLngBounds(jezioro.getSouthWest(), jezioro.getNorthEast()); D.miejsca.forEach(m => jezZnaki.extend(m.p));
+  function caleJezioro(lot) {      // lot: brak – od razu; obiekt opcji – przelot (flyToBounds)
+    if (!szeroki.matches) { if (lot) mapa.flyToBounds(jezioro, lot); else mapa.fitBounds(jezioro, {animate: false}); return; }
+    const snap = mapa.options.zoomSnap, o = Object.assign({padding: [30, 30]}, lot || {animate: false}); mapa.options.zoomSnap = 0;
+    try { if (lot) mapa.flyToBounds(jezZnaki, o); else mapa.fitBounds(jezZnaki, o); } finally { mapa.options.zoomSnap = snap; }
+  }
+  caleJezioro();
 
   // --- warstwy stałe: miejsca i numery wysp ---
   const KOL = {baza: '#c8501e', wrak: '#c8501e', jedzenie: '#b5472a', sklep: '#7a4b9a', nocleg: '#17609e', inne: '#c98500'};
@@ -834,8 +996,8 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
   document.getElementById('plus').onclick = () => mapa.zoomIn();
   document.getElementById('minus').onclick = () => mapa.zoomOut();
   document.getElementById('cale').onclick = () => {      // ⤢: na mapie całe jezioro, w modelu 3D – powrót do kadru całego jeziora
-    if (!(w3d && S3)) { mapa.flyToBounds(jezioro); return; }
-    const O = S3.O, q = S3.kadr(0.42, 0.98), cel = {x: q.x, y: 0, z: q.z, th: 0.42, ph: 0.98, r: q.r}; lot = null; if (podroz) podroz.kam = null; O.ruszona = true;
+    if (!(w3d && S3)) { caleJezioro({}); return; }
+    const O = S3.O, dm = S3.dom(), q = S3.kadr(dm.th, dm.ph), cel = {x: q.x, y: 0, z: q.z, th: dm.th, ph: dm.ph, r: q.r}; lot = null; if (podroz) podroz.kam = null; O.ruszona = true;
     if (spokojnie) { O.cel.set(cel.x, 0, cel.z); O.th = cel.th; O.ph = cel.ph; O.r = cel.r; lotK = null; } else lotK = {t0: performance.now(), czas: 900, od: {x: O.cel.x, y: O.cel.y, z: O.cel.z, th: O.th, ph: O.ph, r: O.r}, do: cel};
     odswiez(ZYCIE_MS);
   };
@@ -878,30 +1040,30 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
   // 1) suwak przed/po: zdjęcie z drona ↔ gotowy render modelu z tego samego miejsca i pod tym samym kątem, z wodą dawnej epoki
   //    (dane/czas.json i img/czas/*.jpg ze skryptów skrypty/czas_kamery.py i skrypty/czas_rendery.js);
   // 2) karty „Z dziejów jeziora” przy najbliższym istniejącym przystanku.
-  // [FM] = Florek W., Majewski M. 2008, Landform Analysis 7: 35–42. Lata = wiek radiowęglowy BP, bez kalibracji („ok. X tys. lat temu”).
+  // [FM] = Florek W., Majewski M. 2008, Landform Analysis 7: 35–42. Lata = kalendarzowe (od 04.12.2026): daty radiowęglowe i oś ryc. 5 przeliczone krzywą IntCal20 (skrypty/kalibracja_14c.py); pierwotne daty w polach zrodlo.
   const DZIEJE = {
-    // „Wyspa położona koło Łupawska” z [FM] ryc. 2 – niewielka, niska wysepka (ok. 0,5 m nad wodą), wyłoniła się ok. 500 BP – to PRAWDOPODOBNIE
+    // „Wyspa położona koło Łupawska” z [FM] ryc. 2 – niewielka, niska wysepka (ok. 0,5 m nad wodą), wyłoniła się ok. 600 lat temu (data radiowęglowa 500±80 BP) – to PRAWDOPODOBNIE
     // Wyspa z kutrem (nr 3), jej niska, południowo-zachodnia część (decyzja Andrzeja 2–3.12.2026, wątek R-463; zapis z 02.12 o wyspie nr 5 odwołany).
     // Autorzy nie podają nazwy wyspy – zawsze piszemy „prawdopodobnie”. Stanowisko „Łupawsko” leży przy tej wyspie, ok. 1,1 km na NE od przystani.
-    // Daty pochodzą z profilu PRZY wysepce, nie wszystkie z niej samej. Karta stoi przy przystanku „Wyspa z kutrem”. Torf 9200±140 BP = po kalibracji ok. 10,4 tys. lat.
+    // Daty pochodzą z profilu PRZY wysepce, nie wszystkie z niej samej. Karta stoi przy przystanku „Wyspa z kutrem”. Torf: data radiowęglowa 9200±140 BP = po kalibracji ok. 10,4 tys. lat.
     'Wyspa z kutrem': {tyt: 'Wyspa z kutrem: dno, które pamięta ponad 10 tysięcy lat', tekst: [
-      tx('wyspa_lupawsko', 'Niewielka, niska wysepka koło Łupawska – prawdopodobnie Wyspa z kutrem (nr 3), jej niska część południowo-zachodnia – wyłoniła się z wody ok. 500 lat temu, gdy skończył się okres wysokiej wody. Na jej piaszczystej powierzchni zaczął rosnąć torf (500±80 BP), a wkrótce, ok. XV w., zajęła ją olszyna.'),
-      tx('wyspa_profil', 'Prawdopodobnie przy Wyspie z kutrem (nr 3) badacze opisali profil osadów z 9 datami radiowęglowymi – od 9200±140 BP (po kalibracji ok. 10,4 tys. lat temu) do ok. 500 lat temu. Większość próbek pochodzi z dna obok wyspy, nie z niej samej.')],
-      zrodlo: '[FM] s. 37 (Gd-2838), s. 41 (Gd-6084), ryc. 2 na s. 38. Wiek radiowęglowy; olszyna po kalibracji to mniej więcej XIV–XVI/XVII w., a najstarszy torf (9200±140 BP) ma po kalibracji ok. 10,4 tys. lat. Artykuł nie podaje nazwy ani współrzędnych wyspy. To, że chodzi prawdopodobnie o Wyspę z kutrem, ustaliło ekajaki.pl: linię przekroju z ryciny 1 nałożyliśmy na obrysy wysp. Linia przekroju w trybie „Głębiny” jest przybliżona.',
+      tx('wyspa_lupawsko', 'Niewielka, niska wysepka koło Łupawska – prawdopodobnie Wyspa z kutrem (nr 3), jej niska część południowo-zachodnia – wyłoniła się z wody ok. 600 lat temu, gdy skończył się okres wysokiej wody. Na jej piaszczystej powierzchni zaczął rosnąć torf, a wkrótce, ok. XV w., zajęła ją olszyna.'),
+      tx('wyspa_profil', 'Prawdopodobnie przy Wyspie z kutrem (nr 3) badacze opisali profil osadów z 9 datami radiowęglowymi – w latach kalendarzowych od ok. 10,4 tys. do ok. 600 lat temu. Większość próbek pochodzi z dna obok wyspy, nie z niej samej.')],
+      zrodlo: '[FM] s. 37 (Gd-2838), s. 41 (Gd-6084), ryc. 2 na s. 38. Daty radiowęglowe: 500±80 BP (torf na wysepce) i 9200±140 BP (najstarszy torf w profilu); przeliczone na lata kalendarzowe krzywą IntCal20, podajemy wartość środkową. Olszyna to mniej więcej XIV–XVII w. Artykuł nie podaje nazwy ani współrzędnych wyspy. To, że chodzi prawdopodobnie o Wyspę z kutrem, ustaliło ekajaki.pl: linię przekroju z ryciny 1 nałożyliśmy na obrysy wysp. Linia przekroju w trybie „Głębiny” jest przybliżona.',
       link: ['#glebiny?przekroj', 'Zobacz przekrój przy Wyspie z kutrem']},
     'Widok na koniec jeziora': {tyt: 'Zawiaty: tędy jezioro odpływa', tekst: [
-      'Na północnym końcu Jasienia, w Zawiatach, Łupawa wypływa z jeziora ku Bałtykowi. Tędy uchodził nadmiar wody już pod koniec epoki lodowej, ok. 13 tys. lat temu.',
-      'We wczesnym holocenie lustro opadło ok. 4,7 m i jezioro straciło odpływ. Ok. 7,4 tys. lat temu woda wróciła prawie do dzisiejszego poziomu (7410±140 BP, data z profilu przy Łupawsku) i przypuszczalnie wtedy Łupawa znów zaczęła odpływać na północ.',
+      'Na północnym końcu Jasienia, w Zawiatach, Łupawa wypływa z jeziora ku Bałtykowi. Tędy uchodził nadmiar wody już pod koniec epoki lodowej, ok. 15,6 tys. lat temu.',
+      'We wczesnym holocenie lustro opadło ok. 4,7 m i jezioro straciło odpływ. Ok. 8,3 tys. lat temu woda wróciła prawie do dzisiejszego poziomu (data z profilu przy Łupawsku) i przypuszczalnie wtedy Łupawa znów zaczęła odpływać na północ.',
       'Tuż za wypływem rzeka wdarła się do zarastającego jeziorka w zagłębieniu po bryle lodu i usypała piaski i żwiry. Dzisiejsze koryto przy Zawiatach jest wcięte ok. 1,5 m głębiej niż w okresie atlantyckim – w głównej mierze po kilkakrotnym prostowaniu i pogłębianiu Łupawy w XX wieku.'],
-      zrodlo: '[FM] s. 37 (odpływ ku północy, ustanie odpływu), s. 40 (Gd-2834; stanowisko Zawiaty, Gd-2245), s. 41 (koryto wcięte ok. 1,5 m).',
-      link: ['#glebiny?epoka=112', 'Zobacz jezioro sprzed ok. 7,4 tys. lat']},
+      zrodlo: '[FM] s. 37 (odpływ ku północy, ustanie odpływu), s. 40 (data radiowęglowa 7410±140 BP, Gd-2834; stanowisko Zawiaty, Gd-2245), s. 41 (koryto wcięte ok. 1,5 m). Lata kalendarzowe: kalibracja IntCal20, wartość środkowa.',
+      link: ['#glebiny?epoka=112', 'Zobacz jezioro sprzed ok. 8,3 tys. lat']},
     // DO POTWIERDZENIA: położenie terasy odczytane z kropki na [FM] ryc. 1, s. 37 (wschodni brzeg, ok. 1,2 km na S od Kłosów; ±200 m).
     // Najbliższy istniejący przystanek to „Mielizna z szuwarami” (ok. 400 m). Terasy NIE przypisujemy epoce 113,5 m (recenzja pkt 5): link prowadzi do roku na krzywej ryc. 5.
     'Mielizna z szuwarami': {tyt: 'Terasa z czasów wędrówek ludów', tekst: [
       'Na wschodnim brzegu Jasienia Północnego, kilkaset metrów stąd na północny wschód, badacze opisali terasę jeziorną: płaski stopień z piasku usypany przez fale przy dawnym brzegu.',
-      tx('terasa_1440', 'Terasa jeziorna na obrzeżu Jasienia Północnego powstała w okresie wędrówek ludów (1440±50 BP), gdy po niskiej wodzie ok. 2,5 tys. lat temu poziom stopniowo się podnosił.') + ' Po kalibracji to mniej więcej VI–VII wiek n.e. – czas, gdy na Pomorze przybywali Słowianie.'],
-      zrodlo: '[FM] s. 40 (1440±50 BP, za Majewskim 2006), ryc. 3 na s. 39; położenie wg ryc. 1 na s. 37, przybliżone. Wiek radiowęglowy; wiek po kalibracji przybliżony.',
-      link: ['#glebiny?lat=1440', 'Zobacz jezioro ok. 1,4 tys. lat temu (krzywa ryc. 5)']},
+      tx('terasa_1440', 'Terasa jeziorna na obrzeżu Jasienia Północnego powstała w okresie wędrówek ludów, ok. 1,4 tys. lat temu, gdy po niskiej wodzie sprzed ok. 2,7 tys. lat poziom stopniowo się podnosił.') + ' To mniej więcej VI–VII wiek n.e. – czas, gdy na Pomorze przybywali Słowianie.'],
+      zrodlo: '[FM] s. 40 (daty radiowęglowe 1440±50 BP, za Majewskim 2006, i 2520±170 BP), ryc. 3 na s. 39; położenie wg ryc. 1 na s. 37, przybliżone. Lata kalendarzowe: kalibracja IntCal20, wartość środkowa.',
+      link: ['#glebiny?lat=1400', 'Zobacz jezioro ok. 1,4 tys. lat temu (krzywa ryc. 5)']},
   };
   const CZASY = CZ ? CZ.przystanki : [];
   const lataCzas = l => l >= 1000 ? 'ok. ' + String(Math.round(l / 100) / 10).replace('.', ',') + ' tys. lat temu' : 'ok. ' + l + ' lat temu';
@@ -1059,12 +1221,13 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
   function przewinTresc(el, zapas = 8, plynnie = false) {
     if (!el) return; const gl = glowaArk.offsetHeight, zach = plynnie && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto';
     if (telefon.matches) arkusz.scrollTo({top: Math.max(0, el.getBoundingClientRect().top - arkusz.getBoundingClientRect().top + arkusz.scrollTop - gl - zapas), behavior: zach});
-    else scrollTo({top: Math.max(0, el.getBoundingClientRect().top + scrollY - gl - zapas), behavior: zach});
+    else scrollTo({top: Math.max(0, el.getBoundingClientRect().top + scrollY - gl - zapas - naglowekK.offsetHeight), behavior: zach});      // komputer (04.12): nagłówek strony jest przyklejony u góry okna
   }
+  const naglowekK = document.querySelector('.naglowek');
   // panel automatu rejsu: na telefonie w pasku arkusza (pod skrótem karty), na komputerze na mapie
   const miejscePanelu = document.getElementById('panel-miejsce'), ramkaMapy = document.querySelector('.mapa-ramka');
-  function przeniesPanel() {      // telefon: ▶ stoi w wierszu tytułu (zajawka), tempo i liczniki pod spodem (widoczne w arkuszu pełnym); komputer: cały panel na mapie
-    const pn = document.getElementById('panel-rejsu'), b = document.getElementById('auto-start'), tel = telefon.matches, cel = tel ? miejscePanelu : ramkaMapy, gdzie = tel ? document.getElementById('start-miejsce') : pn;
+  function przeniesPanel() {      // telefon: ▶ stoi w wierszu tytułu (zajawka), tempo i liczniki pod spodem (widoczne w arkuszu pełnym); komputer (04.12): ▶ też w wierszu tytułu, tempo i licznik km obok – pasek rejsu nad kartami, nic na mapie
+    const pn = document.getElementById('panel-rejsu'), b = document.getElementById('auto-start'), tel = telefon.matches, cel = tel ? miejscePanelu : document.getElementById('panel-miejsce-k'), gdzie = document.getElementById('start-miejsce');
     if (pn.parentNode !== cel) cel.appendChild(pn); if (b.parentNode !== gdzie) gdzie.insertBefore(b, gdzie.firstChild);
     if (tel && !document.getElementById('rejs-pierscien')) gdzie.insertAdjacentHTML('beforeend', '<svg id="rejs-pierscien" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="tor" cx="32" cy="32" r="30"/><circle class="czas" cx="32" cy="32" r="30"/></svg>');      // pierścień: czas postoju do odpłynięcia
     if (!tel) ustawArkusz(0); else { mierzPeek(); ulozArkusz(false); } }
@@ -1242,6 +1405,8 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
       const k = mapa.getContainer().getBoundingClientRect(), b = przyciski.getBoundingClientRect(), jest = b.width > 0 && b.height > 0, pn = panelRejsu.getBoundingClientRect();
       const zx = jest ? Math.max(mx, Math.round(k.right - b.left) + 10) : mx, zy = jest ? Math.max(my, Math.round(b.bottom - k.top) + 10) : my;
       const zp = pn.width > 0 && pn.height > 0 && ramkaMapy.contains(panelRejsu) ? Math.max(my, Math.round(k.bottom - pn.top) + 10) : my;      // panel rejsu w lewym dolnym rogu
+      if (jest && !telefon.matches && b.left - k.left < k.right - b.right)      // komputer (04.12): przyciski mapy stoją w lewym górnym rogu – kadr obok nich albo pod nimi
+        return [{paddingTopLeft: [Math.max(mx, Math.round(b.right - k.left) + 10), my], paddingBottomRight: [mx, zp], maxZoom: mz}, {paddingTopLeft: [mx, zy], paddingBottomRight: [mx, zp], maxZoom: mz}];
       return [{paddingTopLeft: [mx, my], paddingBottomRight: [zx, zp], maxZoom: mz}, {paddingTopLeft: [mx, zy], paddingBottomRight: [mx, zp], maxZoom: mz}];
     }
     function margines(b, i) {
@@ -1598,7 +1763,7 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
     // Lot w toku liczył cel dla starej ramki (a zmiana rozmiaru potrafi go przerwać – Leaflet dosuwa mapę do maxBounds), więc sprawdzamy jeszcze raz po chwili.
     let tKadr = 0;
     function kadruj(n = 0) { clearTimeout(tKadr); if (!widoczny) return; if (stan.faza !== 'stoi' || lot || zoomAnim) { if (n < 6) tKadr = setTimeout(() => kadruj(n + 1), 700); return; }
-      if (stan.cel >= 0) { stan.kamNa = null; dopasujTemat(stan.cel); } else if (stan.s < 1) mapa.fitBounds(jezioro, {animate: false});
+      if (stan.cel >= 0) { stan.kamNa = null; dopasujTemat(stan.cel); } else if (stan.s < 1) caleJezioro();
       if (n < 3) tKadr = setTimeout(() => kadruj(n + 1), 1500); }      // kontrola: własne dosuwanie mapy przez Leafleta (maxBounds) potrafi przerwać przelot
     mapa.on('dragstart', () => clearTimeout(tKadr));      // ktoś sam przesuwa mapę – nie poprawiamy kadru za niego
     const api = {cel, pokaz, wstrzymaj, ustawTempo, kadruj, sPrz, DL, s: () => stan.s, tempo: () => stan.tempo, naPrzystanku: null};
@@ -1609,11 +1774,12 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
   // i staje się aktywna. W tym czasie obserwator kart milczy – przewijanie jest programowe. Ręczne przewinięcie (kółko, dotyk, klawisze) to pauza
   // i powrót do sterowania przewijaniem. Tempo mnoży wiosłowanie, lot kamery i postój.
   const panel = document.getElementById('panel-rejsu'), bAuto = document.getElementById('auto-start'), bWolniej = document.getElementById('auto-wolniej'), bSzybciej = document.getElementById('auto-szybciej'), tTempo = document.getElementById('auto-tempo');
-  const TEMPA = [0.5, 1, 2, 4], auto = {wl: false, cel: -1, postoj: null};
+  const TEMPA = [0.5, 1, 2, 4], auto = {wl: false, cel: -1, postoj: null}, bGlowny = document.getElementById('rejs-glowny'), elWstep = document.getElementById('rejs-wstep');
   let tempoNr = 1, ignorujDo = 0;
   function przyciskAuto() {
     bAuto.setAttribute('aria-pressed', auto.wl); bAuto.setAttribute('aria-label', auto.wl ? 'Pauza' : 'Start rejsu');
     bAuto.innerHTML = auto.wl ? '<span aria-hidden="true">❚❚</span><span class="slowo"> Pauza</span>' : '<span aria-hidden="true">▶</span><span class="slowo"> Start</span>';
+    bGlowny.innerHTML = auto.wl ? '<span aria-hidden="true">❚❚</span> Zatrzymaj rejs' : '<span aria-hidden="true">▶</span> ' + (rejs.s() > 0.5 && rejs.s() < rejs.DL - 0.5 ? 'Płyń dalej' : 'Popłyń w rejs');      // przycisk główny we wstępie (komputer)
     blokadaMapy();
   }
   function przewinDo(i) {      // karta tuż pod głową arkusza (telefon) albo u góry okna (szeroki ekran)
@@ -1624,7 +1790,7 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
     if (tryb === 'rejs') { if (!odplywa) rejs.kadruj(); return; }      // odpływamy: kadr zaraz ustawi silnik (droga naprzód), nie wracamy do kadru przystanku
     if (tryb === 'glebiny' && tonNr && performance.now() < tonDo) { plyn(znTonie[tonNr].getLatLng(), 15.5); return; }
     if (tryb === 'wyspy' && wyspaNr) { plyn(W(wyspaNr).okno); return; }
-    if (performance.now() > lotGrupyDo && mapa.getZoom() <= mapa.getBoundsZoom(jezioro) + 0.6) mapa.fitBounds(jezioro, {animate: false});      // widok ogólny: całe jezioro w nowej ramce; przybliżonej mapy nie ruszamy
+    if (performance.now() > lotGrupyDo && mapa.getZoom() <= mapa.getBoundsZoom(jezioro) + 0.6) caleJezioro();      // widok ogólny: całe jezioro w nowej ramce; przybliżonej mapy nie ruszamy
   };
   poZmianieArkusza = (s, byl) => {      // połowa: karta bieżącego przystanku staje pod głową (widać zdjęcie); model 3D odsłonięty – klatka
     if (s < 2) odswiez(300); if (tryb === 'rejs' && s > 0 && byl === 0) { if (biezacy < 0) aktywuj(przyKajaku()); przewinTresc(karta(biezacy), 8); }      // karta przystanku, przy którym stoi kajak (nigdy „z powrotem na 1”)
@@ -1658,7 +1824,7 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
   bTempoMapa.onclick = () => ustawTempoNr((tempoNr + 1) % TEMPA.length);
   REJS.forEach(() => { const e = document.createElement('i'); e.appendChild(document.createElement('b')); document.getElementById('rejs-postep').appendChild(e); segP.push(e); });
   rejsRuch = s => {      // pasek 16 odcinków: wypełnione – za nami, bieżący wypełnia się w miarę drogi, wyższy – przystanek z karty; DOM tylko przy zmianie
-    if (!telefon.matches) return; const P = rejs.sPrz; let n = 0; while (n < P.length && P[n] <= s + 0.5) n++;
+    const P = rejs.sPrz; let n = 0; while (n < P.length && P[n] <= s + 0.5) n++;      // 04.12: ten sam pasek także na komputerze (w pasku rejsu nad kartami)
     const u = n > 0 && n < P.length ? Math.max(0, Math.min(1, (s - P[n - 1]) / (P[n] - P[n - 1]))) : 0, klucz = n + ':' + u.toFixed(2) + ':' + biezacy; if (klucz === segOst) return; segOst = klucz;
     segP.forEach((e, k) => { e.classList.toggle('za', k < n); e.classList.toggle('tu', k === Math.max(0, biezacy)); e.firstChild.style.transform = k === n ? 'scaleX(' + u.toFixed(2) + ')' : ''; });
   };
@@ -1767,10 +1933,25 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
     autoStop(false); rejs.wstrzymaj(); if (!telefon.matches) biezacy = -1;      // telefon: pauza nigdy nie zeruje przystanku (audyt 03.12: rozwinięcie arkusza po pauzie cofało rejs na przystanek 1)
   };
   ['wheel', 'touchmove', 'keydown'].forEach(t => window.addEventListener(t, recznie, {passive: true}));
-  function rejsTryb(tak) { rejs.pokaz(tak); panel.hidden = !tak; korzen.classList.toggle('w-rejsie', tak); if (!tak) { if (auto.wl) autoStop(false); pokazAktywny(-1); koniecRejsu(false); zetonRejsu++; wDrodze = rejsPauza = odplywa = false; etykietaRejsu(); } blokadaMapy(); }
+  // --- KOMPUTER (04.12): wstęp z przyciskiem głównym, pasek rejsu nad kartami, kartę wybiera „linia czytania” ---
+  // Przycisk główny = ten sam automat co ▶ w pasku; po starcie treść przewija się do kart, żeby pasek rejsu (stan, pauza, tempo) stanął pod nagłówkiem.
+  bGlowny.onclick = () => { const gra = auto.wl; bAuto.onclick(); if (!gra && auto.wl && !telefon.matches) przewinDo(Math.max(0, biezacy < 0 ? przyKajaku() : biezacy)); };
+  document.getElementById('rw-tyt').textContent = M.pow_ha + ' hektarów wody, osiem wysp i ani jednej motorówki';
+  document.getElementById('rw-ile').textContent = REJS.length + ' przystanków, ok. ' + Math.round(M.petla.dl_m / 1000) + ' km';
+  document.getElementById('rw-zdj').innerHTML = '<img data-src="' + obraz(M.otwarcie[0], 640) + '" alt="Jezioro Jasień z lotu ptaka: wyspy na południowej części jeziora" width="' + M.otwarcie[1] + '" height="' + M.otwarcie[2] + '">';
+  // Karty na komputerze są niskie (zdjęcie obok tekstu) i widać ich kilka naraz, więc o bieżącym przystanku decyduje nie „która karta jest najbardziej widoczna”,
+  // tylko która przecina linię czytania tuż pod paskiem rejsu. Nad kartami (widać wstęp) nic się nie dzieje – mapa zostaje na całym jeziorze.
+  let rafLinia = 0;
+  const liniaCzytania = () => { rafLinia = 0; if (telefon.matches || tryb !== 'rejs' || auto.wl || performance.now() < ignorujDo) return;
+    const y = glowaArk.getBoundingClientRect().bottom + Math.min(150, innerHeight * 0.2); if (pojemnik.getBoundingClientRect().top > y) return;
+    for (const e of pojemnik.children) if (e.getBoundingClientRect().bottom > y) { doPrzystanku(+e.dataset.i); return; } };
+  addEventListener('scroll', () => { if (!rafLinia) rafLinia = requestAnimationFrame(liniaCzytania); }, {passive: true});
+  // szeroki ekran: ramka mapy zmienia szerokość z trybem (mapa płaska – wąska jak jezioro, model 3D – szeroka) i z oknem: mapa i kadr od nowa
+  let tRamkaK = 0; new ResizeObserver(() => { if (telefon.matches) return; clearTimeout(tRamkaK); tRamkaK = setTimeout(() => { mapa.invalidateSize({animate: false}); if (poRamce) poRamce(); obiektUloz(); }, 60); }).observe(ramkaMapy);
+  function rejsTryb(tak) { rejs.pokaz(tak); panel.hidden = !tak; elWstep.hidden = !tak; korzen.classList.toggle('w-rejsie', tak); if (!tak) { if (auto.wl) autoStop(false); pokazAktywny(-1); koniecRejsu(false); zetonRejsu++; wDrodze = rejsPauza = odplywa = false; etykietaRejsu(); } blokadaMapy(); }
   korzen.classList.add('w-rejsie');
   // telefon: karty wybiera przewijanie tylko w lekturze na cały ekran (arkusz pełny); w zajawce i w połowie o karcie decydują ▶, ‹ › i przesunięcie palcem
-  const obs = new IntersectionObserver(wp => { if (auto.wl || performance.now() < ignorujDo || (telefon.matches && stanArk !== 2 && !bokiem.matches)) return; const widoczne = wp.filter(w => w.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]; if (widoczne) doPrzystanku(+widoczne.target.dataset.i); }, {threshold: [0.55, 0.8]});
+  const obs = new IntersectionObserver(wp => { if (!telefon.matches || auto.wl || performance.now() < ignorujDo || (stanArk !== 2 && !bokiem.matches)) return; /* komputer: linia czytania (wyżej) */ const widoczne = wp.filter(w => w.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]; if (widoczne) doPrzystanku(+widoczne.target.dataset.i); }, {threshold: [0.55, 0.8]});
   pojemnik.querySelectorAll('.przystanek').forEach(e => obs.observe(e));
   // ‹ › w pasku arkusza: poprzedni / następny przystanek – kajak płynie, karta staje pod głową arkusza
   // --- karta obiektu z mapy: jedna informacja o klikniętym numerze wyspy albo kwadracie; zamyka ją ✕, Esc, kliknięcie obok, zmiana trybu ---
@@ -1839,9 +2020,10 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
   const PRZEW = 5, MD = M.model, spokojnie = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let S3 = null, w3d = false, klatka = 0, poziom = 0, anim = null, budowa3D = null, zet3D = 0;
   let czasLat = null, podroz = null, odtwarzanie = null, EP = null, DZIS = 112.7;
+  let kadrSam = null;      // kadr, na którym stoi kamera, policzony od nowa do bieżącego pola (funkcja); null = modelem obrócił człowiek albo kadr nie jest samoczynny
   let lotK = null, ciecieWl = false, przekladaniecGotowy = false, PROLOG = null, rysKryje = false, pokazWl = false;      // rysKryje: pole modelu zasłania przekrój 2D prologu – WebGL wtedy nie rysuje      // PROLOG: „Jak powstała rynna” – stan bieżącego kroku zlodowacenia (null = wyłączony)      // ETAP 2: przelot kamery do przekroju, stan „Przetnij jezioro”
-  const PRp = fetch('dane/przekroje.3371e70386.json').then(r => (r.ok ? r.json() : null)).catch(() => null);      // ETAP 2: przekroje [FM] ryc. 2 i [P] ryc. 3 (skrypty/przekroje_strona.py)
-  const wstega = document.getElementById('wstega'), EPp = fetch('dane/epoki.f1667b1b7b.json').then(r => (r.ok ? r.json() : null)).catch(() => null);      // maszyna czasu (R-460): lata temu (null = wyłączona), przelot do epoki, pokaz 13 000 lat
+  const PRp = fetch('dane/przekroje.77fa7cefe2.json').then(r => (r.ok ? r.json() : null)).catch(() => null);      // ETAP 2: przekroje [FM] ryc. 2 i [P] ryc. 3 (skrypty/przekroje_strona.py)
+  const wstega = document.getElementById('wstega'), EPp = fetch('dane/epoki.5689e80ab1.json').then(r => (r.ok ? r.json() : null)).catch(() => null);      // maszyna czasu (R-460): lata temu (null = wyłączona), przelot do epoki, pokaz 15 000 lat
   const etyk = document.getElementById('etykiety'), bLot = document.getElementById('lot');
   const naModel = (e, n, h) => new THREE.Vector3((e - MD.x0) / 1000 - MD.szer_m / 2000, (h || 0) * PRZEW / 1000, (MD.y1 - n) / 1000 - MD.wys_m / 2000);
   // Budowa modelu 3D mieszka w glebiny.js (window.JASIEN_ZBUDUJ3D) – A3: leniwe ładowanie; tu zostaje sterowanie.
@@ -1886,7 +2068,7 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
     odswiez(ZYCIE_MS);
   }
   const zbudujModel = () => zaladuj3D().then(() => window.JASIEN_ZBUDUJ3D({scena, etyk, podp, D, MD, PRZEW, naModel, spokojnie, PRp, obraz, wezObraz, telefon: () => telefon.matches,
-    poziom: () => poziom, prolog: () => PROLOG, przerwijLoty: () => { if (PROLOG) PROLOG.reczna = true; lot = null; lotK = null; if (podroz) podroz.kam = null; }, odswiez, dotyk: dotyk3D, wolnoRysowac, zapasDol: () => (pokazWl ? pokazDol : 0),
+    poziom: () => poziom, prolog: () => PROLOG, przerwijLoty: () => { if (PROLOG) PROLOG.reczna = true; lot = null; lotK = null; if (podroz) podroz.kam = null; kadrSam = null; }, odswiez, dotyk: dotyk3D, wolnoRysowac, zapasDol: () => (pokazWl ? pokazDol : 0),
     stukniecie: () => { if (telefon.matches && stanArk > 0) ustawArkusz(0); }}));
   // prefetch: po wczytaniu strony, w bezczynności – nie przy oszczędzaniu danych ani na 2G; dotknięcie kafla „Głębiny” startuje ładowanie od razu
   { const lacze = navigator.connection || {}, wolno = !lacze.saveData && !/(^|-)2g$/.test(lacze.effectiveType || '');
@@ -1914,7 +2096,7 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
     if (lot) klatkaLotu(t);
     else if (podroz) krokPodrozy(t);
     else if (anim) { const u = Math.min(1, (t - anim.t0) / anim.czas), e = u * u * (3 - 2 * u); ustawPoziom(anim.od + (anim.doP - anim.od) * e, true); if (u >= 1) { anim = null; bSpusc.textContent = poziom > 1 ? '◀ Napełnij jezioro' : '▶ Spuść wodę'; if (pokazWl) napisOdswiez(); } }      // napis na scenie: stan końcowy zamiast „Woda opada”
-    if (!S3.O.ruszona && !spokojnie && !lot && !podroz && !lotK) { const O = S3.O; O.th += 0.072 * dt; const q = S3.kadr(O.th, O.ph); O.r += (q.r - O.r) * 0.08; O.cel.x += (q.x - O.cel.x) * 0.08; O.cel.z += (q.z - O.cel.z) * 0.08; }
+    if (!S3.O.ruszona && !spokojnie && !lot && !podroz && !lotK) { const O = S3.O, dm = S3.dom(); if (dm.pion) O.th += (dm.th + 0.16 * Math.sin(t * 0.00028) - O.th) * 0.04; else O.th += 0.072 * dt; const q = S3.kadr(O.th, O.ph); O.r += (q.r - O.r) * 0.08; O.cel.x += (q.x - O.cel.x) * 0.08; O.cel.z += (q.z - O.cel.z) * 0.08; }
     S3.epoka(czasLat == null ? null : {lod: lodCzas(czasLat), odp: odpCzas(czasLat), poz: poziom, dawne: czasLat >= 150});
     if (lotK) krokKamery(t);
     S3.pod(poziom); S3.ciecieKlatka(poziom);
@@ -1974,7 +2156,7 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
       clearTimeout(tc);
       podp.textContent = PODP_TXT;
       if (z !== zet3D || (tak && tryb !== 'glebiny')) { if (!w3d) podp.hidden = true; return; } }      // w czasie ładowania ktoś zmienił tryb albo widok – wygrywa późniejsza decyzja
-    w3d = tak; document.querySelector('.mapa-ramka').classList.toggle('trojwymiar', tak); scena.hidden = !tak; etyk.hidden = !tak; wstega.hidden = !tak || !EP; podp.hidden = !tak || (S3 && S3.O.ruszona); document.getElementById('mapa').style.visibility = tak ? 'hidden' : 'visible';
+    w3d = tak; document.querySelector('.mapa-ramka').classList.toggle('trojwymiar', tak); korzen.classList.toggle('model-3d', tak); scena.hidden = !tak; etyk.hidden = !tak; wstega.hidden = !tak || !EP; podp.hidden = !tak || (S3 && S3.O.ruszona); document.getElementById('mapa').style.visibility = tak ? 'hidden' : 'visible';
     ['plus', 'minus'].forEach(id => { document.getElementById(id).hidden = tak; });
     bWidok.innerHTML = tak ? '<span class="dl">mapa płaska</span><span class="kr" aria-hidden="true">2D</span>' : '<span class="dl">model 3D</span><span class="kr" aria-hidden="true">3D</span>'; bWidok.setAttribute('aria-label', tak ? 'Mapa płaska' : 'Model 3D'); cancelAnimationFrame(klatka); if (!tak) { lot = null; if (PROLOG) grajStop(); if (pokazWl) pokazStop(); if (ciecieWl) tnij(false); }
     klatka = 0; if (tak) { S3.rozmiar(); odswiez(ZYCIE_MS); }
@@ -1987,11 +2169,11 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
     .map(x => '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>').join('');
   // --- MASZYNA CZASU (R-460, pomysł flagowy) ---
   // Dane: dane/epoki.json ze skryptu skrypty/epoki.py: 5 poziomów lustra z [FM] ryc. 4 (s. 40), krzywa z [FM] ryc. 5 (s. 40; odczyt z wykresu,
-  // przybliżony), tabela poziom → ha / mln m³ / liczba jeziorek (nasze obliczenie z NMT i batymetrii). Lata = wiek radiowęglowy BP.
+  // przybliżony), tabela poziom → ha / mln m³ / liczba jeziorek (nasze obliczenie z NMT i batymetrii). Lata = kalendarzowe (oś ryc. 5 przeliczona krzywą IntCal20, skrypty/epoki_wspolne.py).
   // [FM] = Florek W., Majewski M. 2008, Landform Analysis 7: 35–42. Na modelu: uPoziom = obniżenie wody względem dziś, czyli DZIS − poziom epoki.
   const bCzas = document.getElementById('czas'), oLat = document.getElementById('czas-lat'), oPoz = document.getElementById('czas-poziom'), elLiczby = document.getElementById('czas-liczby');
   const bGraj = document.getElementById('czas-graj'), elEpoki = document.getElementById('epoki'), elOpis = document.getElementById('scena-opis'), elOgl = document.getElementById('czas-ogl');
-  const LAT_MAX = 13000, GRAJ_TXT = '▶ 13 000 lat w 40 sekund';
+  const LAT_MAX = 15600, GRAJ_TXT = '▶ 15 000 lat w 40 sekund';      // 04.12.2026: oś w latach kalendarzowych (13 tys. lat radiowęglowych = ok. 15,6 tys. kalendarzowych)
   const fmt = (x, d) => x.toFixed(d).replace('.', ',').replace('-', '−');
   // Sceny (po recenzji 2.12, decyzje a i c): przycisk = nazwa jak na tablicy, poziom z [FM] ryc. 4 i okrągły wiek z epoki.json (lat_napis);
   // suwak lat i wstęga = krzywa [FM] ryc. 5. Scena stawia wodę na poziomie ryc. 4 (liczniki = epoki.json), przelot płynnie przechodzi od krzywej do tego poziomu.
@@ -1999,17 +2181,17 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
   // odległość (ujemna = ułamek widoku całego jeziora). Sceny 116 m, 108 m i dziś mają TEN SAM kadr całego jeziora – widać, jak jezioro rośnie i maleje (C3, C5).
   const FAKTY = {
     vistulian: ['Najniższą część rynny zajmował rozległy, zapewne płytki zbiornik; na jego dnie osadzały się iły warwowe. Głęboką rynnę konserwował jeszcze martwy lód – na modelu go nie rysujemy, a woda rozlana nad dzisiejszym dnem to uproszczenie.', '[FM] s. 36–37; poziom 116,0 m: ryc. 4, s. 40'],
-    preboreal: [tx('preboreal_pierwsze_torfy', 'Pierwsze torfy w zagłębieniach rynny, np. Zawiaty 9360±70 BP i Łupawsko 9200±140 BP; na obrzeżach rynny spąg torfu ma od 10 050±120 do 8510±150 BP.') + ' Obniżenie lustra sięgnęło 108 m n.p.m., a być może było większe. Białe bryły na modelu to wizualizacja poglądowa.', '[FM] s. 37; poziom: ryc. 4, s. 40'],
-    atlantyk: ['Martwy lód wytapiał się szybko, a lustro podnosiło się przez cały okres borealny i początek atlantyckiego. Ok. 7410±140 BP poziom był już tylko minimalnie niższy od dzisiejszego; przypuszczalnie wtedy Łupawa wznowiła odpływ ku północy.', '[FM] s. 35 i 38–40; poziom 112,0 m: ryc. 4'],
-    subatlantyk: ['Śladem wyższej wody jest warstwa piasku z muszlami na torfie przy Łupawsku. Wysokie stany to schyłek atlantyku i ok. 1090–500 BP; subboreał i początek subatlantyku to obniżenia (2520±170 BP – poniżej dzisiejszego lustra).', '[FM] s. 40–41; poziom 113,5 m: ryc. 4 (kolumna „AT3 i Sa2”)'],
+    preboreal: [tx('preboreal_pierwsze_torfy', 'Pierwsze torfy w zagłębieniach rynny zaczęły rosnąć ok. 10,6 tys. lat temu (Zawiaty) i ok. 10,4 tys. lat temu (Łupawsko); na obrzeżach rynny spąg torfu ma od ok. 11,7 do ok. 9,6 tys. lat.') + ' Obniżenie lustra sięgnęło 108 m n.p.m., a być może było większe. Białe bryły na modelu to wizualizacja poglądowa.', '[FM] s. 37 (daty radiowęglowe: Zawiaty 9360±70 BP, Łupawsko 9200±140 BP, obrzeża od 10 050±120 do 8510±150 BP; kalibracja IntCal20); poziom: ryc. 4, s. 40'],
+    atlantyk: ['Martwy lód wytapiał się szybko, a lustro podnosiło się przez cały okres borealny i początek atlantyckiego. Ok. 8,3 tys. lat temu poziom był już tylko minimalnie niższy od dzisiejszego; przypuszczalnie wtedy Łupawa wznowiła odpływ ku północy.', '[FM] s. 35 i 38–40 (data radiowęglowa 7410±140 BP, kalibracja IntCal20); poziom 112,0 m: ryc. 4'],
+    subatlantyk: ['Śladem wyższej wody jest warstwa piasku z muszlami na torfie przy Łupawsku. Wysokie stany to schyłek atlantyku i ok. 1,1–0,6 tys. lat temu; subboreał i początek subatlantyku to obniżenia (ok. 2,7 tys. lat temu woda stała poniżej dzisiejszego lustra).', '[FM] s. 40–41 (daty radiowęglowe 1090±140, 500±80 i 2520±170 BP; kalibracja IntCal20); poziom 113,5 m: ryc. 4 (kolumna „AT3 i Sa2”)'],
     dzis: ['Koryto Łupawy w Zawiatach jest dziś wcięte ok. 1,5 m głębiej niż w okresie atlantyckim, w głównej mierze przez kilkakrotne prostowanie i pogłębianie w XX w.', '[FM] s. 35 i 41; poziom 112,7 m: ryc. 4']
   };
   const KADR_CALY = [409300, 715600, 0.25, 0.95, -1];
   const KAMERA = {vistulian: KADR_CALY, preboreal: KADR_CALY, atlantyk: [410020, 718700, 0.3, 1.0, 3.8], subatlantyk: [408900, 713500, 1.1, 1.02, 3.9], dzis: KADR_CALY};
-  // bryły martwego lodu: tylko wokół sceny ok. 10 tys. lat (wczesny holocen), wytopione do ok. 7,4 tys.; przy 116 m opis brył nie obiecuje (C3)
-  const lodCzas = l => l < 7400 ? 0 : l < 8800 ? (l - 7400) / 1400 : l <= 10600 ? 1 : l < 11500 ? (11500 - l) / 900 : 0;
-  // odpływ Łupawy sterowany CZASEM (recenzja pkt 12): przed ok. 12 tys. lat i od ok. 7,4 tys. lat; między nimi jezioro bez odpływu ([FM] s. 35, 37)
-  const odpCzas = l => l >= 12000 ? 1 : l > 11500 ? (l - 11500) / 500 : l > 7900 ? 0 : l > 7400 ? (7900 - l) / 500 : 1;
+  // bryły martwego lodu: tylko wokół sceny ok. 11,6 tys. lat (wczesny holocen), wytopione do ok. 8,3 tys. (lata kalendarzowe; progi = dawne 11,5 / 10,6 / 8,8 / 7,4 tys. lat radiowęglowych po przeliczeniu); przy 116 m opis brył nie obiecuje (C3)
+  const lodCzas = l => l < 8300 ? 0 : l < 9900 ? (l - 8300) / 1600 : l <= 12650 ? 1 : l < 13450 ? (13450 - l) / 800 : 0;
+  // odpływ Łupawy sterowany CZASEM (recenzja pkt 12): przed ok. 14 tys. lat i od ok. 8,3 tys. lat (kalendarzowych; dawne 12 / 11,5 / 7,9 / 7,4 tys. lat radiowęglowych); między nimi jezioro bez odpływu ([FM] s. 35, 37)
+  const odpCzas = l => l >= 13950 ? 1 : l > 13450 ? (l - 13450) / 500 : l > 8800 ? 0 : l > 8300 ? (8800 - l) / 500 : 1;
   let SCENY = [], TAB = [], aktywna = -1, kropka = null, wLv = null, scenaNa = -1;      // scenaNa: indeks sceny, na której stoi maszyna (−1 = rok z suwaka)
   function poziomZ(lat) {      // krzywa [FM] ryc. 5: pary (lata temu malejąco, m n.p.m.), interpolacja liniowa
     const K = EP.krzywa; if (lat >= K[0][0]) return K[0][1];
@@ -2021,7 +2203,7 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
     let i = 1; while (T[i][0] < lv) i++; const a = T[i - 1], b = T[i], u = (lv - a[0]) / (b[0] - a[0]);
     return [lv, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u, u < 0.5 ? a[3] : b[3]];
   }
-  // wiek z suwaka: krok 50 lat zaokrąglamy tak, by nie pisać „ok. 50 lat temu” (BP liczone od 1950 r. – czytelnik zrozumiałby to jako lata 70.)
+  // wiek z suwaka: krok 50 lat zaokrąglamy tak, by nie pisać „ok. 50 lat temu” (koniec krzywej jest schematyczny – poniżej 150 lat piszemy „dziś”)
   const lataTekst = l => l < 150 ? 'dziś' : l < 1000 ? 'ok. ' + Math.round(l / 100) * 100 + ' lat temu' : 'ok. ' + fmt(Math.round(l / 100) / 10, Math.round(l / 100) % 10 ? 1 : 0) + ' tys. lat temu';
   const jezTekst = n => n === 1 ? 'jedno jezioro' : 'osobne zbiorniki (od 1 ha) – nasze obliczenie z dzisiejszego dna, uproszczenie';
   function pokazCzas() {      // odczyty, liczniki, przyciski epok, opis sceny i kropka na wstędze – z bieżącego czasLat (null = maszyna wyłączona: stan dzisiejszy)
@@ -2055,15 +2237,17 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
   function czasRecznie(lat) { grajStop(); podroz = null; anim = null; lot = null; ustawCzas(lat); }
   // przelot do epoki: rok jedzie po krzywej (woda rośnie i opada po drodze), kamera leci do kadru sceny; ograniczony ruch = skok
   const kameraTeraz = () => ({x: S3.O.cel.x, z: S3.O.cel.z, th: S3.O.th, ph: S3.O.ph, r: S3.O.r});
-  function kameraSceny(s) { const k = KAMERA[s.klucz]; if (!k) { const q = S3.kadr(0.42, 0.98); return {x: q.x, z: q.z, th: 0.42, ph: 0.98, r: q.r}; }
-    if (k[4] < 0) { const q = S3.kadr(k[2], k[3]); return {x: q.x, z: q.z, th: k[2], ph: k[3], r: -k[4] * q.r}; }      // kadr całego jeziora – dopasowany do proporcji ramki i wyśrodkowany
-    const c = naModel(k[0], k[1], 0); return {x: c.x, z: c.z, th: k[2], ph: k[3], r: k[4]}; }
+  function kameraSceny(s) { const k = KAMERA[s.klucz]; const dm = S3.dom(); if (!k) { const q = S3.kadr(dm.th, dm.ph); return {x: q.x, z: q.z, th: dm.th, ph: dm.ph, r: q.r}; }
+    if (k[4] < 0) { const th = dm.pion ? dm.th : k[2], ph = dm.pion ? dm.ph : k[3], q = S3.kadr(th, ph); return {x: q.x, z: q.z, th, ph, r: -k[4] * q.r}; }      // kadr całego jeziora – dopasowany do proporcji ramki i wyśrodkowany
+    const c = naModel(k[0], k[1], 0), zap = pokazWl ? pokazDol : 0, d = zap ? zap / Math.max(1, ramkaP.clientHeight) * Math.tan(16 * Math.PI / 180) * k[4] / Math.max(0.2, Math.cos(k[3])) : 0;      // zbliżenie: cel przesunięty ku kamerze o pół wysokości arkusza pokazu – miejsce sceny stoi pośrodku wolnego pola, nie pod arkuszem (jak w S3.kadr)
+    return {x: c.x + Math.sin(k[2]) * d, z: c.z + Math.cos(k[2]) * d, th: k[2], ph: k[3], r: k[4]}; }
   function ustawKamere(k) { const O = S3.O; O.cel.set(k.x, 0, k.z); O.th = k.th; O.ph = k.ph; O.r = k.r; }
   async function idzDoSceny(i, opc = {}) {
     if (!EP) return; pokazStart(); if (!w3d) await widok3D(true); const s = SCENY[i]; anim = null; lot = null; lotK = null; bLot.textContent = '✈ Lot nad jeziorem';
     if (S3) { S3.O.ruszona = true; podp.hidden = true; }
-    if (spokojnie || !S3) { podroz = null; ustawCzas(s.lat, s.poziom, i); if (S3 && !ciecieWl) ustawKamere(kameraSceny(s)); return koniecSceny(i, opc.poKoncu); }
+    if (spokojnie || !S3) { podroz = null; ustawCzas(s.lat, s.poziom, i); if (S3 && !ciecieWl) { ustawKamere(kameraSceny(s)); kadrSam = () => kameraSceny(s); } return koniecSceny(i, opc.poKoncu); }
     const od = czasLat == null ? 0 : czasLat; if (opc.skok || czasLat == null) { if (opc.skok) ustawCzas(s.lat, s.poziom, i); else ustawCzas(od); }
+    kadrSam = ciecieWl ? null : () => kameraSceny(s);
     const lat0 = opc.skok ? s.lat : od, k0 = kameraTeraz(), k1 = ciecieWl ? null : kameraSceny(s);      // przy przekroju kamera zostaje na ścianie
     // poprawka poziomu: na starcie różnica bieżącego lustra od krzywej (np. scena poprzedniej epoki), na końcu różnica poziomu ryc. 4 od krzywej – bez skoku wody
     const pop0 = (DZIS - poziom) - poziomZ(lat0), pop1 = s.poziom - poziomZ(s.lat);
@@ -2081,6 +2265,7 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
     const s = SCENY[i]; aktywna = -1; pokazCzas();
     elOgl.textContent = s.nazwa + (s.lat < 150 ? '' : ', ' + s.lat_napis) + ': lustro ' + fmt(s.poziom, 1) + ' m n.p.m., ' + Math.round(s.ha) + ' ha, ' + (s.jeziorek === 1 ? 'jedno jezioro' : s.jeziorek + ' osobne zbiorniki (nasze obliczenie)') + '.';
     ustawAdres(s.poziom);      // adres do udostępnienia i do kodów QR z tablicy
+    if (pokazWl) kadrPlanuj();      // arkusz pokazu mógł zmienić wysokość w czasie przelotu (dłuższy tytuł) – kadr do bieżącego wolnego pola
     if (dalej) dalej();
   }
   function grajDalej() {      // pokaz: pięć epok po kolei, z przerwami na obejrzenie; ograniczony ruch = same skoki
@@ -2194,8 +2379,8 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
       if (kr === 4) [[-82, 2], [70, 3], [-25, 2]].forEach((q, i) => el('path', {d: 'M' + f(X(q[0])) + ' ' + f(T + 60) + ' q5 8 0 12 q-5 -4 0 -12Z', fill: 'var(--pr-woda)', class: 'pr-kropla' + ['', ' b', ' c'][i]}, dod));
     }
     function mierz() { const r = ramka.getBoundingClientRect(), nb = napis.hidden ? null : napis.getBoundingClientRect(), pp = document.getElementById('prolog-podp'), pb = pp.hidden ? null : pp.getBoundingClientRect(), mb = document.querySelector('.mapa-przyciski').getBoundingClientRect();
-      W = Math.max(120, r.width); H = Math.max(80, r.height); const nDol = nb && nb.height && nb.top - r.top > r.height / 2;      // napis u dołu (tryb pokazu na telefonie) albo u góry (komputer)
-      T = nb && nb.height && !nDol ? nb.bottom - r.top + 6 : 8 + (pokazWl ? miaraGora.offsetHeight : 0); B = Math.min(H * 0.45, Math.max(pb && pb.height ? r.bottom - pb.top + 6 : 12, nDol ? r.bottom - nb.top + 6 : 0));
+      W = Math.max(120, r.width); H = Math.max(80, r.height); const nDol = nb && nb.height && (pokazWl || nb.top - r.top > r.height / 2);      // napis u dołu (tryb pokazu na telefonie) albo u góry (komputer)
+      T = nb && nb.height && !nDol ? nb.bottom - r.top + 6 : 8 + (pokazWl ? miaraGora.offsetHeight : 0); B = Math.min(H * (pokazWl ? 0.6 : 0.45), Math.max(pb && pb.height ? r.bottom - pb.top + 6 : 12, nDol ? r.bottom - nb.top + 6 : 0));
       Rp = mb.width && mb.left > r.left + W * 0.6 && mb.left < r.right && mb.top < r.bottom - 20 && mb.bottom - r.top > T + 50 ? Math.min(W * 0.25, r.right - mb.left + 4) : 0; CX = (W - Rp) / 2;      // telefon: stos przycisków stoi w prawym dolnym rogu pola – rysunek środkuje się w wolnej części
       svg.setAttribute('viewBox', '0 0 ' + f(W) + ' ' + f(H)); }
     const koniec = () => { anim = 0; u = 1; S = Object.assign({}, STANY[kr]); rysuj(S); podpisy(); $p('podpisy').classList.remove('ukryte'); };
@@ -2236,10 +2421,10 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
      napis: () => tx('prolog_napis_4', 'W rynnie zostaje bryła martwego lodu.'),
      opis: () => tx('prolog_krok_4', 'Lądolód topnieje, ale w rynnie zostaje bryła martwego lodu przysypana piaskiem. Dzięki niej rynna się nie zasypuje.'),
      skad: () => tx('prolog_skad_4', 'Rynnę szybko „zakonserwował” martwy lód ([FM] s. 37). Przysypanie bryły piaskiem i żwirem to wiedza ogólna i uproszczenie.')},
-    {nazwa: 'Jezioro', czas: 5400, okres: 'koniec epoki lodowej → ok. 13 tys. lat temu ([FM] ryc. 4, s. 40)', zr: '[FM] s. 37, ryc. 4 (s. 40)', nota: 'wizualizacja poglądowa · bryły lodu nie w skali',
+    {nazwa: 'Jezioro', czas: 5400, okres: 'koniec epoki lodowej → ok. 15,6 tys. lat temu ([FM] ryc. 4 i 5, s. 40)', zr: '[FM] s. 37, ryc. 4 (s. 40)', nota: 'wizualizacja poglądowa · bryły lodu nie w skali',
      napis: () => tx('prolog_napis_5', 'Lód topnieje i rynnę wypełnia woda.'),
-     opis: () => tx('prolog_krok_5', 'Bryły lodu wytapiają się i rynnę wypełnia woda. Około 13 tysięcy lat temu lustro jeziora stoi na 116 m n.p.m., czyli 3,3 m wyżej niż dziś.'),
-     skad: () => tx('prolog_skad_5', 'Poziom ok. 116 m n.p.m. ok. 13 tys. lat temu: [FM] ryc. 4, s. 40; martwy lód w rynnie: [FM] s. 37. Bryły lodu na modelu to wizualizacja poglądowa, nie w skali.')}];
+     opis: () => tx('prolog_krok_5', 'Bryły lodu wytapiają się i rynnę wypełnia woda. Ponad 15 tysięcy lat temu lustro jeziora stoi na 116 m n.p.m., czyli 3,3 m wyżej niż dziś.'),
+     skad: () => tx('prolog_skad_5', 'Poziom ok. 116 m n.p.m. ok. 15,6 tys. lat temu: [FM] ryc. 4 i 5, s. 40 (na osi ryc. 5 ok. 13 tys. lat radiowęglowych; przeliczone na kalendarzowe krzywą IntCal20); martwy lód w rynnie: [FM] s. 37. Bryły lodu na modelu to wizualizacja poglądowa, nie w skali.')}];
   const NK = KROKI.length, PROLOG_TXT = '❄ Jak powstała rynna';
   KROKI.forEach((k, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.innerHTML = '<b></b><span></span>';
     b.querySelector('b').textContent = (i + 1) + ' · ' + k.nazwa; b.querySelector('span').textContent = 'zlodowacenie'; b.setAttribute('aria-label', 'Zlodowacenie, krok ' + (i + 1) + ': ' + k.nazwa);
@@ -2249,7 +2434,7 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
   // napis kroku na scenie (widać go przy zwiniętym arkuszu) i przyciski ‹ ›
   const ramkaP = document.querySelector('.mapa-ramka'), pNapis = document.getElementById('prolog-napis'), pnW = document.getElementById('pn-wstecz'), pnD = document.getElementById('pn-dalej');
   // --- NAPIS NA SCENIE I TRYB POKAZU (R-460, 03.12.2026; właściciel: „jak odpalamy wizualizację w Głębinach, powinna być pełnoekranowa na telefonie”) ---
-  // Komputer: napis kroku prologu w lewym górnym rogu pola modelu. Telefon: każda wizualizacja (prolog, pokaz 13 000 lat, scena epoki, spuszczanie wody,
+  // Komputer: napis kroku prologu w lewym górnym rogu pola modelu. Telefon: każda wizualizacja (prolog, pokaz 15 000 lat, scena epoki, spuszczanie wody,
   // zejście pod dno, lot, wejście z kodu QR) włącza TRYB POKAZU – pole modelu zajmuje cały ekran, arkusz i nagłówek znikają, u dołu stoi napis
   // (tytuł, jedno zdanie, ‹ ›, pauza, pasek postępu, „Opis”), u góry ✕. ✕ kończy pokaz i wraca do arkusza w zajawce; „Opis” – do arkusza w połowie.
   const bZamk = document.getElementById('pokaz-zamknij'), pnP = document.getElementById('pn-pauza'), pnO = document.getElementById('pn-opis'), pnPost = document.querySelector('#pn-post i'), pnT = document.getElementById('pn-tyt'), pnZ = document.getElementById('pn-zd');
@@ -2258,26 +2443,113 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
   const scenaNaj = () => { if (scenaNa >= 0) return scenaNa; let n = 0; const lat = czasLat || 0; SCENY.forEach((s, i) => { if (Math.abs(s.lat - lat) < Math.abs(SCENY[n].lat - lat)) n = i; }); return n; };
   function napisTresc() {      // co stoi w napisie: krok prologu, epoka albo stan wody; null = napisu nie ma
     const k = PROLOG ? PROLOG.krok : wstepK;
-    if (k) { const K = KROKI[k - 1]; return {tyt: k + '/' + NK + ' · ' + K.nazwa, zd: K.napis(), post: (k - 1 + (PROLOG && PROLOG.st ? PROLOG.st.u : 0)) / NK, wstecz: k > 1, dalej: k < NK || pokazWl, gra: !!(PROLOG && PROLOG.auto), graj: true}; }
+    if (k) { const K = KROKI[k - 1]; return {nad: ['zlodowacenie', 'krok ' + k + ' z ' + NK], tytA: K.nazwa, seg: [NK, k - 1, PROLOG ? (PROLOG.st ? PROLOG.st.u : 0) : 1], tyt: k + '/' + NK + ' · ' + K.nazwa, zd: K.napis(), post: (k - 1 + (PROLOG && PROLOG.st ? PROLOG.st.u : 0)) / NK, wstecz: k > 1, dalej: k < NK || pokazWl, gra: !!(PROLOG && PROLOG.auto), graj: true}; }
     if (!pokazWl || !EP) return null;
     if (czasLat != null) { const i = scenaNaj(), s = SCENY[i], przy = scenaNa >= 0 || Math.abs(s.lat - czasLat) <= 300;
-      return {tyt: przy ? s.nazwa + (s.lat_napis.toLowerCase() === s.nazwa.toLowerCase() ? '' : ' · ' + s.lat_napis) : lataTekst(czasLat), zd: przy ? zdanie1(s.opis) : 'Lustro jeziora: ' + fmt(DZIS - poziom, 1) + ' m n.p.m.', post: (LAT_MAX - czasLat) / LAT_MAX, wstecz: true, dalej: i < SCENY.length - 1, gra: !!odtwarzanie, graj: true, odNowa: i >= SCENY.length - 1}; }
+      const cel = podroz && !przy ? podroz.i : i, nr = 'scena ' + (cel + 1) + ' z ' + SCENY.length;
+      // arkusz pokazu: tytuł to scena, przy której stoimy albo do której lecimy; wiek (w locie – biegnący rok) w drugim wierszu nadtytułu, więc głowa nie zmienia wysokości w czasie przelotu
+      return {nad: !przy ? [nr, lataTekst(czasLat)] : s.lat_napis.toLowerCase() !== s.nazwa.toLowerCase() ? [nr, s.lat_napis] : [nr], tytA: SCENY[cel].nazwa, seg: [SCENY.length, cel, podroz && !przy ? Math.min(1, Math.max(0, (performance.now() - podroz.t0) / podroz.czas)) : 1],
+        tyt: przy ? s.nazwa + (s.lat_napis.toLowerCase() === s.nazwa.toLowerCase() ? '' : ' · ' + s.lat_napis) : lataTekst(czasLat), zd: przy ? zdanie1(s.opis) : 'Lustro jeziora: ' + fmt(DZIS - poziom, 1) + ' m n.p.m.', post: (LAT_MAX - czasLat) / LAT_MAX, wstecz: true, dalej: i < SCENY.length - 1, gra: !!odtwarzanie, graj: true, odNowa: i >= SCENY.length - 1}; }
     const pod = poziom > MD.gl_max + 0.2, sucho = poziom > 0.05, puste = !anim && !lot && !pod && poziom > MD.gl_max - 0.3;      // puste: woda spuszczona do końca (przycisk mówi wtedy „Napełnij jezioro”)
     return {tyt: lot ? 'Lot nad jeziorem' : pod ? 'Pod dnem jeziora' : anim ? (anim.doP > anim.od ? 'Woda opada' : 'Woda wraca') : puste ? 'Jezioro bez wody' : sucho ? 'Woda obniżona' : 'Jezioro dziś',
-      zd: puste ? 'Dno odsłonięte: woda zeszła o ' + fmt(MD.gl_max, 1) + ' m, do najgłębszego miejsca modelu.' : sucho ? document.getElementById('poziom-et').textContent.replace(' — ', ': ') + ' ' + document.getElementById('poziom-wynik').textContent + '.' : 'Lustro wody stoi na ' + fmt(DZIS, 1) + ' m n.p.m.', post: Math.min(1, Math.max(0, poziom) / MD.gl_max), bezNaw: true, gra: false, graj: false};
+      zd: puste ? 'Dno odsłonięte: woda zeszła o ' + fmt(MD.gl_max, 1) + ' m, do najgłębszego miejsca modelu.' : sucho ? document.getElementById('poziom-et').textContent.replace(' — ', ': ') + ' ' + document.getElementById('poziom-wynik').textContent + '.' : 'Lustro wody stoi na ' + fmt(DZIS, 1) + ' m n.p.m.', post: Math.min(1, Math.max(0, poziom) / MD.gl_max), bezNaw: true, gra: false, graj: false, nad: [], seg: [1, 0, Math.min(1, Math.max(0, poziom) / MD.gl_max)]};
   }
   function napisMiara() { pNapis.classList.toggle('niski', !pokazWl && ramkaP.clientHeight < 300); if (!pokazWl || pNapis.hidden) return;
-    const d = Math.round(ramkaP.getBoundingClientRect().bottom - pNapis.getBoundingClientRect().top); if (d > 0 && d !== pokazDol) { pokazDol = d; korzen.style.setProperty('--pokaz-dol', d + 'px'); if (S3 && w3d) odswiez(450); } }      // stos przycisków jedzie 0,32 s – podpisy modelu układają się jeszcze raz, gdy stanie
+    const d = Math.round(ramkaP.getBoundingClientRect().bottom - pNapis.getBoundingClientRect().top); if (d > 0 && d !== pokazDol) { pokazDol = d; korzen.style.setProperty('--pokaz-dol', d + 'px'); if (S3 && w3d) odswiez(450); kadrPlanuj(); } }      // stos przycisków jedzie 0,32 s – podpisy modelu układają się jeszcze raz, gdy stanie
   function napisOdswiez() {
     const t = napisTresc(); if (!t) { if (!pNapis.hidden) { pNapis.hidden = true; napisKlucz = ''; } return; }
     const p = (100 * Math.min(1, Math.max(0, t.post))).toFixed(1) + '%'; if (pnPost.style.width !== p) pnPost.style.width = p;
-    const klucz = [t.tyt, t.zd, t.wstecz, t.dalej, t.gra, t.graj, t.bezNaw, t.odNowa, pokazWl].join('|'); if (klucz === napisKlucz && !pNapis.hidden) return; napisKlucz = klucz;
-    pNapis.hidden = false; pnT.textContent = t.tyt; pnZ.textContent = t.zd; pnW.hidden = pnD.hidden = !!t.bezNaw; pnW.disabled = !t.wstecz; pnD.disabled = !t.dalej;
+    const ark = arkPokazu(); if (ark) { pnOdcinki(t.seg); pnWypelnij(t); }
+    const klucz = [t.tyt, t.zd, t.wstecz, t.dalej, t.gra, t.graj, t.bezNaw, t.odNowa, pokazWl, ark, ark && t.nad.join('/'), ark && t.tytA].join('|'); if (klucz === napisKlucz && !pNapis.hidden) return; napisKlucz = klucz;
+    pNapis.hidden = false; pnT.textContent = ark && t.tytA ? t.tytA : t.tyt; pnZ.textContent = t.zd;
+    pnNad.textContent = ''; if (ark) t.nad.forEach(x => { const e = document.createElement('span'); e.textContent = x; pnNad.appendChild(e); });      // nadtytuł w osobnych wierszach: „scena 1 z 5”, pod spodem wiek sceny
+    pnU.disabled = !(ark && pnMoze()); pnW.hidden = pnD.hidden = !!t.bezNaw; pnW.disabled = !t.wstecz; pnD.disabled = !t.dalej;
     pnW.setAttribute('aria-label', PROLOG ? 'Poprzedni krok' : 'Poprzednia epoka'); pnD.setAttribute('aria-label', PROLOG ? 'Następny krok' : 'Następna epoka');
-    pnP.hidden = !(pokazWl && t.graj); pnP.textContent = t.gra ? '❚❚' : '▶'; pnP.setAttribute('aria-label', t.gra ? 'Zatrzymaj pokaz' : t.odNowa ? 'Pokaz od początku' : 'Odtwarzaj pokaz'); pnO.hidden = !pokazWl || t.gra;
+    pnP.hidden = !(pokazWl && t.graj); pnP.textContent = t.gra ? '❚❚' : '▶'; pnP.setAttribute('aria-label', t.gra ? 'Zatrzymaj pokaz' : t.odNowa ? 'Pokaz od początku' : 'Odtwarzaj pokaz'); pnO.hidden = !pokazWl || t.gra || (ark && !t.bezNaw);      // arkusz pokazu: opis sceny jest w podniesionym arkuszu; „Opis” zostaje tam, gdzie prowadzi do suwaka wody
     napisMiara();
   }
   new ResizeObserver(napisMiara).observe(pNapis);
+  // --- ARKUSZ POKAZU (R-460, 04.12.2026): napis pokazu na telefonie w pionie zachowuje się jak arkusz Rejsu. Dwa stany: 0 – zajawka (głowa: odcinki, ▶,
+  // nadtytuł, tytuł, ‹ ›, jedno zdanie), 1 – podniesiony (pod głową pełny opis sceny z #scena-opis i licznikami, przewijany; razem najwyżej 56 % wysokości ekranu).
+  // Uchwyt i przeciągnięcie w pionie zmieniają stan, przesunięcie palcem w bok – scenę (jak ‹ ›), „wstecz” przeglądarki zwija podniesiony arkusz.
+  // Podniesienie ręką w czasie pokazu robi postój (czytasz), zwinięcie go wznawia. Wysokość arkusza idzie do silnika jako zapas dolny (pokazDol → K.zapasDol),
+  // a kamera stojąca na kadrze samoczynnym przelicza go po każdej zmianie (kadrPoArkuszu) – model stoi w wolnym polu nad arkuszem.
+  const pnU = document.getElementById('pn-uchwyt'), pnOdc = document.getElementById('pn-odc'), pnNad = document.getElementById('pn-nad'), pnPel = document.getElementById('pn-pelny'), pnSr = document.getElementById('pn-pelny-sr');
+  let pnStan = 0, pnGest = null, pnDot = null, pnPoGescie = 0, pnWznow = false, pnTrescK = '', pnOdcK = '', tKadr = 0;
+  const arkPokazu = () => pokazWl && !bokiem.matches, pnMoze = () => arkPokazu() && !pnSr.hidden, pnGra = () => (PROLOG ? !!PROLOG.auto : !!odtwarzanie);
+  const pnWys = s => (s ? Math.max(0, Math.min(pnSr.offsetHeight, Math.round(ramkaP.clientHeight * 0.56) - (pNapis.offsetHeight - pnPel.offsetHeight))) : 0);      // wysokość części z opisem w stanie s
+  function pnUstaw(s, reka) {      // reka: stan zmienia człowiek (uchwyt, przeciągnięcie, dotknięcie modelu, „wstecz”) – wtedy pokaz robi postój / rusza dalej
+    s = s && pnMoze() ? 1 : 0; const byl = pnStan; pnStan = s; pnPel.style.transition = ''; pnPel.style.height = pnWys(s) + 'px';
+    pNapis.classList.toggle('podniesiony', !!s); pnPel.inert = !s; pnU.setAttribute('aria-expanded', String(!!s)); pnU.setAttribute('aria-label', s ? 'Zwiń opis' : 'Rozwiń opis'); if (!s) pnPel.scrollTop = 0;
+    if (s === byl) return;
+    if (reka && s && pnGra()) { pnP.onclick(); pnWznow = true; }
+    else if (!s) { const w = pnWznow && reka && !pnGra() && (PROLOG || (czasLat != null && scenaNaj() < SCENY.length - 1)); pnWznow = false; if (w) pnP.onclick(); }
+  }
+  function pnOdcinki(g) {      // g = [ile odcinków, bieżący, wypełnienie bieżącego 0–1]
+    const k = g[0] + '|' + g[1] + '|' + g[2].toFixed(2); if (k === pnOdcK) return; pnOdcK = k;
+    while (pnOdc.children.length > g[0]) pnOdc.lastChild.remove(); while (pnOdc.children.length < g[0]) pnOdc.appendChild(document.createElement('i')).appendChild(document.createElement('b'));
+    [...pnOdc.children].forEach((e, i) => { e.className = i < g[1] ? 'za' : i === g[1] ? 'tu' : ''; e.firstChild.style.transform = i === g[1] ? 'scaleX(' + g[2].toFixed(2) + ')' : ''; });
+  }
+  function pnWypelnij(t) {      // pełny opis w podniesionym arkuszu: te same zdania co w #scena-opis (maszyna czasu i zlodowacenie); zdania-zajawki nie powtarzamy
+    const jest = !t.bezNaw && !elOpis.hidden, q = k => elOpis.querySelector(k).textContent; let op = jest ? q('.opis') : ''; if (op.startsWith(t.zd)) op = op.slice(t.zd.length).trim();
+    const k = jest ? [q('.okres'), op, q('.zrodlo'), PROLOG ? '' : elLiczby.innerHTML].join('|') : ''; if (k === pnTrescK) return; pnTrescK = k; pnSr.hidden = !jest;
+    if (jest) { const w = c => pnSr.querySelector(c); w('.okres').textContent = q('.okres'); w('.opis').textContent = op; w('.opis').hidden = !op; w('.zrodlo').textContent = q('.zrodlo'); w('.liczby').innerHTML = PROLOG ? '' : elLiczby.innerHTML; }
+    if (pnStan) { if (jest) pnPel.style.height = pnWys(1) + 'px'; else pnUstaw(0); }
+  }
+  pnU.onclick = () => { if (performance.now() - pnPoGescie > 350) pnUstaw(pnStan ? 0 : 1, true); };
+  const pnBokCo = () => [pnNad, pnT, pnZ];
+  function pnWBok(d) {      // d = 1: następna scena / krok, −1: poprzednia – to samo co › i ‹
+    const b = d > 0 ? pnD : pnW; if (b.hidden || b.disabled) return false; b.onclick();
+    if (!spokojnie) pnBokCo().forEach(el => { el.classList.remove('wjazd-p', 'wjazd-l'); void el.offsetWidth; el.classList.add(d > 0 ? 'wjazd-p' : 'wjazd-l'); }); return true;
+  }
+  pNapis.addEventListener('animationend', e => e.target.classList.remove('wjazd-p', 'wjazd-l'));
+  pNapis.addEventListener('pointerdown', e => {
+    if (!arkPokazu() || pnGest || (e.pointerType === 'mouse' && e.button !== 0) || pnPel.contains(e.target)) return;
+    pnGest = {id: e.pointerId, x0: e.clientX, y0: e.clientY, h0: pnPel.offsetHeight, h: pnPel.offsetHeight, dx: 0, ruszyl: false, bok: false, slad: [[e.clientY, performance.now()]], sladX: []};
+  });
+  const pnCiagnij = (g, y) => { g.h = Math.min(pnWys(1), Math.max(0, g.h0 - (y - g.y0))); pnPel.style.height = g.h.toFixed(1) + 'px'; g.slad.push([y, performance.now()]); if (g.slad.length > 6) g.slad.shift(); };
+  function pnPusc(g) {      // przyciąganie: szybkie machnięcie decyduje o kierunku, wolne puszczenie – bliższy stan
+    pnPoGescie = performance.now(); const a = g.slad[0], b = g.slad[g.slad.length - 1], v = (b[0] - a[0]) / Math.max(16, b[1] - a[1]);
+    pnUstaw(v < -0.3 ? 1 : v > 0.3 ? 0 : g.h > pnWys(1) / 2 ? 1 : 0, true); kadrPlanuj();
+  }
+  addEventListener('pointermove', e => {
+    const g = pnGest; if (!g || e.pointerId !== g.id) return; const dx = e.clientX - g.x0, dy = e.clientY - g.y0;
+    if (g.bok) { const b = dx < 0 ? pnD : pnW, moze = !b.hidden && !b.disabled, px = moze ? dx * 0.85 : dx / 5; g.dx = dx; g.sladX.push([e.clientX, performance.now()]); if (g.sladX.length > 6) g.sladX.shift();
+      pnBokCo().forEach(el => { el.style.transform = 'translateX(' + px.toFixed(1) + 'px)'; el.style.opacity = String(Math.max(0.35, 1 - Math.abs(px) / 240)); }); return; }
+    if (!g.ruszyl) {
+      if (Math.abs(dy) < 8 || Math.abs(dy) < Math.abs(dx)) { if (Math.abs(dx) > 12) { if (!pnW.hidden && g.x0 >= 20) { g.bok = true; g.sladX = [[e.clientX, performance.now()]]; pnBokCo().forEach(el => { el.classList.remove('wjazd-p', 'wjazd-l'); el.style.transition = 'none'; }); try { pNapis.setPointerCapture(e.pointerId); } catch (er) {} } else pnGest = null; } return; }      // pas 20 px od lewej krawędzi zostaje dla gestu „wstecz” Safari
+      if (!pnMoze()) { pnGest = null; return; }
+      g.ruszyl = true; pnPel.style.transition = 'none'; try { pNapis.setPointerCapture(e.pointerId); } catch (er) {} }
+    pnCiagnij(g, e.clientY);
+  });
+  function pnKoniec(e) {
+    const g = pnGest; if (!g || e.pointerId !== g.id) return; pnGest = null;
+    if (g.bok) { pnPoGescie = performance.now(); const a = g.sladX[0], b = g.sladX[g.sladX.length - 1], v = (b[0] - a[0]) / Math.max(16, b[1] - a[1]), dx = g.dx, tak = e.type !== 'pointercancel' && (Math.abs(dx) > 56 || (Math.abs(v) > 0.35 && Math.abs(dx) > 24 && v * dx > 0));
+      const zm = tak && pnWBok(dx < 0 ? 1 : -1), co = pnBokCo(); co.forEach(el => { el.style.transition = zm ? 'none' : 'transform .2s ease-out, opacity .2s'; el.style.transform = ''; el.style.opacity = ''; }); setTimeout(() => co.forEach(el => { el.style.transition = ''; }), 240); }
+    else if (g.ruszyl) pnPusc(g);
+  }
+  addEventListener('pointerup', pnKoniec); addEventListener('pointercancel', pnKoniec);
+  pNapis.addEventListener('click', e => { if (performance.now() - pnPoGescie < 350) { e.stopPropagation(); e.preventDefault(); } }, true);      // po przeciągnięciu bez „kliknięcia”
+  // opis przewinięty do góry + pociągnięcie w dół = zwinięcie arkusza (w środku opisu palec zwyczajnie przewija tekst)
+  pnPel.addEventListener('touchstart', e => { pnDot = pnStan && e.touches.length === 1 && pnPel.scrollTop <= 0 ? {x0: e.touches[0].clientX, y0: e.touches[0].clientY, h0: pnPel.offsetHeight, h: pnPel.offsetHeight, ruszyl: false, slad: [[e.touches[0].clientY, performance.now()]]} : null; }, {passive: true});
+  pnPel.addEventListener('touchmove', e => { const g = pnDot; if (!g) return; const y = e.touches[0].clientY, dy = y - g.y0;
+    if (!g.ruszyl) { if (Math.abs(dy) < 8) return; if (dy < 0 || Math.abs(dy) < Math.abs(e.touches[0].clientX - g.x0) || pnPel.scrollTop > 0 || !e.cancelable) { pnDot = null; return; } g.ruszyl = true; pnPel.style.transition = 'none'; }
+    if (e.cancelable) e.preventDefault(); pnCiagnij(g, y); }, {passive: false});
+  const pnDotKoniec = () => { const g = pnDot; pnDot = null; if (g && g.ruszyl) pnPusc(g); };
+  pnPel.addEventListener('touchend', pnDotKoniec); pnPel.addEventListener('touchcancel', pnDotKoniec);
+  ramkaP.addEventListener('pointerdown', e => { if (pnStan && !pNapis.contains(e.target) && !e.target.closest('.mapa-przyciski, #pokaz-zamknij')) pnUstaw(0, true); }, true);      // dotknięcie modelu zwija podniesiony arkusz (jak mapa w Rejsie)
+  bokiem.addEventListener('change', () => { pnUstaw(0); napisKlucz = ''; napisOdswiez(); });
+  // kadr po zmianie wysokości arkusza: kamera na kadrze samoczynnym (scena maszyny czasu, krok 5 zlodowacenia) leci do kadru policzonego dla nowego wolnego pola
+  const kadrPlanuj = () => { clearTimeout(tKadr); tKadr = setTimeout(kadrPoArkuszu, 140); };
+  function kadrPoArkuszu() {
+    if (!pokazWl || !S3 || !w3d || pnGest || pnDot || lot || (lotK && !lotK.sam) || ciecieWl) return;      // własny, jeszcze trwający dolot (sam) wolno zastąpić nowym
+    if (PROLOG) { if (PROLOG.trzyD && !PROLOG.reczna) { ustawKam(prologKam()); odswiez(0); } return; }
+    if (!kadrSam) return; const k = kadrSam(), O = S3.O;
+    if (podroz) { if (podroz.kam) podroz.kam.do = k; return; }      // w czasie przelotu: nowy cel, bez osobnego ruchu
+    if (Math.abs(k.r - O.r) < 0.01 * O.r && Math.hypot(k.x - O.cel.x, k.z - O.cel.z) < 0.01 * O.r && Math.abs(k.th - O.th) < 0.01 && Math.abs(k.ph - O.ph) < 0.01) return;
+    if (spokojnie) ustawKamere(k); else lotK = {sam: true, t0: performance.now(), czas: 380, od: {x: O.cel.x, y: O.cel.y, z: O.cel.z, th: O.th, ph: O.ph, r: O.r}, do: {x: k.x, y: 0, z: k.z, th: k.th, ph: k.ph, r: k.r}};
+    odswiez(600);
+  }
   document.querySelector('.mapa-przyciski').addEventListener('transitionend', e => { if (e.propertyName === 'transform' && w3d && S3) odswiez(0); });      // stos przycisków dojechał: jedna klatka, żeby podpisy modelu nie zostały pod przyciskiem (odbiór 3.12)
   // Przycisk „wstecz” telefonu (odbiór 3.12): wejście w pokaz = JEDEN wpis historii (pushState), „wstecz” zamyka pokaz jak ✕ i zostaje na stronie;
   // ✕ / „Opis” / Esc same zdejmują ten wpis (history.back). Adres w trakcie pokazu zmienia wyłącznie replaceState (ustawAdres), więc kroki nie mnożą wpisów.
@@ -2289,15 +2561,17 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
   function histWyjdz() { if (!pokazHist) return; pokazHist = false; cofamDo = performance.now() + 1500; try { history.back(); } catch (e) { cofamDo = 0; } }
   addEventListener('popstate', e => {
     if (cofamDo) { const swoje = performance.now() < cofamDo; cofamDo = 0; if (swoje) { adresPrzywroc(); if (pokazWl) { pokazHist = false; histWejdz(); } return; } }      // własne cofnięcie po ✕
-    if (pokazWl && pokazHist && !(e.state && e.state.jasienPokaz)) { pokazHist = false; pokazStop(false); adresPrzywroc(); }
+    if (pokazWl && pokazHist && !(e.state && e.state.jasienPokaz)) {
+      if (pnStan) { const a = adresStanu; pnUstaw(0, true); pokazHist = false; histWejdz(); adresStanu = a; hashPomin = performance.now() + 700; try { history.replaceState(history.state, '', a || location.pathname + location.search); } catch (er) {} return; }      // „wstecz” przy podniesionym arkuszu pokazu tylko go zwija (jak arkusz Rejsu): wpis pokazu wraca na miejsce
+      pokazHist = false; pokazStop(false); adresPrzywroc(); }
   });
   function pokazStart() {      // tylko telefon; na komputerze nic się nie zmienia
-    if (!telefon.matches || pokazWl || tryb !== 'glebiny') return; pokazWl = true; histWejdz(); korzen.classList.add('tryb-pokazu'); bZamk.hidden = false; if (stanArk) ustawArkusz(0); napisKlucz = ''; napisOdswiez();
+    if (!telefon.matches || pokazWl || tryb !== 'glebiny') return; pokazWl = true; histWejdz(); korzen.classList.add('tryb-pokazu'); bZamk.hidden = false; if (stanArk) ustawArkusz(0); pnStan = 0; pnWznow = false; pnUstaw(0); napisKlucz = ''; napisOdswiez();
     if (S3 && w3d) S3.rozmiar(); odswiez(450);
   }
   function pokazStop(zOpisem) {      // koniec pokazu: arkusz wraca w zajawce (✕) albo w połowie, na opisie (przycisk „Opis”)
-    if (!pokazWl) return; const zProlog = !!PROLOG; pokazWl = false; grajStop(); podroz = null; lot = null; bLot.textContent = '✈ Lot nad jeziorem';
-    if (zProlog && EP) { ustawCzas(SCENY[0].lat, SCENY[0].poziom, 0); koniecSceny(0); }      // prolog kończy się jeziorem sprzed 13 tys. lat – tak jak automat
+    if (!pokazWl) return; const zProlog = !!PROLOG; pnWznow = false; pnUstaw(0); pokazWl = false; kadrSam = null; grajStop(); podroz = null; lot = null; bLot.textContent = '✈ Lot nad jeziorem';
+    if (zProlog && EP) { ustawCzas(SCENY[0].lat, SCENY[0].poziom, 0); koniecSceny(0); }      // prolog kończy się jeziorem sprzed 15,6 tys. lat – tak jak automat
     korzen.classList.remove('tryb-pokazu'); bZamk.hidden = true; napisKlucz = ''; napisOdswiez(); ustawArkusz(zOpisem ? 1 : 0);
     if (zOpisem) setTimeout(() => przewinTresc(czasLat != null ? elOpis : document.getElementById('poziom-et'), 8), 380);
     if (S3 && w3d) S3.rozmiar(); odswiez(450); histWyjdz();
@@ -2315,6 +2589,7 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
     else if (czasLat != null) { const i = scenaNaj(); if (i >= SCENY.length - 1) bGraj.onclick(); else { odtwarzanie = {krok: i + 1, prolog: true}; bGraj.textContent = '■ Zatrzymaj'; bGraj.setAttribute('aria-pressed', 'true'); grajDalej(); } }
     napisKlucz = ''; napisOdswiez();
   };
+  pnP.addEventListener('click', () => { if (pnStan && pnGra()) { pnWznow = false; pnUstaw(0); } });      // ▶ przy podniesionym arkuszu: arkusz zjeżdża do zajawki, pokaz widać w całym polu
   const prologKam = () => { const q = S3.kadr(0.3, 0.9, 0.3, S3.LOD_DOL); return {x: q.x, y: 0, z: q.z, th: 0.3, ph: 0.9, r: q.r}; };      // kadr całego jeziora dla kroku 5, liczony do bieżącego pola nad arkuszem
   new ResizeObserver(() => { napisMiara();      // zmiana wysokości arkusza albo obrót telefonu: kadr od nowa, dopóki nikt nie obrócił modelu
     if (PROLOG && S3 && w3d && !PROLOG.reczna && !lotK) { S3.rozmiar(); ustawKam(prologKam()); odswiez(0); } }).observe(ramkaP);
@@ -2355,7 +2630,7 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
   }
   function prologSprzataj() { if (prologZmiana) return; RYS.ukryj(); napisOdswiez(); podpP.hidden = true; ramkaP.classList.remove('w-prologu'); }
   function prologKoniec() {      // płynne przejście do sceny 116 m: woda już stoi na 116 m, lód wytopiony
-    const P = PROLOG; PROLOG = null; prologSprzataj(); bProlog.textContent = PROLOG_TXT;
+    const P = PROLOG; PROLOG = null; prologSprzataj(); bProlog.textContent = PROLOG_TXT; kadrSam = P && !P.reczna && S3 && w3d ? prologKam : null;      // scena 116 m zostaje na kadrze kroku 5
     ustawCzas(SCENY[0].lat, SCENY[0].poziom, 0); koniecSceny(0, P && P.poKoncu);
   }
   window.jasienProlog = () => PROLOG; window.jasienRys = RYS;      // do testów (uprząż): stan prologu i przekroju
@@ -2381,7 +2656,7 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
       + '<line x1="4" x2="172" y1="' + wY(DZIS) + '" y2="' + wY(DZIS) + '" stroke="#4a5d70" stroke-width=".8" stroke-dasharray="3 2"/>'
       + '<polyline points="' + pkt + '" fill="none" stroke="#2f6fa8" stroke-width="2" stroke-linejoin="round"/>'
       + SCENY.map(s => '<circle cx="' + wX(s.lat).toFixed(1) + '" cy="' + wY(s.poziom).toFixed(1) + '" r="2.2" fill="#fff" stroke="#2f6fa8" stroke-width="1"><title>' + s.nazwa + ' – ' + s.lat_napis + ', ' + fmt(s.poziom, 1) + ' m ([FM] ryc. 4)</title></circle>').join('')
-      + '<circle class="kropka" r="4.5" fill="#c8501e" stroke="#fff" stroke-width="1.5"/></svg><div class="tyt"><span>13 tys. lat temu</span><span>dziś</span></div>';
+      + '<circle class="kropka" r="4.5" fill="#c8501e" stroke="#fff" stroke-width="1.5"/></svg><div class="tyt"><span>15,6 tys. lat temu</span><span>dziś</span></div>';
     kropka = wstega.querySelector('.kropka'); wLv = wstega.querySelector('b');
     const zX = e => { const b = wstega.querySelector('svg').getBoundingClientRect(); return LAT_MAX - Math.min(1, Math.max(0, ((e.clientX - b.left) / b.width * 176 - 4) / 168)) * LAT_MAX; };
     wstega.addEventListener('pointerdown', e => { wstega.setPointerCapture(e.pointerId); wstega.dataset.ciagnie = '1'; czasRecznie(zX(e)); });
@@ -2433,6 +2708,7 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
     if (przekladaniecGotowy) return; const PR = await PRp; if (!PR) return; przekladaniecGotowy = true;
     const LEG = PR.legenda, FM = PR.lupawsko, PG = PR.rynna_gleboka, esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
     const daty = FM.daty.filter(t => t.gdzie === 'przekrój').sort((a, b) => b.x - a.x), inne = FM.daty.filter(t => t.gdzie !== 'przekrój');      // numeracja od lewej (zachód)
+    const dataKal = t => t.kal_napis || lataTekst(t.wiek_bp);      // 04.12.2026: data kalendarzowa (IntCal20, mediana; pola kal_ z skrypty/kalibracja_14c.py); bez tych pól – po staremu z wieku BP
     const naps = (x, y, t, o = '') => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" ${o} paint-order="stroke" stroke="#fbfaf5" stroke-width="3" stroke-linejoin="round">${esc(t)}</text>`;
     // 1) górne piętro: [FM] ryc. 2 – po recenzji 2.12 (B4): ZACHÓD PO LEWEJ, jak na blokdiagramie tablicy i na modelu 3D (rycina ma wschód po lewej);
     // przewyższenie rysunku liczone z jego skal i podpisane (różni się od przewyższenia ryciny)
@@ -2453,15 +2729,15 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
       const naKropce = (xe, yb) => xe > W - Rm - 1 || daty.some(t => { const px = X(t.x), py = Y(t.z); return px > xe - sd - 8 && px < xe + 7 && py > yb - F - 5 && py < yb + 8; });
       const [dx, dy] = [[0, 0], [8, 0], [14, 0], [20, 0], [0, -11], [10, -11], [0, -19], [-12, -11]].find(q => !naKropce(x0 + q[0], y0 + q[1])) || [0, 0];
       g += naps(x0 + dx, y0 + dy, td, `text-anchor="end" font-size="${F}" fill="#1f5f99" font-weight="700"`); }
-    if (dawne) { dawne.odcinki.forEach(([a, b]) => { g += `<line x1="${X(a)}" x2="${X(b)}" y1="${Y(dawne.poziom)}" y2="${Y(dawne.poziom)}" stroke="#a0522d" stroke-width="1.6" stroke-dasharray="6 4"/>`; }); const t116 = waski ? '116 m · 13 tys. lat temu' : '116 m · ok. 13 tys. lat temu'; g += naps(Math.max(Lm + 2, Math.min(Math.min(...dawne.odcinki.flat().map(X)) + 4, W - Rm - szerT(t116, F))), Y(dawne.poziom) - 5, t116, `font-size="${F}" fill="#a0522d" font-weight="700"`); }
+    if (dawne) { dawne.odcinki.forEach(([a, b]) => { g += `<line x1="${X(a)}" x2="${X(b)}" y1="${Y(dawne.poziom)}" y2="${Y(dawne.poziom)}" stroke="#a0522d" stroke-width="1.6" stroke-dasharray="6 4"/>`; }); const t116 = waski ? '116 m · 15,6 tys. lat temu' : '116 m · ok. 15,6 tys. lat temu'; g += naps(Math.max(Lm + 2, Math.min(Math.min(...dawne.odcinki.flat().map(X)) + 4, W - Rm - szerT(t116, F))), Y(dawne.poziom) - 5, t116, `font-size="${F}" fill="#a0522d" font-weight="700"`); }
     // pinezki dat: rząd numerów u góry, rozsunięty, z kreskami do miejsca próbki. U3: każda ma niewidzialną strefę dotyku 44 × 44 px wokół numeru;
     // numery stoją co ok. 21 px, więc strefy nachodzą na siebie – dotknięcie rozstrzyga najbliższy numer (obsługa niżej, przy „swiec”).
     const bx = daty.map(t => X(t.x)); for (let i = 1; i < bx.length; i++) bx[i] = Math.max(bx[i], bx[i - 1] + 21); bx[bx.length - 1] = Math.min(bx[bx.length - 1], W - Rm - 10); for (let i = bx.length - 2; i >= 0; i--) bx[i] = Math.min(bx[i], bx[i + 1] - 21);
-    daty.forEach((t, i) => { const px = X(t.x), py = Y(t.z); g += `<g class="pin" data-i="${i + 1}" tabindex="0" role="button" aria-label="Data ${i + 1}: ${esc(lataTekst(t.wiek_bp))}" style="cursor:pointer"><rect class="strefa" x="${(bx[i] - 22).toFixed(1)}" y="0" width="44" height="44" fill="#fff" fill-opacity="0"/><line x1="${bx[i].toFixed(1)}" y1="31" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="#c8501e" stroke-width="1"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.4" fill="#c8501e" stroke="#fff" stroke-width="1.2"/><circle cx="${bx[i].toFixed(1)}" cy="22" r="10" fill="#c8501e"/><text x="${bx[i].toFixed(1)}" y="${waski ? 26.6 : 26.2}" text-anchor="middle" font-size="${F2}" font-weight="700" fill="#fff">${i + 1}</text></g>`; });
+    daty.forEach((t, i) => { const px = X(t.x), py = Y(t.z); g += `<g class="pin" data-i="${i + 1}" tabindex="0" role="button" aria-label="Data ${i + 1}: ${esc(dataKal(t))}" style="cursor:pointer"><rect class="strefa" x="${(bx[i] - 22).toFixed(1)}" y="0" width="44" height="44" fill="#fff" fill-opacity="0"/><line x1="${bx[i].toFixed(1)}" y1="31" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="#c8501e" stroke-width="1"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.4" fill="#c8501e" stroke="#fff" stroke-width="1.2"/><circle cx="${bx[i].toFixed(1)}" cy="22" r="10" fill="#c8501e"/><text x="${bx[i].toFixed(1)}" y="${waski ? 26.6 : 26.2}" text-anchor="middle" font-size="${F2}" font-weight="700" fill="#fff">${i + 1}</text></g>`; });
     g += naps(Lm + 2, H - 9, waski ? '← zachód' : '← zachód · brzeg', `font-size="${F}" fill="#4a5d70"`) + naps(W - Rm - 2, H - 9, waski ? 'wschód →' : 'jezioro · wschód →', `text-anchor="end" font-size="${F}" fill="#4a5d70"`);
     const przewRys = Math.round(((H - Tm - Bm) / (z1 - z0)) / ((W - Lm - Rm) / xM)), przewRyc = Math.round((FM.skala_pozioma && FM.skala_pozioma.przewyzszenie) || 12);
     const svgFM = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Przekrój „Łupawsko”, prawdopodobnie przy Wyspie z kutrem (nr 3), wg Florka i Majewskiego 2008, ryc. 2, zachód po lewej: warstwy osadów, dzisiejsze lustro 112,7 m, dawne lustro 116 m i ${daty.length} dat radiowęglowych">${g}</svg>`;
-    // 2) dolne piętro: [P] ryc. 3, fragment Słupia – Chosnica – PIERWSZA rycina panelu (Andrzej 2.12: „nie ma nic z geologii”); desenie jak na ścianie modelu i blokdiagramie
+    // 2) dolne piętro: [P] ryc. 3, fragment Słupia – Chośnica – PIERWSZA rycina panelu (Andrzej 2.12: „nie ma nic z geologii”); desenie jak na ścianie modelu i blokdiagramie
     const W2 = waski ? szerRys : 440, H2 = waski ? 310 : 300, L2 = waski ? 36 : 34, R2 = 8, T2 = waski ? 42 : 34, B2 = waski ? 26 : 24, xa = 8000, xb = 14200, za = 0, zb = 200;
     const X2 = x => L2 + (x - xa) / (xb - xa) * (W2 - L2 - R2), Y2 = z => T2 + (zb - z) / (zb - za) * (H2 - T2 - B2), P2 = a => a.map(q => X2(q[0]).toFixed(1) + ',' + Y2(q[1]).toFixed(1)).join(' ');
     const DES = {'kółka': 'w-kolka', 'pionowe kreski': 'w-pion', 'kreski poziome': 'w-poz'};
@@ -2479,29 +2755,29 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
     { const t = waski ? 'trzeciorzęd (miocen)' : 'iły i piaski trzeciorzędu (miocen)', pol = szerT(t, F) / 2 + 2; h += naps(Math.min(W2 - R2 - pol, X2(12500)), Y2(22), t, `text-anchor="middle" font-size="${F}" fill="#f4f1e6" stroke="#3d4733"`); }
     const lu = PG.miejscowosci.find(m => m.nazwa === 'Łupawsko');      // gdzie leży górne piętro (wysokości 109,5–118 m)
     if (lu) h += `<rect x="${X2(lu.x - xM / 2).toFixed(1)}" y="${Y2(118).toFixed(1)}" width="${(X2(lu.x + xM / 2) - X2(lu.x - xM / 2)).toFixed(1)}" height="${(Y2(109.5) - Y2(118)).toFixed(1)}" fill="none" stroke="#c8501e" stroke-width="1.6"/>` + naps(Math.max(L2 + 2 + szerT('górne piętro', F) / 2, X2(lu.x)), Y2(118) - 5, 'górne piętro', `text-anchor="middle" font-size="${F}" fill="#c8501e" font-weight="700"`);
-    h += naps(L2 + 2, H2 - 7, waski ? '← zachód' : '← zachód (Słupia)', `font-size="${F}" fill="#4a5d70"`) + naps(W2 - R2 - 2, H2 - 7, waski ? 'wschód →' : 'wschód (Chosnica) →', `text-anchor="end" font-size="${F}" fill="#4a5d70"`);
+    h += naps(L2 + 2, H2 - 7, waski ? '← zachód' : '← zachód (Słupia)', `font-size="${F}" fill="#4a5d70"`) + naps(W2 - R2 - 2, H2 - 7, waski ? 'wschód →' : 'wschód (Chośnica) →', `text-anchor="end" font-size="${F}" fill="#4a5d70"`);
     const svgP = `<svg viewBox="0 0 ${W2} ${H2}" role="img" aria-label="Przekrój geologiczny wg Petelskiego 2008, ryc. 3: gliny zwałowe, piaski i żwiry kolejnych zlodowaceń nad stropem trzeciorzędu (ok. 100 m n.p.m.) i kopalna dolina pod rynną jeziora, dno ok. 60 m n.p.m.">${h}</svg>`;
     const leg = klucze => '<ul class="legenda-p">' + [...new Set(klucze)].map(k => LEG[k]).sort((a, b) => (a.nr || 99) - (b.nr || 99)).map(v => `<li><i style="background:${v.kolor}"></i><span><b>${esc(v.nazwa)}</b> — ${esc(v.opis)}</span></li>`).join('') + '</ul>';
-    const li = (t, nr) => `<li data-i="${nr}"><span class="nr">${nr}</span><span><b>${esc(lataTekst(t.wiek_bp))}</b> — ${esc(t.opis)}</span><span class="zr">${t.wiek_bp}±${t.blad} lat BP (wiek radiowęglowy)${t.kod_lab ? ', próbka ' + t.kod_lab : ''} · ${esc(t.zrodlo)}${EP ? ` · <button type="button" data-lat="${t.wiek_bp}">pokaż na maszynie czasu</button>` : ''}</span></li>`;
+    const li = (t, nr) => `<li data-i="${nr}"><span class="nr">${nr}</span><span><b>${esc(dataKal(t))}</b> — ${esc(t.kal_opis || t.opis)}</span><span class="zr">data radiowęglowa ${t.wiek_bp}±${t.blad} BP${t.kod_lab ? ', próbka ' + t.kod_lab : ''}${t.kal_zakres ? '; po kalibracji (IntCal20) ' + esc(t.kal_zakres) : ''} ·${esc(t.zrodlo)}${EP ? ` · <button type="button" data-lat="${t.kal_lat_temu || t.wiek_bp}">pokaż na maszynie czasu</button>` : ''}</span></li>`;
     // „co widać” – każde zdanie ze źródłem; zdanie o odradzaniu się rynny wspólne z tablicą (teksty_epok.json: blokdiagram_rynna)
     const coWidac = [
       'Rynnę wyryły wody płynące pod lądolodem – to rynna subglacjalna ([P] s. 138). ' + tx('blokdiagram_rynna', 'Rynna odradzała się w tym samym miejscu przy kolejnych zlodowaceniach, od zlodowacenia sanu ([P] s. 138), bo pod spodem leży tektoniczne obniżenie stropu trzeciorzędu, w interglacjale mazowieckim wykorzystane przez rzekę ([P] s. 140–141).'),
       'Pod dnem jeziora leży kopalna dolina rzeczna z interglacjału mazowieckiego, wyścielona piaskami rzecznymi; jej dno jest na ok. 60 m n.p.m., czyli ok. 50 m pod dzisiejszym lustrem ([P] s. 141).',
       'Wyżej leżą gliny zwałowe oraz piaski i żwiry wód lodowcowych – osady lądolodów kolejnych zlodowaceń, warstwa na warstwie ([P] s. 141, ryc. 3).',
-      'Na samej górze, prawdopodobnie przy Wyspie z kutrem (nr 3), leżą osady jeziorne i torfy z ostatnich ok. 13 tys. lat ([FM] ryc. 2, s. 38).'];
+      'Na samej górze, prawdopodobnie przy Wyspie z kutrem (nr 3), leżą osady jeziorne i torfy z ostatnich ok. 15 tys. lat ([FM] ryc. 2, s. 38).'];
     elPrz.innerHTML = `<h3>Dolne piętro: co leży pod rynną</h3>${svgP}
-      <details class="skad"><summary>Skąd to wiemy?</summary><p class="zrodlo" style="font-size:.875rem;color:var(--tekst2)">Przekrój uproszczony wg Petelskiego 2008 [P], ryc. 3, s. 141 (fragment Słupia – Chosnica), przewyższenie ok. 32×, wysokości w m n.p.m. Rekonstrukcja poglądowa. Dno kopalnej doliny: ok. 60 m n.p.m. według tekstu [P] s. 141 (na rycinie ok. 51 m); strop trzeciorzędu ok. 100 m n.p.m. ([P] s. 140).</p></details>
+      <details class="skad"><summary>Skąd to wiemy?</summary><p class="zrodlo" style="font-size:.875rem;color:var(--tekst2)">Przekrój uproszczony wg Petelskiego 2008 [P], ryc. 3, s. 141 (fragment Słupia – Chośnica), przewyższenie ok. 32×, wysokości w m n.p.m. Rekonstrukcja poglądowa. Dno kopalnej doliny: ok. 60 m n.p.m. według tekstu [P] s. 141 (na rycinie ok. 51 m); strop trzeciorzędu ok. 100 m n.p.m. ([P] s. 140).</p></details>
       ${leg(PG.warstwy.filter(w => w.klucz !== 'woda' && w.wielokat.some(q => q[0] > xa && q[0] < xb)).map(w => w.klucz))}
       <div class="co-widac"><b>Co widać na przekroju</b><ul>${coWidac.map(t => '<li>' + esc(t) + '</li>').join('')}</ul></div>
-      <figure class="ryc-blok"><button type="button" class="powieksz" aria-label="Powiększ blokdiagram: cała rynna w przekroju"><img src="img/blokdiagram.1100.fd92232da5.webp" width="2181" height="1495" alt="Blokdiagram „Rynna wyryta pod lodem”: rynna Jeziora Jasień z przednią ścianą przeciętą jak tort – osady epoki lodowej i kopalna dolina wcięta w strop trzeciorzędu" loading="lazy"></button><figcaption><b>Cała rynna w przekroju</b> – blokdiagram z tablicy „Rynna wyryta pod lodem” (dotknij, żeby powiększyć). Schemat uproszczony, przewyższony 5×; wg [P] i [FM].</figcaption></figure>
-      <h3>Górne piętro: ostatnie 13 tys. lat, prawdopodobnie przy Wyspie z kutrem (nr 3)</h3>${svgFM}
-      <details class="skad"><summary>Skąd to wiemy?</summary><p class="zrodlo" style="font-size:.875rem;color:var(--tekst2)">Przekrój uproszczony wg Florka i Majewskiego 2008 [FM], ryc. 2, s. 38. Zachód po lewej – jak na blokdiagramie z tablicy i na modelu (na rycinie wschód jest po lewej). Rycina nie ma podziałki poziomej — skala pozioma przybliżona (±30 %). Przewyższenie tego rysunku ok. ${przewRys}× (rycina i szuflada na modelu: ok. ${przewRyc}×). Lustro 108 m (ok. 10 tys. lat temu) leży poniżej całego przekroju: tu było wtedy sucho.</p></details>
-      <ol class="daty" aria-label="Daty radiowęglowe z przekroju">${daty.map((t, i) => li(t, i + 1)).join('')}</ol>
+      <figure class="ryc-blok"><button type="button" class="powieksz" aria-label="Powiększ blokdiagram: cała rynna w przekroju"><img src="img/blokdiagram.1100.28248e6a6a.webp" width="2181" height="1495" alt="Blokdiagram „Rynna wyryta pod lodem”: rynna Jeziora Jasień z przednią ścianą przeciętą jak tort – osady epoki lodowej i kopalna dolina wcięta w strop trzeciorzędu" loading="lazy"></button><figcaption><b>Cała rynna w przekroju</b> – blokdiagram z tablicy „Rynna wyryta pod lodem” (dotknij, żeby powiększyć). Schemat uproszczony, przewyższony 5×; wg [P] i [FM].</figcaption></figure>
+      <h3>Górne piętro: ostatnie 15 tys. lat, prawdopodobnie przy Wyspie z kutrem (nr 3)</h3>${svgFM}
+      <details class="skad"><summary>Skąd to wiemy?</summary><p class="zrodlo" style="font-size:.875rem;color:var(--tekst2)">Przekrój uproszczony wg Florka i Majewskiego 2008 [FM], ryc. 2, s. 38. Zachód po lewej – jak na blokdiagramie z tablicy i na modelu (na rycinie wschód jest po lewej). Rycina nie ma podziałki poziomej — skala pozioma przybliżona (±30 %). Przewyższenie tego rysunku ok. ${przewRys}× (rycina i szuflada na modelu: ok. ${przewRyc}×). Lustro 108 m (ok. 11,6 tys. lat temu) leży poniżej całego przekroju: tu było wtedy sucho.</p></details>
+      <ol class="daty" aria-label="Daty z przekroju: radiowęglowe, przeliczone na lata kalendarzowe">${daty.map((t, i) => li(t, i + 1)).join('')}</ol>
       ${inne.length ? `<p style="font-size:.875rem;color:var(--tekst2)">Z innych miejsc rynny (wstawki na rycinie):</p><ol class="daty">${inne.map((t, i) => li(t, daty.length + i + 1)).join('')}</ol>` : ''}
       ${leg(FM.warstwy.map(w => w.klucz))}
-      <details class="skad"><summary>Skąd to wiemy?</summary><p class="uwaga">Ściana cięcia na modelu 3D to przekrój uproszczony wg Petelskiego 2008 [P], ryc. 3. Rycina biegnie inną linią (Słupia – jez. Obrowo – Chosnica, na południe od cięcia), więc jej warstwy przenieśliśmy poglądowo: krawędzie i dno kopalnej doliny z ryciny położyliśmy pod najgłębszymi miejscami jeziora (jak „drugie dno” pod modelem), wysokości warstw zostały jak na rycinie. Nie jest to odczyt otworów wiertniczych. Ściana ma przewyższenie 5× – jak cały model. Wiek podajemy w latach radiowęglowych (BP), bez kalibracji — „ok. X tys. lat temu”. Najstarszy torf z tego przekroju (9200±140 BP) ma po kalibracji ok. 10,4 tys. lat. Artykuł [FM] mówi o wyspie „położonej koło Łupawska” bez nazwy i bez współrzędnych: niewielkiej, niskiej (na rycinie ok. 0,5 m nad wodą). To prawdopodobnie niska, południowo-zachodnia część naszej Wyspy z kutrem (nr 3), ok. 1,1 km na północny wschód od przystani w Łupawsku. Linia cięcia jest przybliżona: wzięliśmy ją z kreski przekroju na rycinie 1 w artykule i nałożyliśmy na obrysy naszych wysp. Rycina 2 nie ma podziałki poziomej, więc odległości wzdłuż linii znamy tylko w przybliżeniu (±30 %). Daty pochodzą z otworów przy wysepce, większość z dna obok niej.</p></details>`;
+      <details class="skad"><summary>Skąd to wiemy?</summary><p class="uwaga">Ściana cięcia na modelu 3D to przekrój uproszczony wg Petelskiego 2008 [P], ryc. 3. Rycina biegnie inną linią (Słupia – jez. Obrowo – Chośnica, na południe od cięcia), więc jej warstwy przenieśliśmy poglądowo: krawędzie i dno kopalnej doliny z ryciny położyliśmy pod najgłębszymi miejscami jeziora (jak „drugie dno” pod modelem), wysokości warstw zostały jak na rycinie. Nie jest to odczyt otworów wiertniczych. Ściana ma przewyższenie 5× – jak cały model. Lata na tej stronie to lata kalendarzowe: daty radiowęglowe z artykułu i oś ryciny 5 (w latach radiowęglowych, BP) przeliczyliśmy krzywą IntCal20 i podajemy wartość środkową, zaokrągloną do 100 lat – np. 13 tys. lat radiowęglowych to ok. 15,6 tys. lat kalendarzowych. Pierwotna data radiowęglowa z błędem i przedział po kalibracji (95 %) stoją przy każdej dacie na liście pod przekrojem. Najstarszy torf z tego przekroju (data radiowęglowa 9200±140 BP) ma ok. 10,4 tys. lat. Artykuł [FM] mówi o wyspie „położonej koło Łupawska” bez nazwy i bez współrzędnych: niewielkiej, niskiej (na rycinie ok. 0,5 m nad wodą). To prawdopodobnie niska, południowo-zachodnia część naszej Wyspy z kutrem (nr 3), ok. 1,1 km na północny wschód od przystani w Łupawsku. Linia cięcia jest przybliżona: wzięliśmy ją z kreski przekroju na rycinie 1 w artykule i nałożyliśmy na obrysy naszych wysp. Rycina 2 nie ma podziałki poziomej, więc odległości wzdłuż linii znamy tylko w przybliżeniu (±30 %). Daty pochodzą z otworów przy wysepce, większość z dna obok niej.</p></details>`;
     { const bp = elPrz.querySelector('.powieksz'), dl = document.getElementById('lupa-blok');      // powiększenie blokdiagramu (okno dialogowe; Esc i przycisk zamykają)
-      if (bp && dl && dl.showModal) bp.onclick = () => { dl.showModal(); }; else if (bp) bp.onclick = () => { window.open('img/blokdiagram.f04a048993.webp', '_blank', 'noopener'); }; }
+      if (bp && dl && dl.showModal) bp.onclick = () => { dl.showModal(); }; else if (bp) bp.onclick = () => { window.open('img/blokdiagram.50f775e52e.webp', '_blank', 'noopener'); }; }
     const swiec = i => { elPrz.querySelectorAll('.daty li').forEach(l => l.classList.toggle('swieci', l.dataset.i === String(i))); const l = elPrz.querySelector('.daty li[data-i="' + i + '"]'); if (l) l.scrollIntoView({block: 'nearest', behavior: spokojnie ? 'auto' : 'smooth'}); };
     const najblizsza = (e, p) => { const sv = p.ownerSVGElement, r = sv.getBoundingClientRect(), x = (e.clientX - r.left) * sv.viewBox.baseVal.width / r.width; let naj = p, d = 1e9;      // strefy dotyku nachodzą na siebie: wygrywa numer najbliższy palcowi
       sv.querySelectorAll('.pin').forEach(q => { const o = Math.abs(+q.querySelector('.strefa').getAttribute('x') + 22 - x); if (o < d) { d = o; naj = q; } }); return naj; };
@@ -2512,7 +2788,7 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
   // żeby wskazany element stanął tuż pod nią; na szerokim ekranie – u góry kolumny treści.
   function przewinPod(el, zapas = 8) { przewinTresc(el, zapas); }      // telefon: tuż pod głową arkusza (pokaż sterowanie w stanie zwiniętym)
   const poKlatce = () => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)));
-  // parametr w adresie pod kody QR z tablicy: #glebiny, #glebiny?epoka=108 (poziom z ryc. 4 albo klucz epoki), #glebiny?epoka=lod (prolog lodowy), #glebiny?lat=7400, #glebiny?przekroj
+  // parametr w adresie pod kody QR z tablicy: #glebiny, #glebiny?epoka=108 (poziom z ryc. 4 albo klucz epoki), #glebiny?epoka=lod (prolog lodowy), #glebiny?lat=8300 (lata kalendarzowe temu – od 04.12.2026; wcześniej parametr lat liczono w latach radiowęglowych), #glebiny?przekroj
   async function zAdresu() {
     const h = decodeURIComponent(location.hash || ''); if (!h.startsWith('#glebiny')) return;
     ustawTryb('glebiny'); const par = new URLSearchParams(h.split('?')[1] || ''), ep = par.get('epoka'), lat = par.get('lat'), prz = par.has('przekroj');
@@ -2556,15 +2832,15 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
   // „Wyspa koło Łupawska” z [FM] ryc. 2 = PRAWDOPODOBNIE Wyspa z kutrem, nr 3, jej niska część południowo-zachodnia (decyzja Andrzeja 2–3.12.2026, R-463;
   // wcześniejsze przypisanie do wyspy nr 5 odwołane) – metryczka wyspy nr 3 dostaje historię ze źródłem; wyspa nr 5 nie ma jej wcale.
   // Olszyna z XV w. to opis [FM]; dzisiejszy łęg to nasza inwentaryzacja – nie piszemy, że jedno trwa od drugiego.
-  const HISTORIA_WYSP = {3: [tx('wyspa_lupawsko', 'Niewielka, niska wysepka koło Łupawska – prawdopodobnie Wyspa z kutrem (nr 3), jej niska część południowo-zachodnia – wyłoniła się z wody ok. 500 lat temu, gdy skończył się okres wysokiej wody. Na jej piaszczystej powierzchni zaczął rosnąć torf (500±80 BP), a wkrótce, ok. XV w., zajęła ją olszyna.') +
+  const HISTORIA_WYSP = {3: [tx('wyspa_lupawsko', 'Niewielka, niska wysepka koło Łupawska – prawdopodobnie Wyspa z kutrem (nr 3), jej niska część południowo-zachodnia – wyłoniła się z wody ok. 600 lat temu, gdy skończył się okres wysokiej wody. Na jej piaszczystej powierzchni zaczął rosnąć torf, a wkrótce, ok. XV w., zajęła ją olszyna.') +
     ' Czy dzisiejszy las na wyspie rośnie tu nieprzerwanie od tamtej pory, tego badania nie mówią.',
-    tx('wyspa_profil', 'Prawdopodobnie przy Wyspie z kutrem (nr 3) badacze opisali profil osadów z 9 datami radiowęglowymi – od 9200±140 BP (po kalibracji ok. 10,4 tys. lat temu) do ok. 500 lat temu. Większość próbek pochodzi z dna obok wyspy, nie z niej samej.'),
+    tx('wyspa_profil', 'Prawdopodobnie przy Wyspie z kutrem (nr 3) badacze opisali profil osadów z 9 datami radiowęglowymi – w latach kalendarzowych od ok. 10,4 tys. do ok. 600 lat temu. Większość próbek pochodzi z dna obok wyspy, nie z niej samej.'),
     '[FM] W. Florek, M. Majewski 2008, s. 41 i ryc. 2 (s. 38). Artykuł nie podaje nazwy ani współrzędnych wyspy; to, że chodzi prawdopodobnie o Wyspę z kutrem, ustaliło ekajaki.pl (linia przekroju z ryciny 1 nałożona na obrysy wysp).']};
   function metryka(w) {
     const m = document.createElement('span'), f = x => x.toFixed(1).replace('.', ','); m.className = 'metryka';
     const nad13 = w.wys - 3.3, wiersze = [
-      ['Woda sprzed ok. 13 tys. lat (3,3 m wyżej)', nad13 < -0.3 ? 'zalałaby ją całą' : nad13 < 0.6 ? 'ledwie by z niej wystawała' : 'wystawałaby ok. ' + f(nad13) + ' m nad wodę'],
-      ['Woda sprzed ok. 10 tys. lat (4,7 m niżej)', 'byłaby wzgórzem ok. ' + f(w.wys + 4.7) + ' m nad lustrem']];
+      ['Woda sprzed ok. 15,6 tys. lat (3,3 m wyżej)', nad13 < -0.3 ? 'zalałaby ją całą' : nad13 < 0.6 ? 'ledwie by z niej wystawała' : 'wystawałaby ok. ' + f(nad13) + ' m nad wodę'],
+      ['Woda sprzed ok. 11,6 tys. lat (4,7 m niżej)', 'byłaby wzgórzem ok. ' + f(w.wys + 4.7) + ' m nad lustrem']];
     wiersze.forEach(([k, v]) => { const x = document.createElement('span'), bb = document.createElement('b'); bb.textContent = k + ': '; x.appendChild(bb); x.appendChild(document.createTextNode(v)); m.appendChild(x); });
     const zr = document.createElement('span'); zr.className = 'zr'; zr.textContent = 'Nasze obliczenie: dawne poziomy [FM] ryc. 4 przyłożone do dzisiejszej wysokości wyspy. Pochodzenie wysp – pod kartami.'; m.appendChild(zr);
     const H = HISTORIA_WYSP[w.nr];
@@ -2597,6 +2873,7 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
   // --- przełączanie trybów ---
   const POD = {rejs: 'osiem wysp, ' + M.toni_wszystkie + ' tonie rybackie (' + M.toni + ' ze znanymi nazwami), jedno jezioro do opłynięcia kajakiem', glebiny: 'co kryje dno: głębiny, górki i tonie rybackie', wyspy: 'osiem wysp liczonych od mostu'};
   function ustawTryb(t) {
+    if (t === 'glebiny' && window.JASIEN_GLEBINY_ADRES) { location.href = window.JASIEN_GLEBINY_ADRES; return; }      // R-460 (4.12.2026): nowe Głębiny to osobna strona; adres ustawia wydanie
     if (t === tryb) return; tryb = t; obiektZamknij();
     if (t !== 'glebiny') { grajStop(); podroz = null; tnij(false);
       wylaczCzas(); anim = null; lot = null; bLot.textContent = '✈ Lot nad jeziorem'; bSpusc.textContent = '▶ Spuść wodę'; ustawPoziom(0, true);      /* wyjście z Głębin: jezioro wraca do dziś (stan wstęgi = stan modelu) */ if ((location.hash || '').startsWith('#glebiny')) try { adresStanu = ''; history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
@@ -2607,12 +2884,12 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
     bWidok.hidden = t !== 'glebiny'; widok3D(t === 'glebiny');
     if (t !== 'wyspy') Object.values(obrysy).forEach(o => o.remove());
     rejsTryb(t === 'rejs');
-    ruszanie(t !== 'rejs'); biezacy = -1; mapa.flyToBounds(jezioro, {duration: 0.8});
+    ruszanie(t !== 'rejs'); biezacy = -1; caleJezioro({duration: 0.8});
     if (t === 'rejs' && telefon.matches) {      // powrót do Rejsu: napis i karta w głowie wynikają z miejsca kajaka – stoi przy przystanku albo jest w drodze do następnego (pauza)
       const s = rejs.s(), k = przyKajaku(), stoi = Math.abs(rejs.sPrz[k] - s) <= 0.5 || k >= REJS.length - 1, cel = stoi ? k : k + 1; aktywuj(cel); wDrodze = rejsPauza = !stoi; etykietaRejsu(cel); }
     glowaArk.querySelectorAll('[data-dla]').forEach(e => { e.hidden = e.dataset.dla !== t; }); glowaArk.dataset.tryb = t; tonPasek(0);
     if (telefon.matches) { ustawArkusz(0); arkusz.scrollTop = 0; mierzPeek(); if (t === 'glebiny') requestAnimationFrame(() => { if (tryb === 'glebiny' && arkusz.scrollTop === 0) przewinTresc(elEpoki); }); }      // Głębiny: w zwiniętym arkuszu od razu epoki
-    else document.querySelector('.tresc').scrollIntoView({block: 'nearest'});
+    else scrollTo(0, 0);      // komputer (04.12): nowy tryb zawsze od góry – nagłówek jest przyklejony, a „nearest” zostawiało treść przewiniętą w połowie
     zakladkaSpy();
   }
   document.querySelectorAll('.tryby button').forEach(b => b.onclick = () => ustawTryb(b.dataset.tryb));
@@ -2637,6 +2914,7 @@ input[type=range]{min-height:44px}      /* A8: cały pas suwaka łapie palec */
     setTimeout(() => { const d = el.getBoundingClientRect().top - glowaArk.getBoundingClientRect().bottom; if (Math.abs(d - 8) > 24) przewinTresc(el, 8); }, 900);      // treść nad celem mogła urosnąć w trakcie (opis sceny, prolog)
   });
   ruszanie(false);
+  if (location.hash === '#wyspy') ustawTryb('wyspy');      // powrót z nowych Głębin zakładką „Osiem wysp”
   zAdresu(); addEventListener('hashchange', e => { if (performance.now() < hashPomin || (e.newURL && e.newURL !== location.href)) return; zAdresu(); });      // cofnięcie wpisu pokazu nie odtwarza sceny z adresu
   // Intro „O jeziorze” (nakładka na początku strony): kafle na jego końcu przełączają tryb, „Wypływamy” = rejs od pierwszego przystanku.
   // Wybór zrobiony, zanim ten skrypt doszedł do końca, czeka w JASIEN_PO_INTRO.

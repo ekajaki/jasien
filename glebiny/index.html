@@ -212,7 +212,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <main id="ekran">
   <div id="scena">
     <canvas id="plotno" role="img" aria-label="Animacja planszy"></canvas>
-    <div id="dane" hidden><div id="krzywa"><svg viewBox="0 0 140 44" preserveAspectRatio="none" aria-hidden="true"><path id="krz-pole" fill="#dcebf6"/><line id="krz-dzis" x1="0" x2="140" stroke="#8aa0b3" stroke-width=".7" stroke-dasharray="3 2"/><path id="krz-linia" fill="none" stroke="#2f6fa8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><circle id="krz-kropka" r="4" fill="#bb4a1c" stroke="#fff" stroke-width="1.2"/></svg><div class="os"><span>15,6 tys. lat</span><span>dziś</span></div></div><div id="odczyt"><b id="od-1"></b><span id="od-2"></span></div></div>
+    <div id="dane" hidden><div id="krzywa"><svg viewBox="0 0 140 44" preserveAspectRatio="none" aria-hidden="true"><path id="krz-pole" fill="#dcebf6"/><line id="krz-dzis" x1="0" x2="140" stroke="#8aa0b3" stroke-width=".7" stroke-dasharray="3 2"/><path id="krz-linia" fill="none" stroke="#2f6fa8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><circle id="krz-kropka" r="4" fill="#bb4a1c" stroke="#fff" stroke-width="1.2"/></svg><div class="os"><span>15,5 tys. lat</span><span>dziś</span></div></div><div id="odczyt"><b id="od-1"></b><span id="od-2"></span></div></div>
     <div id="swob" hidden><canvas id="scena3d" role="img" aria-label="Model 3D dna jeziora – przeciągnij, żeby obrócić; dotknij dna, żeby zmierzyć głębokość"></canvas><div id="etykiety"></div><p id="podp3d"></p><p id="swob-kom" hidden></p><div id="zn-naj" hidden><i></i><b></b></div><div id="znacznik" hidden><i></i><b></b></div></div>
     <p id="chip" aria-hidden="true"></p>
     <div id="gest" hidden><i aria-hidden="true"></i><b>przesuń palcem, żeby przejść dalej</b></div>
@@ -508,7 +508,7 @@ function rysPrzekroj(c, R, s, ktory) {
       { const tx = X(318), ty = Z(110.75); wskaz(c, tx - 20, ty - 8, X(240), Z(111.05), a); pod(pigulka(c, tx, ty, 'torf – ciemne pasy', {kot: 's', a, ogr: R}), 'torf'); }
       if (s.wodaD > 0.02) { const lx = X(232), ly = yW - 27; wskaz(c, lx, ly + 10, lx, Z(DZIS), s.wodaD); pod(pigulka(c, lx, ly, 'dzisiejsze lustro wody ' + fmt(DZIS, 1) + ' m', {a: s.wodaD, kol: '#1f5f99', kot: 's', ogr: R}), 'lustro'); }
     }
-    if (s.l116 > 0.02) pod(pigulka(c, X(lerp(xa, xb, 0.02)), Z(116) - 15, 'dawny poziom wody 116 m · ok. 15,6 tys. lat temu', {a: s.l116, kol: '#8a3d17', ogr: R}), 'dawny poziom');
+    if (s.l116 > 0.02) pod(pigulka(c, X(lerp(xa, xb, 0.02)), Z(116) - 15, 'dawny poziom wody 116 m · ok. 15,5 tys. lat temu', {a: s.l116, kol: '#8a3d17', ogr: R}), 'dawny poziom');
     // daty: tylko te, o których mówi bieżąca plansza – każda z podpisem (lata kalendarzowe); pozostałe są ukryte, nie wyszarzone
     const GDZIE = {9200: [76, 110.05], 7410: [178, 110.95], 500: [178, 110.95]}, wyb = [[9200, 500], [9200, 7410], [500]][Math.round(s.wybr || 0)];
     S.daty.filter(d => d.gdzie === 'przekrój' && wyb.includes(d.wiek_bp)).forEach(d => { const a = s.daty; if (a < 0.02) return; const x = X(d.x), z = Z(d.z), g = GDZIE[d.wiek_bp], lx = X(g[0]), ly = Z(g[1]);
@@ -550,7 +550,7 @@ const PAGE = {      // zdania przeniesione dosłownie z dzisiejszej strony (stro
   pod3: 'Dolinę ograniczają krawędzie wysokie na ok. 40 m, wcięte w strop utworów trzeciorzędu (ok. 100 m n.p.m.): mioceńskie iły i drobne piaski z wkładkami węgla brunatnego.',
   podZr: 'Źródło: Petelski 2008 [P], s. 140–141. Przekrój uproszczony wg Petelskiego 2008, ryc. 3 (linia Bytów – Łupawsko – Nowy Folwark, biegnie na południe od jeziora). Rekonstrukcja poglądowa; dno doliny ok. 60 m n.p.m. wg tekstu, na rycinie wypada ok. 51 m.',
   przek: 'Przebieg linii jest przybliżony. Dowolnego cięcia nie ma, bo poza dwoma opublikowanymi przekrojami nikt nie zna warstw.',
-  maszZr: 'Rekonstrukcja uproszczona, poglądowa. Poziomy epok: Florek i Majewski 2008 [FM], ryc. 4, s. 40. Lata kalendarzowe: daty radiowęglowe z artykułu i oś ryc. 5 przeliczone krzywą IntCal20, wartość środkowa (13 tys. lat radiowęglowych to ok. 15,6 tys. kalendarzowych). Powierzchnia: nasze obliczenie z NMT GUGiK i batymetrii – woda rozlana po dzisiejszym dnie to uproszczenie, bo stożki napływowe i torfy narosły później, a we wczesnym holocenie w rynnie leżał jeszcze martwy lód ([FM] s. 36–38).'};
+  maszZr: 'Rekonstrukcja uproszczona, poglądowa. Poziomy epok: Florek i Majewski 2008 [FM], ryc. 4, s. 40. Lata kalendarzowe: daty radiowęglowe z artykułu i oś ryc. 5 przeliczone krzywą IntCal20, wartość środkowa (13 tys. lat radiowęglowych to ok. 15,5 tys. kalendarzowych). Powierzchnia: nasze obliczenie z NMT GUGiK i batymetrii – woda rozlana po dzisiejszym dnie to uproszczenie, bo stożki napływowe i torfy narosły później, a we wczesnym holocenie w rynnie leżał jeszcze martwy lód ([FM] s. 36–38).'};
 Object.assign(PAGE, {      // kolejne zdania przeniesione dosłownie ze strony (Rejs, karty wysp, przekrój)
   przesmyk: 'Wąski przesmyk z niskim mostem łączy obie części jeziora.',
   miel: 'Pośrodku Jasienia Północnego, z dala od brzegów, z wody wyrasta kępa szuwarów. To mielizna: wokół jest kilkanaście metrów wody, a tu dno podchodzi prawie pod powierzchnię.',
@@ -628,16 +628,16 @@ const ROZDZ = [
    {k: 'Szczelina i wał', hk: hk(), p: T('prolog_krok_3') + ' ' + RED.petelski, do: {tun: 0.42, szcz: 1, wal: 1, e2: 0, e3: 1}, okna: {szcz: [0, 0.5], wal: [0.35, 1], e2: [0, 0.2], e3: [0.5, 1]}, w: [T('prolog_skad_3'), ZR('prolog_krok_3')]},
    {k: 'Martwy lód', hk: hk(), p: T('prolog_krok_4') + ' ' + zdania(bezPrzyp(T('prolog_skad_4')))[0], do: {lodG: -2, tun: 0, szcz: 0, pias: 1, sl: 1, e3: 0, e1: 0, e4: 1}, okna: {pias: [0.55, 1], sl: [0, 0.5], e3: [0, 0.2], e4: [0.6, 1], lodG: [0, 0.6], szcz: [0, 0.3]}, w: [T('prolog_skad_4'), ZR('prolog_krok_4')]}]},
  {id: 'woda', tyt: 'Woda w górę i w dół', kiedy: '15 tys. lat lustra wody', zapow: 'Ponad piętnaście tysięcy lat: jezioro większe niż dziś, potem dużo mniejsze, i znów pełne.', scena: 'mapa', nota: 'widok z góry z danych modelu · lód poglądowo',
-  s0: Object.assign({}, M0, {L: -31, lod: 0.3, lat: 15600, v: V.cale}),
+  s0: Object.assign({}, M0, {L: -31, lod: 0.3, lat: 15500, v: V.cale}),
   kroki: [
    {k: kick('vistulian'), hk: hk(), p: T('prolog_krok_5'), do: {L: 3.3, lod: 10, lodEt: 1, odcz: 1}, okna: {lod: [0, 0.5], L: [0.25, 1], lodEt: [0.7, 1]}, w: [T('prolog_skad_5'), ZR('prolog_krok_5')]},
    {k: kick('vistulian'), hk: hk(), p: zd('epoka_vistulian', 0, 2), do: {v: V.polnoc, brzeg: 1, lodEt: 0, odp: 1}, okna: {odp: [0.6, 1]}, w: [zd('epoka_vistulian', 2, 3) + ' Cienka ciemna linia na mapie to dzisiejszy brzeg.', ZR('epoka_vistulian')]},
-   {k: kick('preboreal'), hk: hk(), p: T('epoka_preboreal'), do: {v: V.cale, L: -4.7, lat: 11600, odp: 0, bezodp: 1}, okna: {odp: [0, 0.2], bezodp: [0.7, 1]}, w: [duza(T('krzywa_minimum')) + '. ' + duza(T('licznik_zbiornikow')) + '.', ZR('epoka_preboreal')]},
+   {k: kick('preboreal'), hk: hk(), p: T('epoka_preboreal'), do: {v: V.cale, L: -4.7, lat: 11500, odp: 0, bezodp: 1}, okna: {odp: [0, 0.2], bezodp: [0.7, 1]}, w: [duza(T('krzywa_minimum')) + '. ' + duza(T('licznik_zbiornikow')) + '.', ZR('epoka_preboreal')]},
    {k: 'pierwsze torfy', hk: hk(), p: T('preboreal_pierwsze_torfy') + ' ' + RED.torf, do: {v: V.poludnie, bezodp: 0, lodEt: 0}, w: [duza(T('legenda_108')) + '.', ZR('preboreal_pierwsze_torfy')]},
    {k: kick('atlantyk'), hk: hk(), p: T('epoka_atlantyk'), do: {v: V.polnoc, L: -0.7, lod: 99, lat: 8300, odp: 1}, okna: {lod: [0, 0.6], odp: [0.7, 1]}, w: [T('terasa_1440'), ZR('epoka_atlantyk')]},
    {k: 'ok. 1,1–0,6 tys. lat temu · ' + fmt(epoka('subatlantyk').poziom, 1) + ' m n.p.m.', hk: hk(), p: T('epoka_subatlantyk') + ' ' + (CZ('przystan')[1] || ''), do: {v: V.przystan, L: 0.8, lat: 1000, odp: 0, zaw: 0, baza: 1}, okna: {odp: [0, 0.2], zaw: [0, 0.2], baza: [0.6, 1]}, w: ['Datowanie: ' + T('subatlantyk_datowanie') + '.', ZR('epoka_subatlantyk')]},
    {k: kick('dzis'), hk: hk(), p: T('epoka_dzis') + ' ' + PAGE.koryto, do: {v: V.polnoc, L: 0, lat: 0, odp: 1, baza: 0}, okna: {baza: [0, 0.2], odp: [0.7, 1]}, w: [T('dzis_czlowiek_krotko') + '.', ZR('dzis_czlowiek')]},
-   {k: '15 000 lat w 16 sekund', hk: hk(), p: PAGE.oddech + ' ' + RED.kropka, ms: 16000, klatka(u, s) { const lat = 15600 * (1 - Math.min(1, u / 0.9)); s.lat = lat; s.L = krzywaW(lat) - DZIS; s.lod = lat > 11600 ? 10 : lat > 8300 ? lerp(10, 31, (11600 - lat) / 3300) : 99; s.odp = lat > 13450 ? 1 : lat > 12950 ? (lat - 12950) / 500 : lat < 8300 ? 1 : lat < 8800 ? (8800 - lat) / 500 : 0;      /* lata kalendarzowe (04.12.2026); progi = dawne 13 / 11,5 / 11 / 10 / 7,9 / 7,4 tys. lat radiowęglowych po przeliczeniu IntCal20 */ s.bezodp = 1 - Math.min(1, s.odp * 3); s.zaw = 0; }, do: {v: V.cale, zaw: 0}, okna: {v: [0, 0.15]}, w: [duza(T('krzywa_podpis')) + '. ' + PAGE.maszZr, EP.zrodlo]}]},
+   {k: '15 000 lat w 16 sekund', hk: hk(), p: PAGE.oddech + ' ' + RED.kropka, ms: 16000, klatka(u, s) { const lat = 15500 * (1 - Math.min(1, u / 0.9)); s.lat = lat; s.L = krzywaW(lat) - DZIS; s.lod = lat > 11500 ? 10 : lat > 8300 ? lerp(10, 31, (11500 - lat) / 3200) : 99; s.odp = lat > 13450 ? 1 : lat > 12950 ? (lat - 12950) / 500 : lat < 8300 ? 1 : lat < 8800 ? (8800 - lat) / 500 : 0;      /* lata kalendarzowe (04.12.2026); progi = dawne 13 / 11,5 / 11 / 10 / 7,9 / 7,4 tys. lat radiowęglowych po przeliczeniu IntCal20 */ s.bezodp = 1 - Math.min(1, s.odp * 3); s.zaw = 0; }, do: {v: V.cale, zaw: 0}, okna: {v: [0, 0.15]}, w: [duza(T('krzywa_podpis')) + '. ' + PAGE.maszZr, EP.zrodlo]}]},
  {id: 'torf', tyt: 'Torf i wyspa', kiedy: 'co mówi przekrój', zapow: 'Wiercenie przy wyspie: dziewięć dat zapisanych w torfie i piasku.', scena: 'mieszana', ktory: 'lupawsko', nota: 'przekrój uproszczony wg [FM] 2008 · wiek w latach kalendarzowych',
   s0: Object.assign({}, M0, {v: V.poludnie, tryb: 0, px: L_CALY, war: 0, wodaD: 0, l116: 0, daty: 0, datyEt: 0, wysEt: 0, wybr: 0}),
   kroki: [
@@ -805,10 +805,10 @@ function rozmiar() { const w = plotno.clientWidth, h = plotno.clientHeight; if (
   if (!bok() && podn) pelny.style.height = Math.max(140, ekran.clientHeight - 8 - wysZaj) + 'px'; if (bok() && podn) { podn = null; ark.classList.remove('podn'); pelny.style.height = ''; } zdSzer = 0; miara(); trescOdswiez(); brudne = true; }
 function pole() { const W = plotno.clientWidth, H = plotno.clientHeight, dn = $('dane'); let y0 = 6; if (!dn.hidden) y0 = dn.offsetTop + dn.offsetHeight + 6; return {x: 0, y: y0, w: W, h: Math.max(120, H - (bok() ? 0 : wysZaj) - y0 - 6)}; }
 const KY = p => 42 - (p - 107) / (117.3 - 107) * 40;
-{ const K = EP.krzywa, X = l => 140 * (1 - l / 15600), d = K.map((q, i) => (i ? 'L' : 'M') + X(q[0]).toFixed(1) + ' ' + KY(q[1]).toFixed(1)).join(' '); $('krz-linia').setAttribute('d', d); $('krz-pole').setAttribute('d', d + ' L140 44 L0 44Z'); $('krz-dzis').setAttribute('y1', KY(DZIS)); $('krz-dzis').setAttribute('y2', KY(DZIS)); }
+{ const K = EP.krzywa, X = l => 140 * (1 - l / 15500), d = K.map((q, i) => (i ? 'L' : 'M') + X(q[0]).toFixed(1) + ' ' + KY(q[1]).toFixed(1)).join(' '); $('krz-linia').setAttribute('d', d); $('krz-pole').setAttribute('d', d + ' L140 44 L0 44Z'); $('krz-dzis').setAttribute('y1', KY(DZIS)); $('krz-dzis').setAttribute('y2', KY(DZIS)); }
 const OBJ = {tonie: 'pomarańczowe kropki: tonie z nazwą · szare: bez nazwy',
   '1/2': 'przekrój w poprzek rynny', '1/3': 'przekrój w poprzek rynny', '1/4': 'przekrój w poprzek rynny · po stopieniu lądolodu',
-  '2/1': 'jezioro ok. 15,6 tys. lat temu – szersze niż dziś', '2/3': 'beż: dno, z którego zeszła woda · białe: martwy lód', '2/4': 'południowa część jeziora · białe pola: martwy lód',
+  '2/1': 'jezioro ok. 15,5 tys. lat temu – szersze niż dziś', '2/3': 'beż: dno, z którego zeszła woda · białe: martwy lód', '2/4': 'południowa część jeziora · białe pola: martwy lód',
   '2/6': 'cienka ciemna linia: dzisiejszy brzeg', '4/3': 'pomarańczowe kropki: tonie z nazwą · szare: bez nazwy',
   '5/3': 'beż: odsłonięte dno · niebieskie: woda, która została', '5/4': 'numery: wyspy · beż: odsłonięte dno', '5/6': 'całe dno jeziora bez wody · ciemniej = głębiej'};
 let objTekst = ''; let podA = 0, podT = 0;
@@ -827,7 +827,7 @@ function rysuj() { const R = ROZDZ[rozdz], K = R.kroki[krok], u = spokojnie || K
   // objaśnienie barw i znaków tam, gdzie sama mapa nie mówi, na co się patrzy (przegląd 29 plansz, 04.12)
   { const t = K.sam ? (plaski() && s.tryb < 0.3 ? OBJ.tonie : '') : OBJ[(rozdz + 1) + '/' + (krok + 1)]; objTekst = t || ''; if (t) pigulka(ctx, P.x + P.w / 2, P.y + 15, t, {kot: 's', w: 400, r: 13.5, a: K.sam ? 1 : ss((u - 0.45) / 0.15), ogr: P}); }
   osRysuj();
-  if (!dn.hidden) { const poz = DZIS + s.L; if (zMapy) { $('krz-kropka').setAttribute('cx', (140 * (1 - s.lat / 15600)).toFixed(1)); $('krz-kropka').setAttribute('cy', KY(ogr(poz, 107, 117.3)).toFixed(1)); }
+  if (!dn.hidden) { const poz = DZIS + s.L; if (zMapy) { $('krz-kropka').setAttribute('cx', (140 * (1 - s.lat / 15500)).toFixed(1)); $('krz-kropka').setAttribute('cy', KY(ogr(poz, 107, 117.3)).toFixed(1)); }
     const ha = haDla(poz), ep = s.odcz < 1.5, a = ep ? fmt(poz, 1) + ' m n.p.m.' : 'woda niżej o ' + fmt(Math.max(0, -s.L), 1) + ' m', b = ep ? (Math.abs(s.L) < 0.05 ? 'jak dziś' : (s.L > 0 ? '+' : '−') + fmt(Math.abs(s.L), 1) + ' m wobec dziś') + (ha != null ? ' · ' + (Math.abs(s.L) < 0.05 ? D.meta.pow_ha : Math.round(ha)) + ' ha' : '') : 'lustro dziś: ' + fmt(DZIS, 1) + ' m n.p.m.', kl = a + b;
     if (kl !== odczytKl) { odczytKl = kl; $('od-1').textContent = a; $('od-2').textContent = b; } }
   if (bylo !== dn.hidden) brudne = true; }

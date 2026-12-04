@@ -249,7 +249,7 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
     const bLodMax = LOD.reduce((a, b) => (Math.hypot(b.e - 409350, b.n - 713700) < Math.hypot(a.e - 409350, a.n - 713700) ? b : a), LOD[0] || {e: 0, n: 0, gl: 0});      // podpis przy bryle w kadrze sceny 108 m (Jasień Południowy)
     const etLod = dodaj('martwy lód · wizualizacja poglądowa', new THREE.Vector3(), '', 3); etLod.ukryj = true;
     const m4L = new THREE.Matrix4(), qL = new THREE.Quaternion(), oYL = new THREE.Vector3(0, 1, 0), sL = new THREE.Vector3(), vL = new THREE.Vector3();
-    function lod(f, poz) {      // f: 1 = pełne bryły (ok. 11,6 tys. lat temu i wcześniej), 0 = wytopione (ok. 8,3 tys. lat temu) – lata kalendarzowe
+    function lod(f, poz) {      // f: 1 = pełne bryły (ok. 11,5 tys. lat temu i wcześniej), 0 = wytopione (ok. 8,3 tys. lat temu) – lata kalendarzowe
       mLod.visible = f > 0.01 && LOD.length > 0; etLod.ukryj = true; if (!mLod.visible) return;
       LOD.forEach((b, i) => { const dno = -b.gl, wys = (LOD_WIERZCH - dno) * f, r = b.s * (0.45 + 0.55 * f);
         vL.copy(naModel(b.e, b.n, dno)); qL.setFromAxisAngle(oYL, b.obr); sL.set(r, Math.max(1e-4, wys * PRZEW / 1000), r * 0.8); m4L.compose(vL, qL, sL); mLod.setMatrixAt(i, m4L); });
@@ -323,7 +323,7 @@ window.JASIEN_ZBUDUJ3D = async function (K) {
         sL.set(0.045, Math.max(1e-4, (q.w.wys + 7) * PRZEW / 1000 * pr.waly), 0.13); vL.set(v.x, -6 * PRZEW / 1000, v.z); m4L.compose(vL, qL, sL); mWal.setMatrixAt(i, m4L); });      // wał rośnie do wysokości wyspy
       mSzcz.instanceMatrix.needsUpdate = mWal.instanceMatrix.needsUpdate = mPek.instanceMatrix.needsUpdate = mPekO.instanceMatrix.needsUpdate = true;
       const [a, b] = etPro, pd = (o, t, v) => { if (o.e.textContent !== t) o.e.textContent = t; o.v.copy(v); o.ukryj = false; };
-      if (!pr.rys) pd(a, pr.woda ? 'pierwsze jezioro · ok. 15,6 tys. lat temu · 116 m' : 'bryły martwego lodu w rynnie', naModel(409300, 714400, 8));      // kroki 1–4 prologu rysuje przekrój 2D (index.html: RYS) – model czeka pod nim bez podpisów
+      if (!pr.rys) pd(a, pr.woda ? 'pierwsze jezioro · ok. 15,5 tys. lat temu · 116 m' : 'bryły martwego lodu w rynnie', naModel(409300, 714400, 8));      // kroki 1–4 prologu rysuje przekrój 2D (index.html: RYS) – model czeka pod nim bez podpisów
     }
     function epoka(st) {      // st = null: maszyna czasu wyłączona; inaczej {lod: 0–1, odp: 0–1, poz: obniżenie [m], dawne: scena sprzed dziś}
       const P0 = K.prolog(), pr = st && P0 && P0.st; prologScena(pr || null);

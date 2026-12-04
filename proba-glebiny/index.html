@@ -445,8 +445,13 @@ function rysLod(c, R, s) {
   c.fillStyle = '#d9c7a0'; sciezka(dno0, Px); c.lineTo(X(xr), dol); c.lineTo(X(xl), dol); c.fill(); c.strokeStyle = '#8f7b55'; c.lineWidth = 1.2; sciezka(dno0, Px); c.stroke();
   if (yW != null) { c.fillStyle = '#4f9bd3'; c.beginPath(); let st = false; Pr.forEach(x => { if (dno(x) < yW) { const a = X(x); st ? c.lineTo(a, Y(yW)) : c.moveTo(a, Y(yW)); st = true; } }); for (let i = Pr.length - 1; i >= 0; i--) if (dno(Pr[i]) < yW) c.lineTo(X(Pr[i]), Y(dno(Pr[i]))); c.fill(); }
   // martwy lód w rynnie (po stopieniu lądolodu) i przykrycie piaskiem
-  if (s.lodG <= 3 && s.lodG > dnoMin + 0.5) { c.fillStyle = gl; c.beginPath(); let st = false; Pr.forEach(x => { if (dno(x) < s.lodG) { st ? c.lineTo(X(x), Y(s.lodG + 1.2 * Math.sin(x / 9))) : c.moveTo(X(x), Y(s.lodG)); st = true; } }); for (let i = Pr.length - 1; i >= 0; i--) if (dno(Pr[i]) < s.lodG) c.lineTo(X(Pr[i]), Y(dno(Pr[i]))); c.fill(); c.strokeStyle = '#9dbdd3'; c.stroke();
-    if (s.pias > 0.02) { c.fillStyle = '#c9a15a'; c.beginPath(); let st2 = false; Pr.forEach(x => { if (dno(x) < s.lodG) { st2 ? c.lineTo(X(x), Y(s.lodG + 1.2 * Math.sin(x / 9) + 4.5 * s.pias)) : c.moveTo(X(x), Y(s.lodG)); st2 = true; } }); for (let i = Pr.length - 1; i >= 0; i--) if (dno(Pr[i]) < s.lodG) c.lineTo(X(Pr[i]), Y(s.lodG + 1.2 * Math.sin(Pr[i] / 9))); c.fill(); } }
+  if (s.lodG <= 3 && s.lodG > dnoMin + 0.5) { c.fillStyle = gl; c.beginPath(); let st = false; Pr.forEach(x => { if (dno(x) < s.lodG) { st ? c.lineTo(X(x), Y(Math.max(dno(x), s.lodG + 1.2 * Math.sin(x / 9) * Math.min(1, (s.lodG - dno(x)) / 6)))) : c.moveTo(X(x), Y(dno(x))); st = true; } }); for (let i = Pr.length - 1; i >= 0; i--) if (dno(Pr[i]) < s.lodG) c.lineTo(X(Pr[i]), Y(dno(Pr[i]))); c.closePath(); c.fill(); c.strokeStyle = '#9dbdd3'; c.stroke();
+    // piasek na martwym lodzie: warstwa, która przy brzegach rynny cienieje do zera i kładzie się na gruncie (Andrzej 04.12.2026: "piasek nie wygląda dobrze")
+    if (s.pias > 0.02) { const Qp = Pr.filter(x => dno(x) < s.lodG); if (Qp.length > 2) { const xa = Qp[0], xb = Qp[Qp.length - 1], sm = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
+        const kl = x => sm((x - xa) / 16) * sm((xb - x) / 16), sp = x => Math.max(dno(x), s.lodG + 1.2 * Math.sin(x / 9) * Math.min(1, (s.lodG - dno(x)) / 6)), gr = x => sp(x) + 5.2 * s.pias * kl(x);
+        c.fillStyle = '#cfa95f'; c.beginPath(); Qp.forEach((x, i) => { i ? c.lineTo(X(x), Y(gr(x))) : c.moveTo(X(x), Y(gr(x))); }); for (let i = Qp.length - 1; i >= 0; i--) c.lineTo(X(Qp[i]), Y(sp(Qp[i]))); c.closePath(); c.fill();
+        c.save(); c.clip(); c.fillStyle = 'rgba(122,88,32,.55)'; const krk = Math.max(5, 7 * Math.min(1.6, k / 3)); for (let px = X(xa), n = 0; px < X(xb); px += krk, n++) for (let m = 0; m < 4; m++) { const x = xa + (px - X(xa)) / k, yy = Y(gr(x)) + 3 + m * krk * 0.8 + (n % 2) * krk * 0.4; c.beginPath(); c.arc(px + (m % 2) * krk * 0.5, yy, 0.9, 0, 7); c.fill(); } c.restore();
+        c.strokeStyle = '#8f6b2c'; c.lineWidth = 1.2; c.beginPath(); Qp.forEach((x, i) => { i ? c.lineTo(X(x), Y(gr(x))) : c.moveTo(X(x), Y(gr(x))); }); c.stroke(); } } }
   // wał w szczelinie – przyszła wyspa
   if (s.wal > 0.02) { const Q = Px.filter(x => Math.abs(x) < 46); c.fillStyle = '#c9a15a'; sciezka(dno, Q); for (let i = Q.length - 1; i >= 0; i--) c.lineTo(X(Q[i]), Y(dno0(Q[i]) - 1)); c.fill(); c.strokeStyle = '#8f6b2c'; c.lineWidth = 1; sciezka(dno, Q); c.stroke(); }
   // wzorce wysokości (krok 1): sosna 30 m i Pałac Kultury i Nauki 237 m – decyzja Andrzeja 03.12.2026 „pałac kultury zostaw”
@@ -459,7 +464,7 @@ function rysLod(c, R, s) {
   if (s.e1 > 0.02) pigulka(c, X(40), Y(60), 'lądolód', {a: s.e1 * (1 - s.e3), kot: 'l', ogr: R});
   if (s.e2 > 0.02) pigulka(c, X(0), Y(dnoMin * 0.5) , 'woda pod ciśnieniem', {a: s.e2, kot: 's', ogr: R, kol: '#fff', tlo: 'rgba(31,95,153,.92)', obw: 'rgba(255,255,255,.6)'});
   if (s.e3 > 0.02) { pigulka(c, X(10), Y(48), 'szczelina w lodzie', {a: s.e3, kot: 'l', ogr: R}); pigulka(c, X(0), Y(dno(0) + 9), 'wał piasku i żwiru', {a: s.e3, kot: 's', ogr: R}); }
-  if (s.e4 > 0.02) { pigulka(c, X(-38), Y(-16), 'martwy lód', {a: s.e4, kot: 's', ogr: R}); pigulka(c, X(34), Y(13), 'piasek', {a: s.e4 * s.pias, kot: 'l', ogr: R, w: 400}); pigulka(c, X(0), Y(-24), 'wał – dziś wyspa', {a: s.e4, kot: 's', ogr: R, w: 400}); }
+  if (s.e4 > 0.02) { pigulka(c, X(-38), Y(-16), 'martwy lód', {a: s.e4, kot: 's', ogr: R}); pigulka(c, X(26), Y(s.lodG + 5.2 * s.pias + 7), 'piasek przykrywa lód', {a: s.e4 * s.pias, kot: 's', ogr: R, w: 400}); pigulka(c, X(0), Y(-24), 'wał – dziś wyspa', {a: s.e4, kot: 's', ogr: R, w: 400}); }
 }
 
 // ---------- PRZEKROJE Z DANYCH (przekroje.json) ----------

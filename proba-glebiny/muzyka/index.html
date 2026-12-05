@@ -35,15 +35,16 @@ small{display:block;color:var(--tekst2);margin-top:18px}
   <input type="range" id="glos" min="0" max="100" value="80">
   <label><input type="checkbox" id="jezioro"> dodaj w tle ptaki i wodę (tak będzie w finale opowieści)</label>
   <p id="stan" role="status"></p>
-  <small>Na iPhonie dźwięk ze strony nie gra przy włączonym przełączniku wyciszenia z boku telefonu. Po wyborze napisz w rozmowie, która wersja: A, A2 (A po poprawkach), B albo C – i co poprawić.</small>
+  <small>Na iPhonie dźwięk ze strony nie gra przy włączonym przełączniku wyciszenia z boku telefonu. Po wyborze napisz w rozmowie, która wersja: A, A2, A3 (odmiany A), B albo C – i co poprawić.</small>
 </main>
 <script src="wariant-a.js"></script>
 <script src="wariant-a2.js"></script>
+<script src="wariant-a3.js"></script>
 <script src="wariant-b.js"></script>
 <script src="wariant-c.js"></script>
 <script>
 (function () {
-  var M = window.JASIEN_MUZYKA || {}, KOL = ['a', 'a2', 'b', 'c'], AC = window.AudioContext || window.webkitAudioContext;
+  var M = window.JASIEN_MUZYKA || {}, KOL = ['a', 'a2', 'a3', 'b', 'c'], AC = window.AudioContext || window.webkitAudioContext;
   var ctx = null, glowny = null, gra = null, ktory = null, ptaki = null, gPt = null;
   var lista = document.getElementById('lista'), stan = document.getElementById('stan'), glos = document.getElementById('glos'), jez = document.getElementById('jezioro');
   function glosnosc() { return Math.pow(glos.value / 100, 1.6); }

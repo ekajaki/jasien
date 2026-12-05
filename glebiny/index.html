@@ -1126,7 +1126,7 @@ function samouczek() {
 // Rozdziały 1–4: muzyka; rozdział 5: muzyka ciszej + jezioro; rozdział 6: samo jezioro (ptaki z intro + szum wody z szumu filtrowanego).
 const DZW = (() => {
   const AC = window.AudioContext || window.webkitAudioContext; let ctx = null, wl = false, gM = null, gA = null, gG = null, ptakiOk = false, gra = null, skrypt = null;
-  // Muzyka: wersja A (pozytywka i smyczki) wybrana przez Andrzeja 05.12.2026 z trzech; plik muzyka/wariant-a.js wczytuje się dopiero po pierwszym dotknięciu nutki.
+  // Muzyka: wersja A (pozytywka i smyczki) wybrana przez Andrzeja 05.12.2026 z trzech; plik muzyka/wariant-a3.js wczytuje się dopiero po pierwszym dotknięciu nutki.
   function buduj() { ctx = new AC(); gG = ctx.createGain(); gG.gain.value = 0; gG.connect(ctx.destination);
     gM = ctx.createGain(); gM.gain.value = 0; gA = ctx.createGain(); gA.gain.value = 0;
     gM.connect(gG);      // utwór ma własny pogłos i filtry
@@ -1141,8 +1141,8 @@ const DZW = (() => {
     // ptaki z intro (plik); gdy się nie wczyta, zostaje sam szum wody
     fetch(BAZA + 'intro/ptaki.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(a => new Promise((ok, zle) => ctx.decodeAudioData(a, ok, zle))).then(b => { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; s.loop = true; g.gain.value = 0.8; s.connect(g); g.connect(gA); s.start(); ptakiOk = true; }).catch(() => {});
   }
-  function muzStart() { if (gra || !wl) return; const M = window.JASIEN_MUZYKA && window.JASIEN_MUZYKA.a; if (M) { try { gra = M.graj(ctx, gM); } catch (e) { gra = null; } return; }
-    if (skrypt) return; skrypt = document.createElement('script'); skrypt.src = 'muzyka/wariant-a.js'; skrypt.onload = muzStart; skrypt.onerror = () => {}; document.head.appendChild(skrypt); }
+  function muzStart() { if (gra || !wl) return; const M = window.JASIEN_MUZYKA && window.JASIEN_MUZYKA.a3; if (M) { try { gra = M.graj(ctx, gM); } catch (e) { gra = null; } return; }
+    if (skrypt) return; skrypt = document.createElement('script'); skrypt.src = 'muzyka/wariant-a3.js'; skrypt.onload = muzStart; skrypt.onerror = () => {}; document.head.appendChild(skrypt); }
   function muzStop() { if (gra) { try { gra.stop(0.6); } catch (e) {} gra = null; } }
   function miks(czas) { if (!ctx) return; const r = rozdz, m = !wl ? 0 : r <= 3 ? 1 : r === 4 ? 0.55 : 0, a = !wl ? 0 : r <= 3 ? 0 : r === 4 ? 0.5 : 1, t = ctx.currentTime, c = czas == null ? 2.5 : czas;
     for (const [g, v] of [[gM, m], [gA, a * 0.55]]) { g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(v, t + c); } }

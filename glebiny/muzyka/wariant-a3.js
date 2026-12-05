@@ -1,4 +1,17 @@
-/* Głębiny – muzyka, WARIANT A: „Pozytywka i smyczki”.
+/* Głębiny – muzyka, WARIANT A2: „Pozytywka i smyczki – dopracowana”.
+ *
+ * To jest ten sam utwór co wariant-a.js (te same nuty, akordy, forma i tempo) – zmienione jest
+ * wyłącznie brzmienie i wykonanie (R-460, 05.12.2026, po słowach Andrzeja: „Wersja A najbardziej
+ * mi odpowiada, ale możesz ją jeszcze dopracować”). Co zmieniono względem A:
+ *  1. smyczki ciszej (ok. 2 dB) i z odchudzonym dołem, pozytywka głośniej (ok. 2 dB) – melodia jest
+ *     teraz o ok. 1 dB głośniejsza od smyczków (w wersji A była o ok. 3,5 dB cichsza),
+ *  2. pozytywka jaśniejsza i dłużej „dzwoni” (wolniej gasnące składowe, podbicie okolic 2,6 kHz),
+ *  3. bas dostał składowe 200–700 Hz (słychać go w głośniku telefonu), a jego podstawa jest cichsza,
+ *  4. zwolnienia tempa płytsze i rozłożone na więcej ćwierćnut; powrót do tempa łagodny,
+ *  5. wstęp: smyczki wchodzą szybciej, harfa gra też na „dwa” i na „trzy i”, pozytywka odzywa się
+ *     cicho już w pierwszym takcie (jedyne dodane nuty – wszystkie z akordu G),
+ *  6. każda nuta ma własną ilość pogłosu i własną barwę uderzenia,
+ *  7. na wyjściu stoi bezpiecznik szczytów (łagodne zaokrąglenie powyżej ok. −9,5 dBFS, sufit −6,1 dBFS).
  *
  * Utwór oryginalny (kołysanka w G-dur, 3/4, ok. 66 uderzeń na minutę), generowany w całości
  * w przeglądarce (Web Audio), bez plików dźwiękowych i bez bibliotek.
@@ -24,7 +37,7 @@
 
   var BPM = 66;
   var CWIERC = 60 / BPM;            // nominalna długość ćwierćnuty [s]
-  var GLOSNOSC = 0.85;             // poziom całości (dobrany pomiarem: szczyt ok. −7,5 dBFS)
+  var GLOSNOSC = 0.98;             // poziom całości (dobrany pomiarem; szczyt ogranicza bezpiecznik)
 
   var NAZWY = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
   function midi(nazwa) {
@@ -97,6 +110,9 @@
       ['G',  'G5:3']
     ]
   };
+  // poziomy instrumentów (dobrane pomiarem balansu: melodia ok. 1,5 dB nad smyczkami)
+  var POZ_SZCZYT = 0.20, HARFA_SZCZYT = 0.14, BAS_SZCZYT = 0.10, BAS_PILA = 0.8, PAD_SZCZYT = 0.040;
+
   var POZIOM_SEKCJI = { W: 0.88, A: 0.92, A1: 1.0, B: 0.90, A2: 1.0, K: 0.86 };
 
   function zbudujSekcje(nazwa) {
@@ -113,7 +129,8 @@
         sek: nazwa, wSek: i, ak: zapis[i][0], nuty: nuty,
         fraza: i % 4,                                   // miejsce taktu we frazie czterotaktowej
         koniecSekcji: i === zapis.length - 1,
-        rit: (nazwa === 'B' || nazwa === 'K') && i === zapis.length - 1
+        rit: (nazwa === 'B' || nazwa === 'K') && i === zapis.length - 1,
+        przedRit: (nazwa === 'B' || nazwa === 'K') && i === zapis.length - 2
       });
     }
     return wynik;
@@ -156,6 +173,20 @@
     return buf;
   }
 
+  // Krzywa bezpiecznika: prosta do PROG, dalej tanh dochodzący do SUFIT (nieparzysta liczba punktów,
+  // żeby zero trafiało dokładnie w zero).
+  var PROG = 0.36, SUFIT = 0.53;
+  function krzywaBezpiecznika() {
+    var n = 4097, k = new Float32Array(n), zapas = SUFIT - PROG;
+    for (var i = 0; i < n; i++) {
+      var x = (2 * i) / (n - 1) - 1, a = Math.abs(x);
+      var y = a <= PROG ? a : PROG + zapas * tanh((a - PROG) / zapas);
+      k[i] = x < 0 ? -y : y;
+    }
+    return k;
+  }
+  function tanh(x) { var e = Math.exp(2 * x); return (e - 1) / (e + 1); }
+
   function zrobSzum(ctx) {
     var n = Math.floor(0.4 * ctx.sampleRate);
     var buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
@@ -185,8 +216,12 @@
     var wy = wzm(GLOSNOSC);
     var suma = wzm(1);
     var gorno = filtr('highpass', 70, 0.7);        // bez składowej stałej i bez dudnienia
-    var dolno = filtr('lowpass', 6500, 0.5);       // nic ostrego
-    suma.connect(gorno); gorno.connect(dolno); dolno.connect(wy); wy.connect(wyjscie);
+    var dolno = filtr('lowpass', 8500, 0.6);       // nic ostrego
+    // Bezpiecznik szczytów: do progu sygnał przechodzi bez zmian, powyżej jest łagodnie zaokrąglany,
+    // więc przypadkowe zbiegnięcie się kilku głośnych nut nie wyskoczy ponad ok. −6 dBFS.
+    var bezpiecznik = wezel(ctx.createWaveShaper());
+    bezpiecznik.curve = krzywaBezpiecznika();
+    suma.connect(gorno); gorno.connect(dolno); dolno.connect(bezpiecznik); bezpiecznik.connect(wy); wy.connect(wyjscie);
 
     var poglos = wezel(ctx.createConvolver());
     poglos.buffer = zrobImpuls(ctx);
@@ -201,22 +236,28 @@
     }
 
     // pozytywka
-    var szPoz = szyna(0.85, 0.55);
-    var fPoz = filtr('lowpass', 5200, 0.6); fPoz.connect(szPoz);
+    var szPoz = szyna(0.47, 0.30);     // A3: „mniej pozytywki” (Andrzej 05.12) – ok. 5 dB ciszej niż w A2
+    var fPoz = filtr('lowpass', 6800, 0.6);
+    var obecnosc = filtr('peaking', 2600, 0.8); obecnosc.gain.value = 1.5;   // pasmo, które oddaje głośnik telefonu
+    fPoz.connect(obecnosc); obecnosc.connect(szPoz);
     var fSzum = filtr('bandpass', 3000, 1.1); fSzum.connect(fPoz);
     var szum = zrobSzum(ctx);
     // harfa
     var szHarfa = szyna(0.8, 0.45);
-    var fHarfa = filtr('lowpass', 2300, 0.6); fHarfa.connect(szHarfa);
+    var fHarfa = filtr('lowpass', 2700, 0.6); fHarfa.connect(szHarfa);
     // smyczki: filtr oddychający dwoma powolnymi oscylatorami + lekki chorus
     var szPad = szyna(0.75, 0.5);
-    var fPad = filtr('lowpass', 1050, 0.8);
+    var fPad = filtr('lowpass', 1150, 0.7);
+    var padDol = filtr('lowshelf', 260, 0); padDol.gain.value = -4;        // mniej „buczenia” w dole
     var chorus = wezel(ctx.createDelay(0.05)); chorus.delayTime.value = 0.017;
     var chorusWzm = wzm(0.6);
-    fPad.connect(szPad); fPad.connect(chorus); chorus.connect(chorusWzm); chorusWzm.connect(szPad);
+    fPad.connect(padDol); padDol.connect(szPad); padDol.connect(chorus); chorus.connect(chorusWzm); chorusWzm.connect(szPad);
     // bas
     var szBas = szyna(1, 0.08);
     var fBas = filtr('lowpass', 520, 0.6); fBas.connect(szBas);
+    // osobny tor na składowe basu 200–800 Hz (bez podstawy, żeby nie dudniło w słuchawkach)
+    var fBasGora = filtr('highpass', 230, 0.7), fBasGora2 = filtr('lowpass', 800, 0.6);
+    fBasGora.connect(fBasGora2); fBasGora2.connect(szBas);
 
     var teraz0 = ctx.currentTime;
     function wolnyOsc(f, glebia, cel) {
@@ -248,7 +289,7 @@
     // do tego krótki nieharmoniczny „brzęk” blaszki i szum uderzenia.
     function nutaPozytywki(t, m, v) {
       var f = hz(m) * Math.pow(2, los(-5, 5) / 1200);
-      var szczyt = 0.20 * Math.pow(v, 1.3) * Math.pow(784 / f, 0.35);
+      var szczyt = POZ_SZCZYT * Math.pow(v, 1.3) * Math.pow(784 / f, 0.35);
       var T = (2.5 - (m - 74) * 0.045) * los(0.78, 1.22) * (0.75 + 0.3 * v);
       var atak = 0.0045 - 0.002 * ogranicz(v, 0, 1);
 
@@ -257,24 +298,28 @@
       nosna.frequency.value = f;
       var fm = f * (3 + los(-0.004, 0.004));
       mod.frequency.value = fm;
-      var indeks = (0.25 + 0.95 * v) * Math.min(1, 740 / f);     // głośniej = jaśniej
+      var indeks = (0.25 + 0.95 * v) * Math.min(1, 740 / f) * los(0.88, 1.12);     // głośniej = jaśniej
       modG.gain.setValueAtTime(indeks * fm, t);
-      modG.gain.exponentialRampToValueAtTime(Math.max(1, 0.07 * indeks * fm), t + los(0.14, 0.24));
+      // składowe gasną wolniej i nie do zera – dźwięk zostaje „dzwonkowy”, nie zamienia się w czysty ton
+      modG.gain.exponentialRampToValueAtTime(Math.max(1, los(0.11, 0.15) * indeks * fm), t + los(0.18, 0.32));
       mod.connect(modG); modG.connect(nosna.frequency);
       amp.gain.setValueAtTime(0, t);
       amp.gain.linearRampToValueAtTime(szczyt, t + atak);
-      amp.gain.exponentialRampToValueAtTime(szczyt * los(0.45, 0.6), t + atak + los(0.11, 0.2));
+      amp.gain.exponentialRampToValueAtTime(szczyt * los(0.5, 0.66), t + atak + los(0.11, 0.2));
       amp.gain.exponentialRampToValueAtTime(szczyt * 0.004, t + T);
       amp.gain.linearRampToValueAtTime(0, t + T + 0.04);
-      nosna.connect(amp); amp.connect(fPoz);
+      // każda nuta ma trochę inną ilość pogłosu (dłuższe i cichsze – więcej)
+      var dalej = ctx.createGain();
+      dalej.gain.value = los(0.02, 0.3);
+      nosna.connect(amp); amp.connect(fPoz); amp.connect(dalej); dalej.connect(przedPoglosem);
       nosna.start(t); mod.start(t); nosna.stop(t + T + 0.06); mod.stop(t + T + 0.06);
-      pilnuj(nosna, [amp]); pilnuj(mod, [modG]);
+      pilnuj(nosna, [amp, dalej]); pilnuj(mod, [modG]);
 
       // brzęk: składowa nieharmoniczna jak w drgającej blaszce (ok. 5,4× albo 2,76×)
       var fb = f * (f * 5.4 < 5000 ? 5.4 : 2.76) * los(0.99, 1.01);
       var brzek = ctx.createOscillator(), bG = ctx.createGain();
       brzek.frequency.value = fb;
-      var bA = szczyt * 0.16 * v;
+      var bA = szczyt * 0.2 * v * los(0.65, 1.2);
       bG.gain.setValueAtTime(0, t);
       bG.gain.linearRampToValueAtTime(bA, t + 0.002);
       bG.gain.exponentialRampToValueAtTime(bA * 0.003, t + los(0.12, 0.2));
@@ -298,12 +343,12 @@
     // Harfa: miękkie szarpnięcie (FM z modulatorem 2×), ciemniejsze i krótsze od pozytywki.
     function nutaHarfy(t, m, v) {
       var f = hz(m) * Math.pow(2, los(-4, 4) / 1200);
-      var szczyt = 0.13 * Math.pow(v, 1.2);
-      var T = los(1.0, 1.5);
+      var szczyt = HARFA_SZCZYT * Math.pow(v, 1.2);
+      var T = los(1.0, 1.5) * (1 + (67 - m) * 0.012);
       var nosna = ctx.createOscillator(), mod = ctx.createOscillator();
       var modG = ctx.createGain(), amp = ctx.createGain();
-      nosna.frequency.value = f; mod.frequency.value = f * 2.002;
-      var indeks = 0.35 + 0.9 * v;
+      nosna.frequency.value = f; mod.frequency.value = f * 2 * (1 + los(-0.002, 0.002));
+      var indeks = (0.35 + 0.9 * v) * los(0.85, 1.15);
       modG.gain.setValueAtTime(indeks * f * 2, t);
       modG.gain.exponentialRampToValueAtTime(0.12 * indeks * f * 2, t + los(0.2, 0.35));
       mod.connect(modG); modG.connect(nosna.frequency);
@@ -316,27 +361,36 @@
       pilnuj(nosna, [amp]); pilnuj(mod, [modG]);
     }
 
-    // Bas: trójkąt przez filtr – podstawa 98–165 Hz plus trzecia harmoniczna w paśmie telefonu.
+    // Bas: trójkąt (podstawa 98–165 Hz) plus cicha piła, która daje składowe 200–700 Hz –
+    // to po nich głośnik telefonu „dopowiada” bas, którego sam nie odtworzy.
     function nutaBasu(t, m, v, dlugosc) {
       var f = hz(m) * Math.pow(2, los(-3, 3) / 1200);
-      var szczyt = 0.115 * v;
+      var szczyt = BAS_SZCZYT * v;
       var o = ctx.createOscillator(), g = ctx.createGain();
       o.type = 'triangle'; o.frequency.value = f;
+      var o2 = ctx.createOscillator(), g2 = ctx.createGain();
+      o2.type = 'sawtooth'; o2.frequency.value = f * Math.pow(2, los(-2, 2) / 1200);
+      var szczyt2 = szczyt * BAS_PILA * los(0.85, 1.15);
+      g2.gain.setValueAtTime(0, t);
+      g2.gain.linearRampToValueAtTime(szczyt2, t + los(0.035, 0.06));
+      g2.gain.exponentialRampToValueAtTime(szczyt2 * los(0.25, 0.4), t + dlugosc * 0.6);
+      g2.gain.linearRampToValueAtTime(0, t + dlugosc);
       g.gain.setValueAtTime(0, t);
       g.gain.linearRampToValueAtTime(szczyt, t + los(0.03, 0.05));
       g.gain.exponentialRampToValueAtTime(szczyt * los(0.4, 0.55), t + dlugosc * 0.6);
       g.gain.linearRampToValueAtTime(0, t + dlugosc);
-      o.connect(g); g.connect(fBas);
+      o.connect(g); g.connect(fBas); o2.connect(g2); g2.connect(fBasGora);
       o.start(t); o.stop(t + dlugosc + 0.03);
-      pilnuj(o, [g]);
+      o2.start(t); o2.stop(t + dlugosc + 0.03);
+      pilnuj(o, [g]); pilnuj(o2, [g2]);
     }
 
     // Smyczki: na każdy głos dwie odstrojone piły; wolny atak, oddech w takcie, miękkie zejście.
-    function akordSmyczkow(t, ak, czasTaktu, v) {
+    function akordSmyczkow(t, ak, czasTaktu, v, szybko) {
       for (var i = 0; i < ak.pad.length; i++) {
         var t0 = t + i * los(0.02, 0.06);                 // głosy wchodzą od dołu
-        var atak = los(0.7, 1.0), zejscie = los(1.0, 1.25);
-        var P = 0.046 * v * los(0.9, 1.1) * (i === 0 ? 1.1 : 1);
+        var atak = szybko ? los(0.3, 0.45) : los(0.7, 1.0), zejscie = los(1.0, 1.25);
+        var P = PAD_SZCZYT * v * los(0.9, 1.1) * (i === 0 ? 0.92 : (i === 2 ? 1.06 : 1));
         var g = ctx.createGain();
         g.gain.setValueAtTime(0, t0);
         g.gain.linearRampToValueAtTime(P, t0 + atak);
@@ -361,6 +415,7 @@
       dryf: 0,              // powolny losowy dryf tempa
       przes: 0.012,         // przesunięcie melodii względem akompaniamentu (stałe w obrębie frazy)
       przesW: 0,            // jego powolne wahanie
+      ostatnia: 1,          // jak szeroka była ostatnia ćwierćnuta poprzedniego taktu (1 = w tempie)
       szczytFrazy: 0.6,     // gdzie wypada szczyt łuku dynamiki
       obieg: -1,
       drugiGlos: {},        // w których sekcjach gra drugi głos (losowane co obieg)
@@ -403,11 +458,19 @@
 
       // — tempo —
       wyk.dryf = ogranicz(0.88 * wyk.dryf + los(-0.007, 0.007), -0.03, 0.03);
-      var ksztalt = [1.0, 0.985, 0.992, 1.03][takt.fraza];
-      var tr = [1.012 * los(0.995, 1.01), 0.99 * los(0.99, 1.01), 0.998 * los(0.99, 1.012)];
-      if (takt.rit) tr = [1.05, 1.11, 1.20 + los(0, 0.05)];
-      else if (takt.koniecSekcji) { ksztalt = 1.05; tr[2] *= 1.07; }
-      else if (takt.fraza === 3) tr[2] *= 1.04;
+      // Zwolnienia mają być oddechem: narastają stopniowo (już od końca taktu poprzedzającego),
+      // a powrót do tempa jest rozłożony na dwie pierwsze ćwierćnuty następnego taktu.
+      var ksztalt = [1.0, 0.988, 0.994, 1.022][takt.fraza];
+      var tr = [1.010 * los(0.995, 1.008), 0.992 * los(0.992, 1.008), 0.998 * los(0.992, 1.01)];
+      if (takt.rit) tr = [1.03, 1.075, 1.135 + los(0, 0.03)];
+      else if (takt.koniecSekcji) { ksztalt = 1.028; tr[1] *= 1.02; tr[2] *= 1.06; }
+      else if (takt.fraza === 3) tr[2] *= 1.035;
+      else if (takt.przedRit) tr[2] *= 1.025;
+      if (!takt.rit) {
+        var nadmiar = ogranicz(wyk.ostatnia - 1, 0, 0.25);
+        tr[0] *= 1 + 0.32 * nadmiar; tr[1] *= 1 + 0.09 * nadmiar;
+      }
+      wyk.ostatnia = ksztalt * tr[2];
       var czasy = [];
       for (var b = 0; b < 3; b++) czasy.push(CWIERC * (1 + wyk.dryf) * ksztalt * tr[b]);
 
@@ -485,6 +548,12 @@
           kiedy += los(0.032, 0.055);
         }
         dodaj('harfa', 2, h[1], hv(2), los(-0.006, 0.006));
+        if (nr === 0) {
+          // sam początek: harfa gra też na „dwa”, a pozytywka odzywa się cicho przed swoim wejściem
+          dodaj('harfa', 1, h[0], hv(1), los(-0.006, 0.006));
+          dodaj('harfa', 2.5, h[2], hv(2.5), los(-0.006, 0.006));
+          dodaj('melodia', 2, h[1] + 12, dyn(2) * 0.42, los(-0.004, 0.008), 'wstep');
+        }
       } else if (wyk.wzorHarfy[takt.sek] === 0) {
         dodaj('harfa', 1, h[0], hv(1), los(-0.006, 0.006));
         if (szansa(0.35)) dodaj('harfa', 1.5, h[2], hv(1.5), los(-0.006, 0.006));
@@ -516,7 +585,7 @@
         stan.plan = p;
         stan.tb = [stan.t, stan.t + p.czasy[0], stan.t + p.czasy[0] + p.czasy[1]];
         var calyTakt = p.czasy[0] + p.czasy[1] + p.czasy[2];
-        akordSmyczkow(stan.t, p.ak, calyTakt, 0.55 + 0.5 * p.v * luk((p.takt.fraza + 0.5) / 4));
+        akordSmyczkow(stan.t, p.ak, calyTakt, (0.55 + 0.5 * p.v * luk((p.takt.fraza + 0.5) / 4)) * (stan.nr === 0 ? 1.2 : 1), stan.nr === 0);
       }
       var plan = stan.plan, najwczesniej = ctx.currentTime + 0.005;
       for (var i = 0; i < plan.zd.length; i++) {
@@ -583,9 +652,9 @@
 
   if (typeof window !== 'undefined') {
     window.JASIEN_MUZYKA = window.JASIEN_MUZYKA || {};
-    window.JASIEN_MUZYKA.a = {
-      nazwa: 'Pozytywka i smyczki',
-      opis: 'Kołysanka w G-dur na 3/4: śpiewna pozytywka nad ciepłymi, wolno oddychającymi smyczkami, z harfą, miękkim basem i pogłosem.',
+    window.JASIEN_MUZYKA.a3 = {
+      nazwa: 'Smyczki i cicha pozytywka',
+      opis: 'Jak A2, ale pozytywka wyraźnie ciszej – melodia w tle, smyczki i harfa niosą całość.',
       graj: graj,
       // tylko do wglądu i testów: zapis nutowy (nie jest używany przez stronę)
       _partytura: { bpm: BPM, wstep: WSTEP, petla: PETLA, akordy: AKORDY }

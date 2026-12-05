@@ -368,9 +368,11 @@ function izobaty() { if (MAPA.izo) return MAPA.izo; const {Hl, ml, w, h} = MAPA,
 const KOL = {atr: '#14283f', akc: '#bb4a1c', woda: '#2f6fa8', t2: '#4a5d70'};
 const KROJ = (w, r) => w + ' ' + r + 'px "Alegreya Sans","Segoe UI",system-ui,sans-serif';
 // podpis w pigułce; kot: 'l' | 'p' | 's' (zaczepienie w poziomie), ogr: prostokąt, w którym ma się zmieścić
+let OMIN = null;      // prostokąt przycisku „cały rysunek” na płótnie (gdy widoczny) – podpisy go omijają, przesuwając się nad niego (05.12: przycisk zasłaniał „zachód →”)
 let KADR_ET = null;      // prostokąt, w którym muszą się zmieścić wszystkie podpisy (ustawia rysujScene)
 function pigulka(c, x, y, tekst, o) { o = o || {}; const a = o.a == null ? 1 : o.a; if (a < 0.03) return; c.save(); c.globalAlpha = a; c.font = KROJ(o.w || 700, o.r || 14); const sz = c.measureText(tekst).width + 14, wys = (o.r || 14) + 9;
   let x0 = o.kot === 'p' ? x - sz : o.kot === 's' ? x - sz / 2 : x; const G = o.ogr || KADR_ET; if (G) { x0 = ogr(x0, G.x + 2, Math.max(G.x + 2, G.x + G.w - sz - 2)); y = ogr(y, G.y + wys / 2 + 2, G.y + G.h - wys / 2 - 2); }
+  if (OMIN && x0 < OMIN.x + OMIN.w && x0 + sz > OMIN.x && y + wys / 2 > OMIN.y && y - wys / 2 < OMIN.y + OMIN.h) y = OMIN.y - wys / 2 - 4;
   c.fillStyle = o.tlo || 'rgba(255,255,255,.93)'; c.strokeStyle = o.obw || 'rgba(20,40,63,.25)'; c.lineWidth = 1; c.beginPath(); c.roundRect(x0, y - wys / 2, sz, wys, wys / 2); c.fill(); c.stroke();
   c.fillStyle = o.kol || KOL.atr; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText(tekst, x0 + 7, y + 0.5); c.restore(); return {x: x0, y: y - wys / 2, w: sz, h: wys}; }
 function strzalka(c, x0, y0, x1, y1, kol, a, gr) { if (a < 0.03) return; const k = Math.atan2(y1 - y0, x1 - x0), g = gr || 5, d = Math.hypot(x1 - x0, y1 - y0); c.save(); c.globalAlpha = a; c.translate(x0, y0); c.rotate(k);
@@ -736,6 +738,15 @@ const zapisz = () => { try { localStorage.setItem(KLUCZ, JSON.stringify(pam)); }
 podpWidziana = !!pam.podp;
 const czasNapis = ms => { const s = Math.round(ms / 1000); return s < 50 ? s + ' s' : 'ok. ' + (Math.round(s / 30) / 2).toString().replace('.', ',') + ' min'; };
 const dod = (rodzic, zn, kl, tx) => { const e = document.createElement(zn); if (kl) e.className = kl; if (tx != null) e.textContent = tx; rodzic.appendChild(e); return e; };
+// Jednorazowe podpowiedzi (05.12.2026): samouczek „?” startuje w rozdz. 1, gdzie nie ma ani rysunku do powiększenia, ani suwaka lat –
+// więc mówimy o nich w chwili, gdy pierwszy raz pojawiają się na ekranie; każda raz na urządzenie (pam.wsk)
+let podpT = 0;
+function podpowiedz(cel, krz) { if (podpT || document.getElementById('samo')) return; const P = pam.wsk || (pam.wsk = {}), dot = !mysz.matches;
+  const k = krz && !P.lat ? 'lat' : cel === 'przek' && !P.przek ? 'przek' : cel === 'mapa' && !P.mapa ? 'mapa' : ''; if (!k) return;
+  const t = k === 'lat' ? (dot ? 'Kropkę na wykresie przeciągnij palcem – wybierzesz rok' : 'Kropkę na wykresie przeciągnij myszą – wybierzesz rok')
+    : (k === 'przek' ? 'Rysunek' : 'Mapę') + (dot ? ' powiększysz: rozsuń dwa palce albo dotknij dwa razy' : ' powiększysz kółkiem myszy albo dwuklikiem');
+  podpT = setTimeout(() => { podpT = 0; if (document.getElementById('samo') || (k === 'lat' ? $('krzywa').hidden : celLupy !== k)) return; P[k] = 1; zapisz(); chip(t, 4200); }, 900); }
+setInterval(() => { if (!document.hidden) podpowiedz(celLupy, !$('krzywa').hidden); }, 1000);      // co sekundę, bo klatka rysuje się tylko po zmianie
 function chip(t, ms) { const c = $('chip'); c.textContent = t; c.classList.add('wl'); clearTimeout(chipT); chipT = setTimeout(() => c.classList.remove('wl'), ms || 1400); }
 
 // ---------- OŚ = POSTĘP + SPIS ----------
@@ -817,8 +828,8 @@ function zPaska() { if (cofam) { cofam = false; adres(); return; } const a = zAd
 addEventListener('popstate', zPaska); addEventListener('hashchange', () => { if (!cofam) zPaska(); });
 let osGest = 0;
 $('os').onclick = e => { if (performance.now() - osGest < 400) return;
-  // dotknięcie kreski rozdziału u góry przeskakuje do tego rozdziału (uwaga Andrzeja 05.12); reszta paska otwiera spis
-  const sg = $('os-seg').getBoundingClientRect(); if (e && e.clientY && e.clientY <= sg.bottom + 2 && e.clientX >= sg.left && e.clientX <= sg.right) { const i = Math.min(NR - 1, Math.floor((e.clientX - sg.left) / sg.width * NR)); if (i !== rozdz) { if (podn) opusc(); trescBok = null; idz(i, 0, i > rozdz ? 1 : -1); } return; } if (!bok() && podn === 'spis') opusc(); else podnies('spis'); };
+  // dotknięcie kreski rozdziału u góry przeskakuje do tego rozdziału (uwaga Andrzeja 05.12); reszta paska otwiera spis – szczelina między kreskami a tytułem (i środek paska) należy do tytułu
+  const sg = $('os-seg').getBoundingClientRect(); if (e && e.clientY && e.clientY <= sg.bottom - 2 && e.clientX >= sg.left && e.clientX <= sg.right) { const i = Math.min(NR - 1, Math.floor((e.clientX - sg.left) / sg.width * NR)); if (i !== rozdz) { if (podn) opusc(); trescBok = null; idz(i, 0, i > rozdz ? 1 : -1); } return; } if (!bok() && podn === 'spis') opusc(); else podnies('spis'); };
 $('wiecej').onclick = () => { if (podn) opusc(); else podnies('opis'); };
 $('st-tonie').onclick = () => { if (podn) opusc(); else podnies('tonie'); };
 
@@ -1019,8 +1030,9 @@ function powieksz(fx, fy, f, plynnie) {      // fx, fy – punkt na płótnie (p
 function przesun(dx, dy) {
   if (celLupy === 'przek') { const G = PRZEK && PRZEK.pole; if (!G) return; LUPA.cx -= dx / (G.w * LUPA.z); LUPA.cy -= dy / (G.h * LUPA.z); lupaOgr(); }
   else if (celLupy === 'mapa' && MAPA.k0) { const k = MAPA.k0 * MZ.z; if (MAPA.obOst) { MZ.y -= dx / k; MZ.x += dy / k; } else { MZ.x -= dx / k; MZ.y -= dy / k; } mzOgr(MZ); Object.assign(MZc, MZ); brudne = true; } }
-function lupaGuzik() { const b = $('lupa-zero'), w = powiekszony(); if (b.hidden === !w && !w) return; b.hidden = !w; if (!w) return;
-  const t = celLupy === 'mapa' ? '⟲ całe jezioro' : '⟲ cały rysunek'; if (b.textContent !== t) b.textContent = t; const d = ((bok() ? 0 : wysZaj) + 10) + 'px'; if (b.style.bottom !== d) b.style.bottom = d; }
+function lupaGuzik() { const b = $('lupa-zero'), w = powiekszony(); if (b.hidden === !w && !w) return; b.hidden = !w; if (!w) { OMIN = null; brudne = true; return; }
+  const t = celLupy === 'mapa' ? '⟲ całe jezioro' : '⟲ cały rysunek'; if (b.textContent !== t) b.textContent = t; const d = ((bok() ? 0 : wysZaj) + 10) + 'px'; if (b.style.bottom !== d) b.style.bottom = d;
+  const pb = plotno.getBoundingClientRect(), r = b.getBoundingClientRect(), o = {x: r.left - pb.left - 4, y: r.top - pb.top - 4, w: r.width + 8, h: r.height + 8}; if (!OMIN || Math.abs(OMIN.x - o.x) + Math.abs(OMIN.y - o.y) + Math.abs(OMIN.w - o.w) > 1) { OMIN = o; brudne = true; } }
 $('lupa-zero').onclick = () => { if (celLupy === 'mapa') { if (miejsce) pokazMiejsce(null); else Object.assign(MZc, MZ0); } else { LUPA.z = 1; LUPA.cx = LUPA.cy = 0.5; } brudne = true; };
 { const pal = new Map(); let rozst = 0, sr = null, moj = false, ruszyl = false, t0 = 0, p0 = null, ostTap = null, dwa = false;
   const xy = e => { const b = plotno.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }, para = () => { const p = [...pal.values()]; return {d: Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]), s: [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2]}; };
@@ -1086,17 +1098,18 @@ function samouczek() {
   if (tSam) { const nry = [['st-suwak', 1], ['st-spusc', 2], ['st-tonie', 3], ['st-widok', 4]];
     for (const [id, n] of nry) { const r = pr(id); if (r) h += '<div class="ob" style="left:' + (r.left - 4) + 'px;top:' + (r.top - 4) + 'px;width:' + (r.width + 8) + 'px;height:' + (r.height + 8) + 'px"></div><div class="nr" style="left:' + Math.round(r.left - 6) + 'px;top:' + Math.round(r.top - 16) + 'px">' + n + '</div>'; }
     h += '<div class="leg" style="top:' + Math.round((sc ? sc.top : 60) + 10) + 'px">'
-      + '<p><i class="g">☝</i><span>' + (dotyk ? '<b>przeciągnij</b> – obrót · <b>rozsuń palce</b> – bliżej · <b>dotknij dna</b> – głębokość' : '<b>przeciągnij</b> – obrót · <b>kółko</b> – bliżej · <b>kliknij dno</b> – głębokość') + '</span></p>'
+      + '<p><i class="g">☝</i><span>' + (dotyk ? '<b>przeciągnij</b> – obrót · <b>rozsuń palce</b> albo <b>dotknij 2×</b> – bliżej · <b>dotknij dna</b> – głębokość' : '<b>przeciągnij</b> – obrót · <b>kółko</b> albo <b>dwuklik</b> – bliżej · <b>kliknij dno</b> – głębokość') + '</span></p>'
       + '<p><i>1</i><span><b>suwak wody</b>: pełne jezioro → suche dno → pod dnem</span></p>'
       + '<p><i>2</i><span><b>Spuść wodę</b> – woda opada sama</span></p>'
-      + '<p><i>3</i><span><b>Tonie</b> – lista łowisk rybaków, dotknij nazwy</span></p>'
+      + '<p><i>3</i><span><b>Tonie</b> – <b>✈ lot nad jeziorem</b> i łowiska rybaków</span></p>'
       + '<p><i>4</i><span><b>Z góry / 3D</b> – zmiana widoku</span></p>'
-      + '<p><i class="g">≡</i><span><b>pasek z tytułem</b> – 6 rozdziałów; ' + (dotyk ? 'palcem w bok po arkuszu – powrót do opowieści' : 'strzałka ← – powrót do opowieści') + '</span></p>'
+      + '<p><i class="g">≡</i><span><b>kreski u góry</b> – skok do rozdziału · ' + (dotyk ? 'palcem w bok – powrót do opowieści' : 'strzałka ← – powrót do opowieści') + '</span></p>'
+      + (pr('dzw') ? '<p><i class="g">♪</i><span><b>nutka</b> – odgłosy jeziora</span></p>' : '')
       + '<button type="button" class="start">Zwiedzaj ›</button></div>'; }
   else {
   if (sc) { const srodek = sc.top + Math.max(60, (Math.min(sc.bottom, ark ? ark.top : sc.bottom) - sc.top) * 0.30);
     h += '<div class="gest" style="top:' + Math.round(srodek) + 'px">' + (dotyk ? '<div class="tor"><span class="strz">‹ ‹ ‹</span><i class="pal"></i></div>przesuń palcem w bok<br>= następna plansza' : 'strzałki ← → na klawiaturze<br>= następna plansza') + '</div>'; }
-  const cele = [['os', '<b>6 rozdziałów</b> – dotknij paska, żeby wybrać', 'gora'], ['wiecej', '<b>Więcej</b> – opis i źródła', 0], ['graj', '<b>▶ odtwarza</b> całość · dotyk = pauza', 1], ['dalej', '<b>‹ ›</b> wstecz i dalej', 2]];
+  const cele = [['os', '<b>kreski</b> – skok do rozdziału · <b>tytuł</b> – spis' + (pr('dzw') ? ' · <b>♪</b> – muzyka' : ''), 'gora'], ['wiecej', '<b>Więcej</b> – opis i źródła', 0], ['graj', '<b>▶ odtwarza</b> całość · dotyk = pauza', 1], ['dalej', '<b>‹ ›</b> wstecz i dalej', 2]];
   const rD = pr('dalej');
   for (const [id, txt, poz] of cele) { const r = pr(id); if (!r) continue; const cx = r.left + r.width / 2;
     if (id !== 'os') h += '<div class="ob" style="left:' + (r.left - 4) + 'px;top:' + (r.top - 4) + 'px;width:' + (r.width + 8) + 'px;height:' + (r.height + 8) + 'px"></div>';
@@ -1128,7 +1141,7 @@ function samouczek() {
 // Rozdziały 1–4: muzyka; rozdział 5: muzyka ciszej + jezioro; rozdział 6: samo jezioro (ptaki z intro + szum wody z szumu filtrowanego).
 const DZW = (() => {
   const AC = window.AudioContext || window.webkitAudioContext; let ctx = null, wl = false, gM = null, gA = null, gG = null, ptakiOk = false, gra = null, skrypt = null;
-  // Muzyka: wersja A (pozytywka i smyczki) wybrana przez Andrzeja 05.12.2026 z trzech; plik muzyka/wariant-a3.js wczytuje się dopiero po pierwszym dotknięciu nutki.
+  // Muzyka: wersja A3 (smyczki i cicha pozytywka), wybór Andrzeja 05.12.2026; plik muzyka/wariant-a3.js wczytuje się dopiero po pierwszym dotknięciu nutki.
   function buduj() { ctx = new AC(); gG = ctx.createGain(); gG.gain.value = 0; gG.connect(ctx.destination);
     gM = ctx.createGain(); gM.gain.value = 0; gA = ctx.createGain(); gA.gain.value = 0;
     gM.connect(gG);      // utwór ma własny pogłos i filtry

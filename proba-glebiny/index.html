@@ -78,7 +78,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 #uchwyt{flex:none;display:grid;place-items:center;height:16px;cursor:grab}
 #uchwyt span{width:44px;height:5px;border-radius:3px;background:var(--tekst2);opacity:.5}
 #os{flex:none;display:block;width:100%;min-height:46px;padding:4px 0 2px;border:0;background:none;text-align:left}
-#os-seg{display:flex;gap:4px;height:8px;align-items:center}
+#os-seg{display:flex;gap:4px;height:24px;align-items:center;cursor:pointer}
 #os-seg i{flex:1;height:5px;border-radius:3px;background:rgba(20,40,63,.16);overflow:hidden}
 #os-seg i.tu{height:8px;border-radius:4px}
 #os-seg i b{display:block;height:100%;width:0;background:var(--atrament);border-radius:3px}
@@ -816,7 +816,9 @@ let cofam = false;
 function zPaska() { if (cofam) { cofam = false; adres(); return; } const a = zAdresu(); if (a && (a[0] !== rozdz || a[1] !== krok)) { opusc(true); idz(a[0], a[1], 0); } else { if (podn) opusc(true); adres(); } }
 addEventListener('popstate', zPaska); addEventListener('hashchange', () => { if (!cofam) zPaska(); });
 let osGest = 0;
-$('os').onclick = () => { if (performance.now() - osGest < 400) return; if (!bok() && podn === 'spis') opusc(); else podnies('spis'); };
+$('os').onclick = e => { if (performance.now() - osGest < 400) return;
+  // dotknięcie kreski rozdziału u góry przeskakuje do tego rozdziału (uwaga Andrzeja 05.12); reszta paska otwiera spis
+  const sg = $('os-seg').getBoundingClientRect(); if (e && e.clientY && e.clientY <= sg.bottom + 2 && e.clientX >= sg.left && e.clientX <= sg.right) { const i = Math.min(NR - 1, Math.floor((e.clientX - sg.left) / sg.width * NR)); if (i !== rozdz) { if (podn) opusc(); trescBok = null; idz(i, 0, i > rozdz ? 1 : -1); } return; } if (!bok() && podn === 'spis') opusc(); else podnies('spis'); };
 $('wiecej').onclick = () => { if (podn) opusc(); else podnies('opis'); };
 $('st-tonie').onclick = () => { if (podn) opusc(); else podnies('tonie'); };
 

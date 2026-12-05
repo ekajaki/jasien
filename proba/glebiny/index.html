@@ -827,8 +827,8 @@ function zPaska() { if (cofam) { cofam = false; adres(); return; } const a = zAd
 addEventListener('popstate', zPaska); addEventListener('hashchange', () => { if (!cofam) zPaska(); });
 let osGest = 0;
 $('os').onclick = e => { if (performance.now() - osGest < 400) return;
-  // dotknięcie kreski rozdziału u góry przeskakuje do tego rozdziału (uwaga Andrzeja 05.12); reszta paska otwiera spis
-  const sg = $('os-seg').getBoundingClientRect(); if (e && e.clientY && e.clientY <= sg.bottom + 2 && e.clientX >= sg.left && e.clientX <= sg.right) { const i = Math.min(NR - 1, Math.floor((e.clientX - sg.left) / sg.width * NR)); if (i !== rozdz) { if (podn) opusc(); trescBok = null; idz(i, 0, i > rozdz ? 1 : -1); } return; } if (!bok() && podn === 'spis') opusc(); else podnies('spis'); };
+  // dotknięcie kreski rozdziału u góry przeskakuje do tego rozdziału (uwaga Andrzeja 05.12); reszta paska otwiera spis – szczelina między kreskami a tytułem (i środek paska) należy do tytułu
+  const sg = $('os-seg').getBoundingClientRect(); if (e && e.clientY && e.clientY <= sg.bottom - 2 && e.clientX >= sg.left && e.clientX <= sg.right) { const i = Math.min(NR - 1, Math.floor((e.clientX - sg.left) / sg.width * NR)); if (i !== rozdz) { if (podn) opusc(); trescBok = null; idz(i, 0, i > rozdz ? 1 : -1); } return; } if (!bok() && podn === 'spis') opusc(); else podnies('spis'); };
 $('wiecej').onclick = () => { if (podn) opusc(); else podnies('opis'); };
 $('st-tonie').onclick = () => { if (podn) opusc(); else podnies('tonie'); };
 

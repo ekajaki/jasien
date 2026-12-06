@@ -276,11 +276,11 @@ const spokojnie = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ss = x => { x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); }, lerp = (a, b, t) => a + (b - a) * t, ogr = (x, a, b) => Math.min(b, Math.max(a, x));
 const fmt = (v, n) => v.toFixed(n).replace('.', ',').replace('-', '−');
 const json = s => fetch(BAZA + s).then(r => { if (!r.ok) throw new Error('nie wczytano ' + s); return r.json(); });
-const obraz = s => new Promise((ok, zle) => { const o = new Image(); o.onload = () => ok(o); o.onerror = () => zle(new Error('nie wczytano ' + s)); o.src = BAZA + ({"img/model.png":"img/model.fe9f8e27ee.webp","img/las.png":"img/las.34bf282728.webp","img/epoki.png":"img/epoki.1f2ec48694.webp","img/okolica.png":"img/okolica.3dad90d298.webp","img/teren.jpg":"img/teren.f4c6dc227e.webp","img/model-maly.png":"img/model-maly.a647acbbb8.webp"}[s] || s); });
+const obraz = s => new Promise((ok, zle) => { const o = new Image(); o.onload = () => ok(o); o.onerror = () => zle(new Error('nie wczytano ' + s)); o.src = BAZA + ({"img/model.png":"img/model.86d53cb79c.webp","img/las.png":"img/las.34bf282728.webp","img/epoki.png":"img/epoki.364abd5d82.webp","img/okolica.png":"img/okolica.3dad90d298.webp","img/teren.jpg":"img/teren.95b623fa9d.webp","img/model-maly.png":"img/model-maly.4d0d16bb42.webp"}[s] || s); });
 
 // ---------- DANE ----------
 let TX, EP, PR, D, CZAS;
-try { [TX, EP, PR, D, CZAS] = await Promise.all([json('dane/teksty_epok.8fbbf7467c.json'), json('dane/epoki.ca8f88df99.json'), json('dane/przekroje.2b45cc8a82.json'), json('dane/jasien.9520c72963.json'), json('dane/czas.541cc0f47c.json').catch(() => null)]); }
+try { [TX, EP, PR, D, CZAS] = await Promise.all([json('dane/teksty_epok.8fbbf7467c.json'), json('dane/epoki.6b853e2b8c.json'), json('dane/przekroje.3028283715.json'), json('dane/jasien.9004f7bfca.json'), json('dane/czas.541cc0f47c.json').catch(() => null)]); }
 catch (e) { $('zdanie').textContent = 'Nie udało się wczytać danych opowieści. Sprawdź połączenie i odśwież stronę.'; return; }
 const MD = D.meta.model, DZIS = EP.dzis;
 // Andrzej 4.12.2026: najwyższy dawny poziom to 116 m (plansza 2/1, [FM] ryc. 4). Krzywa odczytana z ryc. 5 sięga na lewym końcu 116,9 m – przycinamy ją do 116,0, żeby suwak lat i plansza nie podawały dwóch liczb.
@@ -323,7 +323,7 @@ async function mapaLaduj() {
   const P_DNO = [[0, 236, 224, 186], [6, 219, 197, 150], [14, 190, 160, 112], [22, 150, 120, 86], [30, 108, 86, 66]], P_WODA = [[0, 190, 224, 242], [1.5, 150, 202, 234], [6, 96, 164, 216], [14, 56, 120, 180], [30, 24, 66, 112]];
   const PD = new Float32Array(361 * 3), PW = new Float32Array(361 * 3); for (let j = 0; j <= 360; j++) { const a = pal(P_DNO, j / 10), b = pal(P_WODA, j / 10); for (let q = 0; q < 3; q++) { PD[j * 3 + q] = a[q]; PW[j * 3 + q] = b[q]; } }
   // szeroki podkład (ta sama mapa, 2,5 m na piksel, w odwzorowaniu Merkatora) – wypełnia ekran poza prostokątem modelu; dopasowanie afiniczne z trzech rogów
-  obraz('img/podklad.2176.b6ff7e91c3.webp').catch(() => obraz('img/podklad.1088.3eec9f75f8.webp')).then(o => { const G = D.meta.granice, r = (la, lo) => naPx(...pl92(la, lo)), a = r(G[1][0], G[0][1]), b = r(G[1][0], G[1][1]), c2 = r(G[0][0], G[0][1]);
+  obraz('img/podklad.2176.6d578de4c5.webp').catch(() => obraz('img/podklad.1088.4f838989a8.webp')).then(o => { const G = D.meta.granice, r = (la, lo) => naPx(...pl92(la, lo)), a = r(G[1][0], G[0][1]), b = r(G[1][0], G[1][1]), c2 = r(G[0][0], G[0][1]);
     MAPA.pod = mipy(o); MAPA.tloKlucz = ''; MAPA.aff = [(b[0] - a[0]) / o.naturalWidth, (b[1] - a[1]) / o.naturalWidth, (c2[0] - a[0]) / o.naturalHeight, (c2[1] - a[1]) / o.naturalHeight, a[0], a[1]]; try { miniatury(); brudne = true; } catch (e) {} }).catch(() => {});
   Object.assign(MAPA, {H, Hl, ml, zal, PD, PW, ter: mipy(ter), ok: true});
 }
@@ -579,7 +579,7 @@ const PAGE = {      // zdania przeniesione dosłownie z dzisiejszej strony (stro
   dno: 'Odsłonięte dno pokazuje górki, stoki i misy, których z kajaka nie widać.',
   linie: 'Linie na dnie: co 2,5 m głębokości, grubsze co 10 m.',
   puste: 'Dno odsłonięte: woda zeszła o ' + fmt(MD.gl_max, 1) + ' m, do najgłębszego miejsca modelu.',
-  model: 'Model wygładza dno do ok. 30 m; najgłębszy pomiar to 32,2 m.',
+  model: 'Model wygładza dno do ok. 31 m; najgłębszy pomiar to 32,2 m.',
   glebie: 'Największa głębokość: ' + fmt(D.meta.gl_max, 1) + ' m. Średnio ' + fmt(D.meta.sr_pn, 1) + ' m w Jasieniu Północnym i ' + fmt(D.meta.sr_pd, 1) + ' m w Południowym.',
   ton1: 'Toń to miejsce połowu niewodem — dużą siecią ciągniętą przez jezioro.',
   ton2: 'Rybacy nadawali toniom nazwy, często kaszubskie, od tego, co widać z wody: wyspy, lasu, mostu.',
@@ -929,7 +929,7 @@ function widokStan() { const p = plaski(); swob.classList.toggle('plaski', p); c
 function laduj3D() { if (S3 || s3 === 'laduje' || s3 === 'brak') return; s3 = 'laduje'; komunikat('Wczytuję model 3D dna… na razie widok z góry');
   const naModel = (e, n, h) => new THREE.Vector3((e - MD.x0) / 1000 - MD.szer_m / 2000, (h || 0) * 5 / 1000, (MD.y1 - n) / 1000 - MD.wys_m / 2000);
   [BAZA + 'vendor/three.7a7802bf4f.js', BAZA + 'drzewa.6126368862.js', BAZA + 'glebiny.9c3360d668.js'].reduce((p, a) => p.then(() => skrypt3(a)), Promise.resolve())
-    .then(() => { swob.classList.remove('plaski'); return window.JASIEN_ZBUDUJ3D({scena: scena3d, etyk: $('etykiety'), podp: $('podp3d'), D, MD, PRZEW: 5, naModel, spokojnie, PRp: Promise.resolve(null), okolica: true, obraz: a => BAZA + ({"img/model.png":"img/model.fe9f8e27ee.webp","img/las.png":"img/las.34bf282728.webp","img/epoki.png":"img/epoki.1f2ec48694.webp","img/okolica.png":"img/okolica.3dad90d298.webp","img/teren.jpg":"img/teren.f4c6dc227e.webp","img/model-maly.png":"img/model-maly.a647acbbb8.webp"}[a] || a), telefon: () => innerWidth < 700 || innerHeight < 500,
+    .then(() => { swob.classList.remove('plaski'); return window.JASIEN_ZBUDUJ3D({scena: scena3d, etyk: $('etykiety'), podp: $('podp3d'), D, MD, PRZEW: 5, naModel, spokojnie, PRp: Promise.resolve(null), okolica: true, obraz: a => BAZA + ({"img/model.png":"img/model.86d53cb79c.webp","img/las.png":"img/las.34bf282728.webp","img/epoki.png":"img/epoki.364abd5d82.webp","img/okolica.png":"img/okolica.3dad90d298.webp","img/teren.jpg":"img/teren.95b623fa9d.webp","img/model-maly.png":"img/model-maly.4d0d16bb42.webp"}[a] || a), telefon: () => innerWidth < 700 || innerHeight < 500,
       poziom: () => Math.min(poz3, GL_MAX), prolog: () => null, przerwijLoty: () => { lot3 = null; if (lotN) lotStop(); }, odswiez: odsw3, dotyk: () => { odsw3(8000); }, wolnoRysowac: () => samWl && !document.hidden, zapasDol: () => 0, stukniecie: () => {}}); })
     .then(m => { S3 = m; s3 = 'ok'; komunikat(''); m.rozmiar(); podp6();
       // JEDNA liczba największej głębokości: podpis najgłębszej misy w modelu i odczyt po dotknięciu pokazują pomiar z danych (meta.gl_max), nie wygładzoną wartość modelu

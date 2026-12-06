@@ -276,11 +276,11 @@ const spokojnie = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ss = x => { x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); }, lerp = (a, b, t) => a + (b - a) * t, ogr = (x, a, b) => Math.min(b, Math.max(a, x));
 const fmt = (v, n) => v.toFixed(n).replace('.', ',').replace('-', '−');
 const json = s => fetch(BAZA + s).then(r => { if (!r.ok) throw new Error('nie wczytano ' + s); return r.json(); });
-const obraz = s => new Promise((ok, zle) => { const o = new Image(); o.onload = () => ok(o); o.onerror = () => zle(new Error('nie wczytano ' + s)); o.src = BAZA + ({"img/model.png":"img/model.fe9f8e27ee.webp","img/las.png":"img/las.34bf282728.webp","img/epoki.png":"img/epoki.1f2ec48694.webp","img/teren.jpg":"img/teren.f4c6dc227e.webp","img/model-maly.png":"img/model-maly.a647acbbb8.webp"}[s] || s); });
+const obraz = s => new Promise((ok, zle) => { const o = new Image(); o.onload = () => ok(o); o.onerror = () => zle(new Error('nie wczytano ' + s)); o.src = BAZA + ({"img/model.png":"img/model.fe9f8e27ee.webp","img/las.png":"img/las.34bf282728.webp","img/epoki.png":"img/epoki.1f2ec48694.webp","img/okolica.png":"img/okolica.3dad90d298.webp","img/teren.jpg":"img/teren.f4c6dc227e.webp","img/model-maly.png":"img/model-maly.a647acbbb8.webp"}[s] || s); });
 
 // ---------- DANE ----------
 let TX, EP, PR, D, CZAS;
-try { [TX, EP, PR, D, CZAS] = await Promise.all([json('dane/teksty_epok.8fbbf7467c.json'), json('dane/epoki.ca8f88df99.json'), json('dane/przekroje.2b45cc8a82.json'), json('dane/jasien.12f5f53826.json'), json('dane/czas.541cc0f47c.json').catch(() => null)]); }
+try { [TX, EP, PR, D, CZAS] = await Promise.all([json('dane/teksty_epok.8fbbf7467c.json'), json('dane/epoki.ca8f88df99.json'), json('dane/przekroje.2b45cc8a82.json'), json('dane/jasien.9520c72963.json'), json('dane/czas.541cc0f47c.json').catch(() => null)]); }
 catch (e) { $('zdanie').textContent = 'Nie udało się wczytać danych opowieści. Sprawdź połączenie i odśwież stronę.'; return; }
 const MD = D.meta.model, DZIS = EP.dzis;
 // Andrzej 4.12.2026: najwyższy dawny poziom to 116 m (plansza 2/1, [FM] ryc. 4). Krzywa odczytana z ryc. 5 sięga na lewym końcu 116,9 m – przycinamy ją do 116,0, żeby suwak lat i plansza nie podawały dwóch liczb.
@@ -622,6 +622,8 @@ const GLM = fmt(D.meta.gl_max, 1);      // JEDNA liczba największej głębokoś
 const NOTA_GL = 'Największa głębokość jeziora: ' + GLM + ' m. Model dna jest wygładzony (siatka co 5 m), więc najgłębsza misa wychodzi w nim nieco płycej – woda w modelu znika odrobinę wcześniej.';
 PAGE.model = NOTA_GL; PAGE.puste = 'Dno odsłonięte: woda zeszła do najgłębszego miejsca jeziora.';
 PAGE.przew = 'Model jest przewyższony pięciokrotnie, żeby rzeźbę dna było widać.';
+// teren wokół modelu 3D (R-460, 05.12.2026): prawdziwy, z img/okolica.png (skrypty/okolica.py) – zdanie tylko wtedy, gdy dane go opisują (bez nich glebiny.js rysuje okolicę poglądowo)
+PAGE.okol = D.meta.okolica ? 'Teren wokół modelu (pas ok. 6 km): numeryczny model terenu GUGiK, siatka co ' + D.meta.okolica.krok + ' m, i rodzaj pokrycia z bazy BDOT10k – las, inne jeziora, zabudowa, główne drogi. Drzewa stoją tylko tam, gdzie BDOT10k ma las; ich rozstawienie jest losowe.' : '';
 PAGE.zaDnem = 'Za dnem suwak schodzi głębiej: model jeziora robi się przezroczysty, a pod nim widać schemat dawnej doliny.';
 const HK = [
  // 1. Lądolód i rynna
@@ -926,8 +928,8 @@ function komunikat(tekst) { $('swob-kom').hidden = !tekst; $('swob-kom').textCon
 function widokStan() { const p = plaski(); swob.classList.toggle('plaski', p); const b = $('st-widok'); b.querySelectorAll('span').forEach(e => e.classList.toggle('wl', e.dataset.w === (p ? 'gora' : '3d'))); b.setAttribute('aria-checked', p ? 'false' : 'true'); b.disabled = s3 === 'brak'; brudne = true; if (!p) { requestAnimationFrame(() => { S3 && S3.rozmiar(); odsw3(8000); }); } }
 function laduj3D() { if (S3 || s3 === 'laduje' || s3 === 'brak') return; s3 = 'laduje'; komunikat('Wczytuję model 3D dna… na razie widok z góry');
   const naModel = (e, n, h) => new THREE.Vector3((e - MD.x0) / 1000 - MD.szer_m / 2000, (h || 0) * 5 / 1000, (MD.y1 - n) / 1000 - MD.wys_m / 2000);
-  [BAZA + 'vendor/three.7a7802bf4f.js', BAZA + 'drzewa.6126368862.js', BAZA + 'glebiny.c02d6daf75.js'].reduce((p, a) => p.then(() => skrypt3(a)), Promise.resolve())
-    .then(() => { swob.classList.remove('plaski'); return window.JASIEN_ZBUDUJ3D({scena: scena3d, etyk: $('etykiety'), podp: $('podp3d'), D, MD, PRZEW: 5, naModel, spokojnie, PRp: Promise.resolve(null), okolica: true, obraz: a => BAZA + ({"img/model.png":"img/model.fe9f8e27ee.webp","img/las.png":"img/las.34bf282728.webp","img/epoki.png":"img/epoki.1f2ec48694.webp","img/teren.jpg":"img/teren.f4c6dc227e.webp","img/model-maly.png":"img/model-maly.a647acbbb8.webp"}[a] || a), telefon: () => innerWidth < 700 || innerHeight < 500,
+  [BAZA + 'vendor/three.7a7802bf4f.js', BAZA + 'drzewa.6126368862.js', BAZA + 'glebiny.9c3360d668.js'].reduce((p, a) => p.then(() => skrypt3(a)), Promise.resolve())
+    .then(() => { swob.classList.remove('plaski'); return window.JASIEN_ZBUDUJ3D({scena: scena3d, etyk: $('etykiety'), podp: $('podp3d'), D, MD, PRZEW: 5, naModel, spokojnie, PRp: Promise.resolve(null), okolica: true, obraz: a => BAZA + ({"img/model.png":"img/model.fe9f8e27ee.webp","img/las.png":"img/las.34bf282728.webp","img/epoki.png":"img/epoki.1f2ec48694.webp","img/okolica.png":"img/okolica.3dad90d298.webp","img/teren.jpg":"img/teren.f4c6dc227e.webp","img/model-maly.png":"img/model-maly.a647acbbb8.webp"}[a] || a), telefon: () => innerWidth < 700 || innerHeight < 500,
       poziom: () => Math.min(poz3, GL_MAX), prolog: () => null, przerwijLoty: () => { lot3 = null; if (lotN) lotStop(); }, odswiez: odsw3, dotyk: () => { odsw3(8000); }, wolnoRysowac: () => samWl && !document.hidden, zapasDol: () => 0, stukniecie: () => {}}); })
     .then(m => { S3 = m; s3 = 'ok'; komunikat(''); m.rozmiar(); podp6();
       // JEDNA liczba największej głębokości: podpis najgłębszej misy w modelu i odczyt po dotknięciu pokazują pomiar z danych (meta.gl_max), nie wygładzoną wartość modelu
@@ -982,7 +984,7 @@ function pomiar2(x, y) { if (!samWl || !plaski() || !MAPA.ok || !MAPA.odwOst || 
   guz('↺ Całe jezioro', null, 'szer'); guz('★ Najgłębsze miejsce · ' + GLM + ' m', NAJ, 'szer'); TONIE.forEach(q => guz(q.n, {n: q.n, p: q.p}));
   dod(t, 'p', '', PAGE.ton1 + ' ' + PAGE.ton2 + ' ' + PAGE.ton3); dod(t, 'p', '', '').id = 'st-fakty';
   dod(t, 'h4', '', 'Pod dnem'); dod(t, 'p', '', PAGE.zaDnem + ' ' + PAGE.pod1 + ' ' + PAGE.pod2 + ' ' + PAGE.pod3);
-  dod(t, 'h4', '', 'Skąd to wiemy?'); dod(t, 'p', 'zr', PAGE.przew + ' ' + PAGE.linie + ' ' + PAGE.most + ' ' + NOTA_GL + ' ' + PAGE.ton4); dod(t, 'p', 'zr', PAGE.podZr + ' Lista toni: rycina rybacka (opis na stronie).'); }
+  dod(t, 'h4', '', 'Skąd to wiemy?'); dod(t, 'p', 'zr', PAGE.przew + ' ' + PAGE.linie + ' ' + PAGE.most + ' ' + NOTA_GL + ' ' + PAGE.ton4 + (PAGE.okol ? ' ' + PAGE.okol : '')); dod(t, 'p', 'zr', PAGE.podZr + ' Lista toni: rycina rybacka (opis na stronie).'); }
 function tonieStan() { $('p-tonie').querySelectorAll('.lista button').forEach(b => b.id === 'st-lot' || b.setAttribute('aria-pressed', (b.m && miejsce && b.m.n === miejsce.n) ? 'true' : 'false')); }
 
 // ====================================================================================================================

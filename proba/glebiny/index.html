@@ -148,6 +148,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 #p-tonie .lista button{min-height:44px;padding:4px 10px;border:1px solid var(--linia);border-radius:12px;background:var(--karta);text-align:left;font:400 1rem/1.15 var(--f-tekst);overflow-wrap:anywhere}
 #p-tonie .lista button.szer{grid-column:1/-1;font-weight:700;background:var(--woda-jasna)}
 #p-tonie .lista button[aria-pressed=true]{border-color:var(--akcent);box-shadow:0 0 0 1px var(--akcent);font-weight:700}
+#p-tonie .lista .jez{grid-column:1/-1;margin:8px 0 0;font:700 .95rem/1.2 var(--f-tekst);color:var(--tekst2)}
 
 /* ---------- UKŁAD BOCZNY: komputer oraz telefon poziomo – scena po lewej, arkusz jako stały panel po prawej ---------- */
 @media (min-width:900px) and (min-height:560px),(orientation:landscape) and (max-height:520px) and (min-width:560px){
@@ -280,7 +281,7 @@ const obraz = s => new Promise((ok, zle) => { const o = new Image(); o.onload = 
 
 // ---------- DANE ----------
 let TX, EP, PR, D, CZAS;
-try { [TX, EP, PR, D, CZAS] = await Promise.all([json('dane/teksty_epok.8fbbf7467c.json'), json('dane/epoki.6b853e2b8c.json'), json('dane/przekroje.3028283715.json'), json('dane/jasien.9004f7bfca.json'), json('dane/czas.541cc0f47c.json').catch(() => null)]); }
+try { [TX, EP, PR, D, CZAS] = await Promise.all([json('dane/teksty_epok.8fbbf7467c.json'), json('dane/epoki.6b853e2b8c.json'), json('dane/przekroje.3028283715.json'), json('dane/jasien.11e8d32770.json'), json('dane/czas.541cc0f47c.json').catch(() => null)]); }
 catch (e) { $('zdanie').textContent = 'Nie udało się wczytać danych opowieści. Sprawdź połączenie i odśwież stronę.'; return; }
 const MD = D.meta.model, DZIS = EP.dzis;
 // Andrzej 4.12.2026: najwyższy dawny poziom to 116 m (plansza 2/1, [FM] ryc. 4). Krzywa odczytana z ryc. 5 sięga na lewym końcu 116,9 m – przycinamy ją do 116,0, żeby suwak lat i plansza nie podawały dwóch liczb.
@@ -296,7 +297,12 @@ function pl92(lat, lon) { const a = 6378137, f = 1 / 298.257222101, e2 = f * (2 
   return [k0 * N * (A + (1 - Tt + C) * A ** 3 / 6 + (5 - 18 * Tt + Tt * Tt + 72 * C - 58 * ep2) * A ** 5 / 120) + 500000,
           k0 * (M + N * Math.tan(p) * (A * A / 2 + (5 - Tt + 9 * C + 4 * C * C) * A ** 4 / 24 + (61 - 58 * Tt + Tt * Tt + 600 * C - 330 * ep2) * A ** 6 / 720)) - 5300000]; }
 const naPx = (e, n) => [(e - MD.x0) / MD.krok, (MD.y1 - n) / MD.krok];      // współrzędne → piksel siatki modelu (640 × 1760, krok 5 m)
-const TONIE = D.tonie.map(t => ({n: t.nazwa, p: naPx(...pl92(t.p[0], t.p[1]))})), TONIE_BEZ = D.meta.tonie_bez.map(p => naPx(...pl92(p[0], p[1])));
+// 21.12.2026: + tonie Jeziora Obrowo Duże (221–228, rycina G. Surmy s. 162; leżą na południowym skraju modelu). Nazwy powtarzają się z Jasieniem
+// („Na rzekę”, „Na róg”…), więc toń rozpoznajemy po obiekcie (numerze), nie po nazwie. Jasień idzie pierwszy – indeksy TONIE[i] = D.tonie[i] zostają.
+const TONIE = D.tonie.map(t => ({nr: t.nr, n: t.nazwa, p: naPx(...pl92(t.p[0], t.p[1]))})).concat((D.tonie_obrowo || []).map(t => ({nr: t.nr, n: t.nazwa, ob: true, p: naPx(...pl92(t.p[0], t.p[1]))}))), TONIE_BEZ = D.meta.tonie_bez.map(p => naPx(...pl92(p[0], p[1])));
+const tonNapis = m => m.naj ? m.n : 'toń ' + m.n + (m.ob ? ' · Obrowo Duże' : '');
+// 21.12.2026 (dolna granica kadru z góry, mzOgr): tonie Obrowa Dużego leżą pod „całym jeziorem” (VC kończy się na 1574 px, tonie 1583–1726 px) – po przybliżeniu kadr może zjechać aż do nich, do skraju modelu; widok „Całe jezioro” bez zmian
+const VD = Math.min(MD.h, Math.max(0, ...TONIE.filter(t => t.ob).map(t => t.p[1] + 40)));
 const WYSPY = D.wyspy.map(w => ({nr: w.nr, p: naPx(...pl92(...w.srodek))})), MIEL = naPx(...pl92(...D.meta.mielizna)), BAZA_P = naPx(...MD.baza), WRAK = naPx(...MD.wrak);
 const WYSPA3 = naPx(...pl92(...D.wyspy.find(w => w.nr === 3).srodek)), MOST = naPx(409574, 715079), ODP = [naPx(410050, 719180), naPx(410300, 719720)];
 const krzywaW = lat => { const K = EP.krzywa; for (let i = 1; i < K.length; i++) if (lat >= K[i][0]) { const [a, b] = [K[i - 1], K[i]]; return lerp(b[1], a[1], (lat - b[0]) / (a[0] - b[0])); } return K[K.length - 1][1]; };
@@ -432,8 +438,11 @@ function rysMapa(c, R, s) {
   if (s.tonie > 0.02) { c.save(); c.globalAlpha = s.tonie; TONIE_BEZ.forEach(p => { const q = P(p); c.beginPath(); c.arc(q[0], q[1], 3, 0, 7); c.fillStyle = 'rgba(90,100,110,.85)'; c.fill(); });
     TONIE.forEach(t => { const q = P(t.p); c.beginPath(); c.arc(q[0], q[1], 4.5, 0, 7); c.fillStyle = KOL.akc; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#fff'; c.stroke(); }); c.restore(); }
   if (s.glebie > 0.02 && s.sam) glebieSam(c, P, s, G, R);      // rozdział 6: po kropkach toni – kropki są przeszkodami dla podpisów
-  if (s.tonieEt > 0.02) { const zaj = s.zajete || []; TONIE.forEach(t => { const q = P(t.p); if (q[0] < G.x + 10 || q[0] > G.x + G.w - 10 || q[1] < R.y + 10 || q[1] > R.y + R.h - 10) return; if (s.sam && miejsce && miejsce.n === t.n) return; c.font = KROJ(400, 14); const sz = c.measureText(t.n).width + 14, lewo = q[0] + 8 + sz > G.x + G.w - 2, b = {x: lewo ? q[0] - 8 - sz : q[0] + 8, y: q[1] - 12, w: sz, h: 24};
-      if (b.x < G.x + 2 || zaj.some(z => b.x < z.x + z.w + 3 && z.x < b.x + b.w + 3 && b.y < z.y + z.h + 2 && z.y < b.y + b.h + 2)) return; zaj.push(b); pigulka(c, b.x, q[1], t.n, {a: s.tonieEt, w: 400}); }); }
+  // 21.12.2026: pierścień i pigułka wybranego miejsca (naMapieSam, rysowane później) też są przeszkodą – w gęstych toniach Obrowa podpis sąsiada chował się pod „toń Na Ecke · Obrowo Duże”
+  if (s.tonieEt > 0.02) { const zaj = s.zajete || []; if (s.sam && miejsce) { const q = P(miejsce.p); c.font = KROJ(700, 14); const w = c.measureText(tonNapis(miejsce)).width + 14; zaj.push({x: q[0] - w / 2, y: q[1] - 42, w, h: 24}, {x: q[0] - 15, y: q[1] - 15, w: 30, h: 30}); } TONIE.forEach(t => { const q = P(t.p); if (q[0] < G.x + 10 || q[0] > G.x + G.w - 10 || q[1] < R.y + 10 || q[1] > R.y + R.h - 10) return; if (s.sam && miejsce === t) return; c.font = KROJ(400, 14); const sz = c.measureText(t.n).width + 14, lewo = q[0] + 8 + sz > G.x + G.w - 2, b = {x: lewo ? q[0] - 8 - sz : q[0] + 8, y: q[1] - 12, w: sz, h: 24};
+      // 21.12.2026: pigułka spod przycisku „cały rysunek” (OMIN) idzie nad niego – kolizje liczymy już po tym przesunięciu, inaczej dwa podpisy lądowały w tym samym pasie nad przyciskiem (Na budę + Na rzekę z Obrowa)
+      let y = q[1]; if (OMIN && b.x < OMIN.x + OMIN.w && b.x + b.w > OMIN.x && y + 11.5 > OMIN.y && y - 11.5 < OMIN.y + OMIN.h) { y = OMIN.y - 15.5; b.y = y - 12; }
+      if (b.x < G.x + 2 || zaj.some(z => b.x < z.x + z.w + 3 && z.x < b.x + b.w + 3 && b.y < z.y + z.h + 2 && z.y < b.y + b.h + 2)) return; zaj.push(b); pigulka(c, b.x, y, t.n, {a: s.tonieEt, w: 400}); }); }
   if (s.linia > 0.02) { const L1 = PR.lupawsko.linia_pl1992.wspolrzedne, a = P(naPx(...L1[0])), b = P(naPx(...L1[1])); c.save(); c.globalAlpha = s.linia; c.lineCap = 'round'; c.strokeStyle = '#fff'; c.lineWidth = 6; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); c.strokeStyle = KOL.akc; c.lineWidth = 3; c.stroke(); c.restore();
     pigulka(c, b[0] - 6, b[1] - 14, 'linia przekroju „Łupawsko”', {a: s.linia, kot: 'p', ogr: G}); pigulka(c, ...P([WYSPA3[0] + 24, WYSPA3[1] - 30]), 'Wyspa z kutrem (nr 3)', {a: s.linia, kot: 'l', ogr: G, w: 400}); }
   if (s.wyspy > 0.02) WYSPY.forEach(w => { const q = P(w.p); pigulka(c, q[0], q[1], String(w.nr), {a: s.wyspy, kot: 's', r: 14}); });
@@ -583,7 +592,9 @@ const PAGE = {      // zdania przeniesione dosłownie z dzisiejszej strony (stro
   glebie: 'Największa głębokość: ' + fmt(D.meta.gl_max, 1) + ' m. Średnio ' + fmt(D.meta.sr_pn, 1) + ' m w Jasieniu Północnym i ' + fmt(D.meta.sr_pd, 1) + ' m w Południowym.',
   ton1: 'Toń to miejsce połowu niewodem — dużą siecią ciągniętą przez jezioro.',
   ton2: 'Rybacy nadawali toniom nazwy, często kaszubskie, od tego, co widać z wody: wyspy, lasu, mostu.',
-  ton3: 'Na rycinie rybackiej zaznaczono ' + D.meta.toni_wszystkie + ' tonie, z czego ' + D.meta.toni + ' ma znane nazwy — pozostałe ' + (D.meta.toni_wszystkie - D.meta.toni) + ' zaznaczamy na mapie małymi szarymi kropkami.',
+  ton3: 'Na mapce rybackiej z numerami zaznaczono ' + D.meta.toni_wszystkie + ' tonie Jasienia. Nazwy znamy dla ' + D.meta.toni + ' — z mapki i ze słownika nazw toni G. Surmy (1990)' +
+    (D.meta.toni_wszystkie - D.meta.toni === 1 ? '; jedyną toń bez nazwy zaznaczamy na mapie małą szarą kropką.' : D.meta.toni_wszystkie > D.meta.toni ? '; pozostałe ' + (D.meta.toni_wszystkie - D.meta.toni) + ' zaznaczamy na mapie małymi szarymi kropkami.' : '.') +
+    (D.meta.toni_obrowo ? ' Na sąsiednim Jeziorze Obrowo Duże, na południowym skraju modelu, jest ' + D.meta.toni_obrowo + ' toni z ryciny w tej samej książce.' : ''),
   ton4: 'Głębokości są poglądowe – źródło: ekajaki.pl (dawne plany batymetryczne i pomiar echosondą), dokładność rzędu 1–2 m. Mapa nie służy do nawigacji.',
   pod1: 'Pod rynną jeziora leży kopalna dolina rzeczna o przebiegu północ–południe, z interglacjału mazowieckiego.',
   pod2: 'Jej dno, wyścielone piaskami dawnej rzeki, leży na ok. 60 m n.p.m. — ok. 50 m pod dzisiejszym lustrem i ok. 20 m pod najgłębszym miejscem jeziora.',
@@ -960,32 +971,32 @@ function fakty3() { const p = poz3, e = $('st-fakty'); if (!e) return; if (p > G
 function spuscStan() { const b = $('st-spusc'), t = poz3 > 1 ? '▲ Napełnij jezioro' : '▼ Spuść wodę'; if (b.textContent !== t) b.textContent = t; }
 function poziom3(p, zProgramu) { poz3 = ogr(p, 0, POD_MAX); if (zProgramu) $('st-suwak').value = poz3.toFixed(1); const sucho = poz3 >= GL_MAX - 0.05, pod = poz3 > GL_MAX + 0.3, ha = sucho ? null : haPrzy(poz3);
   $('st-ile').textContent = poz3 < 0.05 ? 'pełne jezioro' : pod ? 'pod dnem · ' + Math.round(poz3) + ' m pod lustrem' : sucho ? 'suche dno' : 'woda niżej o ' + fmt(poz3, 1) + ' m';
-  $('st-ha').textContent = pod ? 'przekrój: pod rynną leży dolina dawnej rzeki' : (ha == null ? '' : 'lustro ' + ha + ' ha') + (miejsce ? (ha == null ? '' : ' · ') + (miejsce.naj ? 'najgłębsze miejsce' : 'toń ' + miejsce.n) : '');
+  $('st-ha').textContent = pod ? 'przekrój: pod rynną leży dolina dawnej rzeki' : (ha == null ? '' : 'lustro ' + ha + ' ha') + (miejsce ? (ha == null ? '' : ' · ') + (miejsce.naj ? 'najgłębsze miejsce' : tonNapis(miejsce)) : '');
   $('st-suwak').setAttribute('aria-valuetext', pod ? 'pod dnem, ' + Math.round(poz3) + ' metrów pod lustrem' : sucho ? 'suche dno' : 'woda niżej o ' + fmt(poz3, 1) + ' metra'); if (!anim3) spuscStan(); clearTimeout(tFakty); tFakty = setTimeout(fakty3, anim3 ? 250 : 90); brudne = true; if (!anim3) odsw3(500); if (lotN && poz3 > GL_MAX + 0.5) lotStop(); }
 $('st-suwak').addEventListener('input', e => { anim3 = null; poziom3(+e.target.value); });
 const plyn3 = cel => { if (Math.abs(cel - poz3) < 0.05) return; if (spokojnie) { poziom3(cel, true); return; } anim3 = {t0: performance.now(), od: poz3, doP: cel, czas: 2500 + 6500 * Math.abs(cel - poz3) / GL_MAX}; t3 = 0; if (!kl3) kl3 = requestAnimationFrame(petla3); };
 $('st-spusc').onclick = () => { const cel = poz3 > 1 ? 0 : GL_MAX; $('st-spusc').textContent = cel ? '▲ Napełnij jezioro' : '▼ Spuść wodę'; plyn3(cel); };
 $('st-widok').onclick = () => { if (s3 === 'brak') return; if (lotN) lotStop(); lotChce = false; widok6 = plaski() && widok6 === 'gora' ? '3d' : 'gora'; if (widok6 === '3d' && !S3) laduj3D(); widokStan(); if (!plaski() && miejsce) pokazMiejsce(miejsce, true); };
 // miejsce na jeziorze (toń albo najgłębsze miejsce): w 3D kamera leci nad nie i znacznik staje pośrodku kadru (kamera patrzy dokładnie w ten punkt); z góry – kadr mapy i pierścień
-function pokazMiejsce(m, cicho) { if (lotN) lotStop(); miejsce = m; pom2 = null; mzNa(m); poziom3(poz3, true); tonieStan(); brudne = true; znacznik(m ? (m.naj ? m.n : 'toń ' + m.n) : ''); if (!m) $('znacznik').hidden = true;
+function pokazMiejsce(m, cicho) { if (lotN) lotStop(); miejsce = m; pom2 = null; mzNa(m); poziom3(poz3, true); tonieStan(); brudne = true; znacznik(m ? tonNapis(m) : ''); if (!m) $('znacznik').hidden = true;
   if (S3 && !plaski()) { const O = S3.O; O.ruszona = true; let x1, z1, r1, th1 = null, ph1 = null; if (m) { [x1, z1] = naModelXZ(m.p); r1 = 2.6; } else { const d = S3.dom(), q = S3.kadr(d.th, d.ph); x1 = q.x; z1 = q.z; r1 = q.r; th1 = d.th; ph1 = d.ph; }
     lot3 = {t0: performance.now(), czas: spokojnie ? 1 : 1100, x0: O.cel.x, z0: O.cel.z, r0: O.r, x1, z1, r1, th0: O.th, ph0: O.ph, th1, ph1, zn: m ? m.n : ''}; t3 = 0; odsw3(4000); if (!kl3) kl3 = requestAnimationFrame(petla3); } }
 // widok z góry w rozdziale 6: pierścień wybranego miejsca i odczyt głębokości po dotknięciu
 function naMapieSam(s) { if ((s.tryb || 0) > 0.5 || !MAPA.Post) return; const P = MAPA.Post, G = MAPA.ROst;
-  if (miejsce) { const q = P(miejsce.p); ctx.save(); ctx.beginPath(); ctx.arc(q[0], q[1], 13, 0, 7); ctx.lineWidth = 5; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.lineWidth = 3; ctx.strokeStyle = KOL.akc; ctx.stroke(); ctx.restore(); pigulka(ctx, q[0], q[1] - 30, miejsce.naj ? miejsce.n : 'toń ' + miejsce.n, {kot: 's', ogr: G, kol: '#fff', tlo: KOL.akc, obw: '#fff'}); }
+  if (miejsce) { const q = P(miejsce.p); ctx.save(); ctx.beginPath(); ctx.arc(q[0], q[1], 13, 0, 7); ctx.lineWidth = 5; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.lineWidth = 3; ctx.strokeStyle = KOL.akc; ctx.stroke(); ctx.restore(); pigulka(ctx, q[0], q[1] - 30, tonNapis(miejsce), {kot: 's', ogr: G, kol: '#fff', tlo: KOL.akc, obw: '#fff'}); }
   if (pom2) { const q = P(pom2.p); ctx.save(); ctx.beginPath(); ctx.arc(q[0], q[1], 5, 0, 7); ctx.fillStyle = '#c8501e'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.restore(); pigulka(ctx, q[0], q[1] - 22, pom2.t, {kot: 's', ogr: G, kol: '#fff', tlo: '#c8501e', obw: '#fff'}); } }
 function pomiar2(x, y) { if (!samWl || !plaski() || !MAPA.ok || !MAPA.odwOst || poz3 > GL_MAX + 4) return; const q = MAPA.odwOst([x, y]), kx = Math.floor(q[0]), ky = Math.floor(q[1]); if (kx < 0 || ky < 0 || kx >= MAPA.w || ky >= MAPA.h) return; const i = ky * MAPA.w + kx, jez = MAPA.ml[i] === 1, gl = -MAPA.Hl[i];
   const t = !jez ? 'ląd – dotknij wody albo dna' : Math.hypot(q[0] - MOST[0], q[1] - MOST[1]) < 6 ? 'przesmyk pod mostem · ok. 30–40 cm' : jednaLiczba(gl) || 'głębokość ' + fmt(Math.max(0, gl), 1) + ' m';
   pom2 = {p: q, t, kon: performance.now() + 7000}; pomTekst = t; brudne = true; }
-// lista toni (arkusz w górę w rozdziale 6): całe jezioro, najgłębsze miejsce, 28 nazw
+// lista toni (arkusz w górę w rozdziale 6): całe jezioro, najgłębsze miejsce, tonie Jasienia, pod nagłówkiem tonie Obrowa Dużego (od 21.12.2026)
 { const t = $('p-tonie'); dod(t, 'h3', '', 'Tonie rybackie i miejsca'); const L = dod(t, 'div', 'lista');
   const guz = (napis, m, kl) => { const b = dod(L, 'button', kl || '', napis); b.type = 'button'; b.onclick = () => { opusc(); trescBok = null; pokazMiejsce(m); }; b.m = m; return b; };
   { const b = dod(L, 'button', 'szer', '✈ Lot nad jeziorem'); b.type = 'button'; b.id = 'st-lot'; b.onclick = () => { opusc(); trescBok = null; lotStart(); }; }      // E2: pierwsza pozycja nad listą toni; w zajawce limit 5 kontrolek jest wyczerpany
-  guz('↺ Całe jezioro', null, 'szer'); guz('★ Najgłębsze miejsce · ' + GLM + ' m', NAJ, 'szer'); TONIE.forEach(q => guz(q.n, {n: q.n, p: q.p}));
+  guz('↺ Całe jezioro', null, 'szer'); guz('★ Najgłębsze miejsce · ' + GLM + ' m', NAJ, 'szer'); TONIE.forEach((q, i) => { if (q.ob && !(TONIE[i - 1] || {}).ob) dod(L, 'p', 'jez', 'Jezioro Obrowo Duże'); guz(q.n, q); });
   dod(t, 'p', '', PAGE.ton1 + ' ' + PAGE.ton2 + ' ' + PAGE.ton3); dod(t, 'p', '', '').id = 'st-fakty';
   dod(t, 'h4', '', 'Pod dnem'); dod(t, 'p', '', PAGE.zaDnem + ' ' + PAGE.pod1 + ' ' + PAGE.pod2 + ' ' + PAGE.pod3);
-  dod(t, 'h4', '', 'Skąd to wiemy?'); dod(t, 'p', 'zr', PAGE.przew + ' ' + PAGE.linie + ' ' + PAGE.most + ' ' + NOTA_GL + ' ' + PAGE.ton4 + (PAGE.okol ? ' ' + PAGE.okol : '')); dod(t, 'p', 'zr', PAGE.podZr + ' Lista toni: rycina rybacka (opis na stronie).'); }
-function tonieStan() { $('p-tonie').querySelectorAll('.lista button').forEach(b => b.id === 'st-lot' || b.setAttribute('aria-pressed', (b.m && miejsce && b.m.n === miejsce.n) ? 'true' : 'false')); }
+  dod(t, 'h4', '', 'Skąd to wiemy?'); dod(t, 'p', 'zr', PAGE.przew + ' ' + PAGE.linie + ' ' + PAGE.most + ' ' + NOTA_GL + ' ' + PAGE.ton4 + (PAGE.okol ? ' ' + PAGE.okol : '')); dod(t, 'p', 'zr', PAGE.podZr + ' Lista toni: mapka rybacka z numerami i słownik nazw toni G. Surmy (1990); Obrowo Duże – rycina z tej książki, s. 162, wpasowana w brzeg (ok. ±30–40 m).'); }
+function tonieStan() { $('p-tonie').querySelectorAll('.lista button').forEach(b => b.id === 'st-lot' || b.setAttribute('aria-pressed', (b.m && b.m === miejsce) ? 'true' : 'false')); }
 
 // ====================================================================================================================
 // ETAP E2 (04.12.2026): suwak lat · lupa przekroju · powiększanie mapy z góry · lot nad jeziorem
@@ -1016,7 +1027,7 @@ const mzV = m => { const w = (VC[2] - VC[0]) / m.z / 2, h = (VC[3] - VC[1]) / m.
 const mzMax = () => (MAPA.k0 ? ogr(POW_MAX / (plotno.width / (plotno.clientWidth || 1)) / MAPA.k0, 1, 5) : 5);      // nie dalej niż 1 piksel modelu = 4 piksele urządzenia (granica ostrości danych)
 // granice: nie da się pomniejszyć poniżej całości ani wyjechać kadrem poza mapę
 function mzOgr(m) { m.z = ogr(m.z, 1, mzMax()); const k0 = MAPA.k0, G = MAPA.RR; if (!k0 || !G) return m; let hw = G.w / 2 / (k0 * m.z), hh = G.h / 2 / (k0 * m.z); if (MAPA.obOst) [hw, hh] = [hh, hw];
-  m.x = 2 * hw >= VC[2] - VC[0] ? MZ0.x : ogr(m.x, VC[0] + hw, VC[2] - hw); m.y = 2 * hh >= VC[3] - VC[1] ? MZ0.y : ogr(m.y, VC[1] + hh, VC[3] - hh); return m; }
+  m.x = 2 * hw >= VC[2] - VC[0] ? MZ0.x : ogr(m.x, VC[0] + hw, VC[2] - hw); m.y = 2 * hh >= VC[3] - VC[1] ? MZ0.y : ogr(m.y, VC[1] + hh, Math.max(VC[3], VD) - hh); return m; }
 const mzOdw = (m, fx, fy) => { const G = MAPA.RR, k = MAPA.k0 * m.z, dx = (fx - G.x - G.w / 2) / k, dy = (fy - G.y - G.h / 2) / k; return MAPA.obOst ? [m.x - dy, m.y + dx] : [m.x + dx, m.y + dy]; };
 function mzKrok() { const dz = MZc.z - MZ.z, dx = MZc.x - MZ.x, dy = MZc.y - MZ.y; if (Math.abs(dz) < 0.003 && Math.abs(dx) + Math.abs(dy) < 0.4) { MZ.z = MZc.z; MZ.x = MZc.x; MZ.y = MZc.y; mzT = 0; return; }
   const n = performance.now(), e = spokojnie ? 1 : Math.min(1, (mzT ? Math.min(100, n - mzT) : 16) / 1000 * 8); mzT = n; MZ.z += dz * e; MZ.x += dx * e; MZ.y += dy * e; brudne = true; }

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Głębia czasu, wydanie 1a1fff36 z 2026-12-24 (próba); źródło: ekajaki-cowork/wiedza/kronika-lupawska/strona -->
+<meta name="robots" content="noindex, nofollow">
+<title>Głębia czasu Łupawska</title>
+<meta name="description" content="Dzieje wsi Łupawsko i Jeziora Jasień na Kaszubach opowiedziane jako zanurzenie: głębokość to czas, przejrzystość wody to pewność źródeł. Po drodze 21 znalezisk do oceny: ile w nich prawdy.">
+<meta name="theme-color" content="#0e3a44">
+<meta property="og:title" content="Głębia czasu. Dzieje Łupawska">
+<meta property="og:description" content="Zanurz się w Jeziorze Jasień: od roku 2026 na powierzchni do lądolodu na dnie, 32,2 m niżej.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e3a44'/%3E%3Cpath d='M32 14 46 30 32 50 18 30Z' fill='none' stroke='%23ffc45c' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M18 30h28' stroke='%23ffc45c' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="kroje/kroje.css?w=1a1fff36">
+<link rel="stylesheet" href="styl.css?w=1a1fff36">
+</head>
+<body>
+
+<canvas id="woda" aria-hidden="true"></canvas>
+
+<header class="powierzchnia" id="powierzchnia">
+  <div class="niebo" aria-hidden="true">
+    <svg class="las" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 120V80L9 46L18 84L25 54L32 70L41 22L50 70L58 54L66 70L76 30L86 70L94 54L102 84L109 22L116 70L124 22L132 70L142 54L152 76L159 22L166 76L175 30L184 76L191 22L198 80L206 54L214 76L223 54L232 70L239 22L246 76L256 22L266 84L275 30L284 84L293 38L302 76L310 46L318 70L327 22L336 84L345 30L354 80L361 54L368 84L376 38L384 76L394 30L404 70L411 22L418 80L427 38L436 84L446 54L456 70L465 30L474 70L481 38L488 84L497 30L506 80L513 30L520 80L528 22L536 70L546 54L556 76L565 46L574 76L584 30L594 84L601 46L608 84L618 22L628 80L636 30L644 80L654 38L664 84L672 46L680 70L688 46L696 76L704 54L712 84L720 38L728 80L735 46L742 84L751 22L760 80L768 22L776 70L786 22L796 84L806 30L816 84L823 30L830 84L837 46L844 70L852 30L860 76L867 38L874 70L881 54L888 76L895 38L902 70L909 46L916 84L924 38L932 80L941 30L950 70L957 30L964 84L974 30L984 80L991 46L998 70L1007 38L1016 84L1024 22L1032 70L1040 22L1048 80L1056 22L1064 70L1073 54L1082 80L1091 46L1100 80L1108 22L1116 80L1124 22L1132 76L1140 30L1148 76L1156 22L1164 84L1173 54L1182 70L1191 30L1200 80L1200 120Z"/></svg>
+  </div>
+  <div class="wstep">
+    <p class="nadtytul">Łupawsko nad Jeziorem Jasień · Kaszuby</p>
+    <h1 id="tytul">Głębia czasu</h1>
+    <p class="podtytul" id="podtytul"></p>
+    <p class="akapit" id="wstep-akapit"></p>
+    <a class="przycisk glowny" href="#w1" id="zanurz">Zanurz się <span aria-hidden="true">↓</span></a>
+    <ol class="zasady" id="zasady"></ol>
+  </div>
+  <nav class="rdzen" id="rdzen" aria-label="Przekrój zanurzenia: warstwy od powierzchni do dna"></nav>
+  <svg class="tafla" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path class="fala f1" d="M0 22c50-12 100-12 150 0s100 12 150 0 100-12 150 0 100 12 150 0 100-12 150 0 100 12 150 0 100-12 150 0 100 12 150 0V40H0Z"/><path class="fala f2" d="M0 28c60-10 120-10 180 0s120 10 180 0 120-10 180 0 120 10 180 0 120-10 180 0 120 10 180 0 120-10 120-4V40H0Z"/></svg>
+</header>
+
+<main id="glebia"></main>
+
+<section class="dno" id="dziennik" aria-labelledby="dziennik-tytul">
+  <div class="dno-tresc">
+    <p class="znacznik">32,2 m · dno</p>
+    <div class="blysk" id="blysk" aria-hidden="true"></div>
+    <h2 id="dziennik-tytul"></h2>
+    <p class="akapit" id="dziennik-akapit"></p>
+    <div class="wynik" id="wynik"></div>
+    <div class="gablota" id="gablota" aria-label="Znaleziska"></div>
+    <h3>Czego jeszcze nie wiadomo</h3>
+    <ul class="luki" id="luki"></ul>
+    <div class="na-koniec">
+      <a class="przycisk glowny" href="#powierzchnia">Wynurz się <span aria-hidden="true">↑</span></a>
+      <button class="przycisk" type="button" id="od-nowa">Zacznij od nowa</button>
+    </div>
+    <p class="stopka"><b>Wersja próbna z 2026-12-24, wydanie 1a1fff36.</b> Opowieść powstała z Kroniki Łupawskiej (wersja pierwsza, grudzień 2026), opartej na opracowaniu źródeł. Sylwetka jeziora pochodzi z własnej mapy batymetrycznej.</p>
+  </div>
+</section>
+
+<aside class="przyrzad" id="przyrzad" aria-label="Przyrządy nurka">
+  <div class="skala" aria-hidden="true"><div class="skala-tor" id="skala-tor"></div><div class="skala-znak" id="skala-znak"></div></div>
+  <div class="odczyty">
+    <div class="odczyt"><span class="etykieta">Głębokość</span><span class="wartosc" id="o-glebokosc">0,0 m</span></div>
+    <div class="odczyt"><span class="etykieta">Czas</span><span class="wartosc" id="o-rok">2026</span></div>
+    <div class="odczyt"><span class="etykieta">Przejrzystość źródeł</span><span class="wartosc kropki" id="o-przejrz" role="img" aria-label="4 na 5">●●●●○</span></div>
+    <div class="odczyt"><span class="etykieta">Znaleziska</span><span class="wartosc" id="o-znal">0 / 21</span></div>
+    <div class="mapka">
+      <svg id="mapka" aria-hidden="true"></svg>
+      <span class="etykieta" id="o-miejsce"></span>
+    </div>
+  </div>
+</aside>
+<div class="pion" id="pion" aria-hidden="true"><span id="pion-znak"></span></div>
+
+<dialog class="karta" id="karta" aria-labelledby="karta-nazwa">
+  <form method="dialog" class="karta-zamknij"><button type="submit" aria-label="Zamknij kartę">×</button></form>
+  <div class="karta-rysunek" id="karta-rysunek" aria-hidden="true"></div>
+  <p class="znacznik" id="karta-rok"></p>
+  <h3 id="karta-nazwa"></h3>
+  <p id="karta-opis"></p>
+  <p class="pytanie">Ile w tym prawdy?</p>
+  <div class="odpowiedzi" id="karta-odpowiedzi"></div>
+  <dl class="sciaga" id="karta-sciaga">
+    <div><dt>Pewne</dt><dd>przeczytany dokument, skan albo dwa niezależne źródła</dd></div>
+    <div><dt>Prawdopodobne</dt><dd>jedno opracowanie albo wniosek z dat</dd></div>
+    <div><dt>Podanie</dt><dd>opowieść, której nic nie potwierdza</dd></div>
+    <div><dt>Nie wiadomo</dt><dd>źródła milczą albo nikt ich jeszcze nie czytał</dd></div>
+  </dl>
+  <div class="werdykt" id="karta-werdykt" aria-live="polite"></div>
+</dialog>
+
+<script src="jezioro.js?w=1a1fff36"></script>
+<script src="rysunki.js?w=1a1fff36"></script>
+<script src="dane.js?w=1a1fff36"></script>
+<script src="silnik.js?w=1a1fff36"></script>
+</body>
+</html>

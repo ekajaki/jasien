@@ -1,0 +1,260 @@
+/* Głębia czasu — Łupawsko (R-491). Jeden świat: nad wodą jasno, pod wodą ciemno; strona celowo ma jeden motyw. */
+:root {
+  /* układ: po lewej kolumna tekstu, na środku pole znalezisk, przy prawej krawędzi stały przyrząd nurka */
+  color-scheme: dark;
+  --dno: #04121a;          /* tło awaryjne, gdy płótno jeszcze nie rysuje */
+  --kosc: #f1e8d0;         /* tekst pod wodą */
+  --kosc-przygasla: #b9bfae;
+  --lampa: #ffc45c;        /* jedyny akcent: światło lampy, znaleziska, przyciski */
+  --niebo: #e3ebe4;        /* nad wodą */
+  --bor: #143a33;          /* las i tekst nad wodą */
+  --szklo: rgba(4, 24, 32, .72);
+  --linia: rgba(241, 232, 208, .22);
+  --pewne: #93ecc6;
+  --prawdopodobne: #b9d9ff;
+  --podanie: #f0c0f3;
+  --niewiadomo: #cdd7da;
+  --tytul: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --tekst: "Spectral", "Iowan Old Style", Georgia, serif;
+  --przyrzad: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --bok: clamp(18px, 7vw, 110px);
+  --szer-tekstu: 34rem;
+  --szer-przyrzadu: 216px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+html:has(dialog[open]) { overflow: hidden; }
+body {
+  margin: 0; background: var(--dno); color: var(--kosc);
+  font-family: var(--tekst); font-size: 1.08rem; line-height: 1.62;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+#woda { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
+header, main, .dno { position: relative; z-index: 1; }
+h1, h2, h3 { font-family: var(--tytul); font-weight: 600; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--lampa); outline-offset: 3px; border-radius: 4px; }
+
+.znacznik, .nadtytul, .etykieta {
+  font-family: var(--przyrzad); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase;
+}
+
+/* ---------- nad wodą ---------- */
+.powierzchnia { background: linear-gradient(#f2efe2 0%, var(--niebo) 55%, #c5d8d0 100%); color: var(--bor); padding: clamp(28px, 6vh, 64px) var(--bok) 0; }
+.powierzchnia :focus-visible { outline-color: var(--bor); }
+.niebo { position: absolute; left: 0; right: 0; bottom: 14px; height: clamp(56px, 12vh, 110px); pointer-events: none; }
+.las { width: 100%; height: 100%; display: block; fill: var(--bor); opacity: .92; }
+.powierzchnia { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 330px); gap: clamp(20px, 5vw, 80px); align-items: start; }
+.wstep { position: relative; max-width: 50rem; padding-bottom: clamp(120px, 17vh, 170px); z-index: 1; }
+/* rdzeń czasu: przekrój zanurzenia */
+.rdzen { position: relative; z-index: 1; display: flex; flex-direction: column; height: clamp(470px, 68vh, 620px); margin-top: .4rem; }
+.rdzen-w, .rdzen-dno { display: grid; grid-template-columns: 3.4rem 34px minmax(0, 1fr); gap: 10px; text-decoration: none; color: var(--bor); min-height: 32px; flex: 1 1 0; }
+.rdzen-dno { flex: 0 0 26px; }
+.rdzen-m { font-family: var(--przyrzad); font-size: .66rem; letter-spacing: .06em; text-align: right; line-height: 1; transform: translateY(-.35em); color: #3d6259; }
+.rdzen-pas { position: relative; border-left: 1.5px solid var(--bor); border-right: 1.5px solid var(--bor); border-top: 1px solid rgba(241, 232, 208, .35); }
+.rdzen-pas::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(241, 232, 208, .55) 0 1.5px, transparent 1.5px 6px); opacity: calc(var(--metne, 0) * .9); }
+.rdzen-w:first-child .rdzen-pas { border-top: 1.5px solid var(--bor); }
+.rdzen-dno .rdzen-pas { background: #dff1f6; border-bottom: 1.5px solid var(--bor); }
+.rdzen-o { font-size: .8rem; line-height: 1.15; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+.rdzen-o b { font-family: var(--przyrzad); font-weight: 500; font-size: .68rem; letter-spacing: .06em; }
+.rdzen-w:hover .rdzen-o { text-decoration: underline; }
+.nadtytul { color: #3d6259; margin-bottom: 1.1rem; }
+.powierzchnia h1 { font-style: italic; font-size: clamp(3.2rem, 9.4vw, 7rem); line-height: .86; letter-spacing: -.02em; color: var(--bor); }
+.podtytul { font-family: var(--tytul); font-size: clamp(1.3rem, 2.3vw, 1.7rem); line-height: 1.25; margin-top: 1rem; max-width: 34ch; font-weight: 500; }
+.powierzchnia .akapit { margin-top: .8rem; max-width: 62ch; }
+.powierzchnia .przycisk { margin-top: 1.3rem; }
+.zasady { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; counter-reset: z; }
+.zasady li { counter-increment: z; border-top: 2px solid var(--bor); padding-top: .7rem; font-size: .98rem; line-height: 1.45; }
+.zasady li::before { content: "0" counter(z); font-family: var(--przyrzad); font-size: .74rem; letter-spacing: .14em; color: #3d6259; display: block; margin-bottom: .25rem; }
+.zasady b { font-family: var(--tytul); font-size: 1.28rem; font-weight: 600; display: block; line-height: 1.15; margin-bottom: .2rem; }
+.tafla { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 40px; display: block; }
+.fala.f1 { fill: #3f8a84; opacity: .55; }
+.fala.f2 { fill: #2a7572; }
+
+.przycisk {
+  display: inline-flex; align-items: center; gap: .6em; font-family: var(--przyrzad); font-size: .86rem; letter-spacing: .12em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer; padding: .95em 1.5em; border-radius: 999px; border: 1.5px solid currentColor; background: transparent; color: inherit;
+  transition: transform .2s ease, background-color .2s ease, color .2s ease;
+}
+.przycisk.glowny { background: var(--bor); color: #f2efe2; border-color: var(--bor); }
+.przycisk:hover { transform: translateY(2px); }
+.dno .przycisk.glowny { background: var(--lampa); color: #1b1503; border-color: var(--lampa); }
+
+/* ---------- warstwy ---------- */
+.warstwa { position: relative; padding: 17vh var(--bok) 21vh; min-height: 118vh; }
+.warstwa + .warstwa { border-top: 1px dashed var(--linia); }
+.tresc { max-width: var(--szer-tekstu); position: relative; }
+.warstwa .znacznik { color: var(--lampa); display: flex; gap: .4em 1.1em; flex-wrap: wrap; }
+.warstwa .znacznik .kropki { letter-spacing: .2em; color: var(--kosc); }
+.warstwa h2 { font-size: clamp(2.3rem, 5.4vw, 4.1rem); line-height: .98; margin: .6rem 0 1rem; font-style: italic; letter-spacing: -.01em; }
+.zajawka { font-family: var(--tytul); font-size: clamp(1.35rem, 2.3vw, 1.72rem); line-height: 1.28; font-weight: 500; color: #fff8e6; margin-bottom: 1.3rem; }
+.tresc p + p { margin-top: .9rem; }
+.przejrz { margin-top: 1.5rem; padding: .8rem 1rem; border-left: 2px solid var(--lampa); background: rgba(4, 24, 32, .38); font-size: .96rem; line-height: 1.5; }
+.przejrz .etykieta { display: block; color: var(--lampa); margin-bottom: .25rem; }
+.przejrz .kropki { letter-spacing: .2em; margin-left: .6em; color: var(--kosc); }
+
+.fakty { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--linia); }
+.fakty li { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: .2rem 1rem; padding: .7rem 0; border-bottom: 1px solid var(--linia); font-size: .98rem; line-height: 1.45; }
+.fakty .rok { font-family: var(--przyrzad); font-size: .84rem; color: var(--kosc); padding-top: .15rem; font-variant-numeric: tabular-nums; }
+.pewnosc { display: inline-flex; align-items: center; gap: .45em; font-family: var(--przyrzad); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; margin-top: .3rem; white-space: nowrap; }
+.pewnosc::before { content: ""; width: .62em; height: .62em; border-radius: 50%; background: currentColor; }
+.p-pewne { color: var(--pewne); }
+.p-prawdopodobne { color: var(--prawdopodobne); }
+.p-podanie { color: var(--podanie); }
+.p-nie-wiadomo { color: var(--niewiadomo); }
+.p-nie-wiadomo::before { background: transparent; border: 1.5px solid currentColor; }
+
+/* ---------- znaleziska ---------- */
+.pole { position: absolute; top: 0; bottom: 0; left: calc(var(--bok) + var(--szer-tekstu) + 3vw); right: calc(var(--szer-przyrzadu) + 44px); pointer-events: none; }
+.znalezisko {
+  position: absolute; pointer-events: auto; width: clamp(92px, 9.5vw, 132px); aspect-ratio: 1; border-radius: 50%; padding: 15%;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 196, 92, .2), rgba(255, 196, 92, 0) 68%);
+  border: 1.5px solid rgba(255, 196, 92, .75); color: var(--kosc); cursor: pointer;
+  animation: kolysanie 7s ease-in-out infinite alternate, blask 2.8s ease-in-out infinite;
+  transition: transform .25s ease, border-color .25s ease;
+}
+.znalezisko svg { position: absolute; inset: 17%; width: 66%; height: 66%; display: block; overflow: visible; }
+.znalezisko:hover { transform: scale(1.08); border-color: var(--lampa); }
+.znalezisko .podpis {
+  position: absolute; left: 50%; top: calc(100% + .55rem); transform: translateX(-50%); width: max-content; max-width: 8.5rem;
+  font-family: var(--przyrzad); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--lampa); text-align: center; line-height: 1.35;
+  background: rgba(4, 24, 32, .55); padding: .15em .5em; border-radius: 6px;
+}
+.znalezisko.zebrane { animation: kolysanie 9s ease-in-out infinite alternate; background: rgba(4, 24, 32, .45); border-color: var(--kolor-oceny, var(--linia)); color: var(--kosc-przygasla); }
+.znalezisko.zebrane .podpis { color: var(--kosc-przygasla); }
+.znalezisko:nth-child(odd) { animation-delay: -3s, -1s; }
+@keyframes kolysanie { from { translate: 0 -10px; rotate: -2.5deg; } to { translate: 0 12px; rotate: 2.5deg; } }
+@keyframes blask { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 196, 92, .0), 0 0 26px 2px rgba(255, 196, 92, .18); } 50% { box-shadow: 0 0 0 9px rgba(255, 196, 92, .07), 0 0 40px 8px rgba(255, 196, 92, .3); } }
+
+/* ---------- przyrząd nurka ---------- */
+.przyrzad {
+  position: fixed; z-index: 5; right: 18px; top: 50%; transform: translateY(-50%); width: var(--szer-przyrzadu);
+  display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; padding: 16px 14px 14px;
+  background: var(--szklo); border: 1px solid var(--linia); border-radius: 14px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  opacity: 0; pointer-events: none; transition: opacity .4s ease;
+}
+.przyrzad.widoczny { opacity: 1; pointer-events: auto; }
+.skala { position: relative; }
+.skala-tor { position: absolute; inset: 0 0 0 12px; border-left: 1px solid var(--kosc-przygasla); }
+.skala-tor span { position: absolute; left: 0; width: 7px; border-top: 1px solid var(--kosc-przygasla); }
+.skala-tor span.gruby { width: 12px; }
+.skala-tor span i { position: absolute; right: 16px; top: -.6em; font-family: var(--przyrzad); font-style: normal; font-size: .6rem; color: var(--kosc-przygasla); }
+.skala-znak { position: absolute; left: 6px; width: 13px; height: 13px; margin-top: -6px; background: var(--lampa); rotate: 45deg; box-shadow: 0 0 14px rgba(255, 196, 92, .7); top: 0; }
+.odczyty { display: grid; gap: 11px; }
+.odczyt { display: grid; gap: 1px; }
+.etykieta { color: var(--kosc-przygasla); font-size: .6rem; }
+.wartosc { font-family: var(--przyrzad); font-size: .96rem; font-weight: 500; color: var(--kosc); font-variant-numeric: tabular-nums; line-height: 1.25; }
+.wartosc.kropki { letter-spacing: .18em; color: var(--lampa); font-size: .9rem; }
+.mapka { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; align-items: end; border-top: 1px solid var(--linia); padding-top: 10px; }
+.mapka svg { width: 44px; height: 128px; display: block; }
+.mapka svg path { fill: rgba(241, 232, 208, .2); stroke: var(--kosc-przygasla); stroke-width: 3; }
+.mapka svg circle.kropka { fill: var(--lampa); }
+.mapka svg circle.fala-m { fill: none; stroke: var(--lampa); stroke-width: 3; animation: puls 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes puls { from { scale: .4; opacity: .9; } to { scale: 2.4; opacity: 0; } }
+
+/* ---------- karta znaleziska ---------- */
+.karta {
+  width: min(31rem, calc(100vw - 28px)); max-height: calc(100vh - 28px); overflow: auto; padding: 1.5rem 1.6rem 1.6rem; border-radius: 16px;
+  background: #07222b; color: var(--kosc); border: 1.5px solid rgba(255, 196, 92, .7); box-shadow: 0 30px 90px rgba(0, 0, 0, .6);
+}
+.karta::backdrop { background: rgba(2, 10, 14, .72); backdrop-filter: blur(3px); }
+.karta-zamknij { position: sticky; top: 0; height: 0; margin: 0; display: flex; justify-content: flex-end; z-index: 2; transform: translate(.9rem, -.9rem); }
+.karta-zamknij button { background: #07222b; border: 0; border-radius: 50%; color: var(--kosc); font-size: 1.7rem; line-height: 1; cursor: pointer; width: 44px; height: 44px; }
+.karta-rysunek { width: 118px; height: 118px; color: var(--lampa); margin: 0 0 .5rem -6px; }
+.karta-rysunek svg { width: 100%; height: 100%; }
+.karta .znacznik { color: var(--lampa); }
+.karta h3 { font-size: 2rem; font-style: italic; line-height: 1.05; margin: .25rem 0 .7rem; }
+.pytanie { font-family: var(--tytul); font-size: 1.35rem; font-weight: 600; margin-top: 1.2rem; }
+.odpowiedzi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: .7rem; }
+.odpowiedzi button {
+  font-family: var(--przyrzad); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; padding: .85em .6em; border-radius: 10px; cursor: pointer;
+  background: rgba(241, 232, 208, .06); color: var(--kosc); border: 1.5px solid var(--linia); transition: background-color .2s ease, border-color .2s ease;
+}
+.odpowiedzi button:hover:not(:disabled) { border-color: var(--lampa); background: rgba(255, 196, 92, .12); }
+.odpowiedzi button:disabled { cursor: default; opacity: .5; }
+.odpowiedzi button.trafna { opacity: 1; border-color: var(--kolor); color: var(--kolor); background: rgba(241, 232, 208, .1); }
+.odpowiedzi button.chybiona { opacity: 1; border-style: dashed; text-decoration: line-through; }
+.sciaga { margin: .9rem 0 0; display: grid; gap: .3rem; font-size: .88rem; line-height: 1.35; color: var(--kosc-przygasla); }
+.sciaga div { display: grid; grid-template-columns: 8.2rem minmax(0, 1fr); gap: .6rem; }
+.sciaga dt { font-family: var(--przyrzad); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--kosc); padding-top: .15em; }
+.sciaga dd { margin: 0; }
+.sciaga[hidden] { display: none; }
+.werdykt { margin-top: 1rem; font-size: 1rem; line-height: 1.5; scroll-margin: 12px; }
+.werdykt:empty { display: none; }
+.werdykt b { font-family: var(--tytul); font-size: 1.3rem; display: block; margin-bottom: .2rem; }
+.werdykt .przycisk { margin-top: 1rem; color: var(--lampa); }
+.odsylacz { margin-top: .9rem; }
+.odsylacz a { color: var(--lampa); font-weight: 500; text-underline-offset: .2em; }
+.odsylacz small { display: block; color: var(--kosc-przygasla); font-size: .86rem; margin-top: .15rem; }
+
+/* ---------- dno ---------- */
+.dno { padding: 20vh calc(var(--szer-przyrzadu) + 60px) 16vh var(--bok); border-top: 1px dashed var(--linia); }
+.blysk { width: clamp(110px, 16vw, 190px); aspect-ratio: 1; color: #e8f6ff; margin: 0 0 1.4rem -10px; filter: drop-shadow(0 0 18px rgba(190, 230, 255, .75)); animation: blysk-dna 3.4s ease-in-out infinite; }
+.blysk svg { width: 100%; height: 100%; display: block; }
+@keyframes blysk-dna { 0%, 100% { filter: drop-shadow(0 0 10px rgba(190, 230, 255, .45)); rotate: -3deg; } 50% { filter: drop-shadow(0 0 34px rgba(210, 240, 255, .95)); rotate: 3deg; } }
+.dno-tresc { max-width: 54rem; }
+.dno .znacznik { color: var(--lampa); }
+.dno h2 { font-size: clamp(2.6rem, 6.5vw, 5rem); font-style: italic; line-height: .95; margin: .6rem 0 1.1rem; }
+.dno .akapit { max-width: 62ch; }
+.wynik { margin: 1.8rem 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.wynik div { border-top: 2px solid var(--lampa); padding-top: .6rem; }
+.wynik .liczba { font-family: var(--tytul); font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 600; line-height: 1; display: block; }
+.wynik .ranga { font-family: var(--tytul); font-size: clamp(1.5rem, 3vw, 2.1rem); font-style: italic; font-weight: 600; line-height: 1.05; display: block; }
+.wynik small { font-size: .9rem; color: var(--kosc-przygasla); display: block; margin-top: .3rem; line-height: 1.4; }
+.gablota { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 10px; margin: 1.4rem 0 2.2rem; }
+.gablota button { font: inherit; cursor: pointer; background: none; }
+.gablota a, .gablota button { aspect-ratio: 1; border: 1px solid var(--linia); border-radius: 12px; padding: 16%; color: rgba(241, 232, 208, .3); display: block; position: relative; text-decoration: none; width: 100%; }
+.gablota a svg, .gablota button svg { width: 100%; height: 100%; display: block; }
+.gablota .jest { color: var(--kosc); border-color: var(--kolor-oceny, var(--lampa)); background: rgba(4, 24, 32, .4); }
+.gablota .trafione::after { content: ""; position: absolute; right: 7px; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--pewne); }
+.dno h3 { font-size: 1.7rem; font-style: italic; margin-bottom: .6rem; }
+.luki { margin: 0 0 2rem; padding: 0; list-style: none; max-width: 62ch; }
+.luki li { padding: .6rem 0 .6rem 1.4rem; border-bottom: 1px solid var(--linia); position: relative; }
+.luki li::before { content: "?"; position: absolute; left: 0; font-family: var(--przyrzad); color: var(--niewiadomo); }
+.na-koniec { display: flex; flex-wrap: wrap; gap: 12px; }
+.pion { display: none; }
+.stopka { margin-top: 2.4rem; font-size: .88rem; color: var(--kosc-przygasla); max-width: 62ch; }
+
+/* ---------- wąskie ekrany ---------- */
+@media (max-width: 1240px) {
+  .pole { position: relative; left: auto; right: auto; top: auto; bottom: auto; display: flex; flex-wrap: wrap; gap: 44px 26px; margin: 2.2rem 0 2.6rem; padding-bottom: 1.8rem; }
+  .znalezisko { position: relative; left: auto !important; top: auto !important; width: 108px; }
+}
+@media (max-width: 1080px) {
+  /* przyrząd jako pasek u góry: nie zasłania tekstu */
+  .przyrzad { top: 0; right: 0; left: 0; transform: none; width: auto; border-radius: 0; border-width: 0 0 1px; padding: 8px var(--bok) 8px; display: block; }
+  .skala, .mapka { display: none; }
+  .odczyty { grid-template-columns: repeat(4, auto); justify-content: space-between; align-items: end; gap: 10px; }
+  .odczyt:nth-child(3) .etykieta { font-size: 0; }
+  .odczyt:nth-child(3) .etykieta::after { content: "Przejrzystość"; font-size: .6rem; }
+  .wartosc { font-size: .9rem; }
+  .dno { padding-right: var(--bok); }
+  .zasady { grid-template-columns: 1fr; gap: 10px; }
+  .warstwa { scroll-margin-top: 56px; }
+  /* cienki głębokościomierz przy prawej krawędzi */
+  .pion { display: block; position: fixed; z-index: 4; right: 5px; top: 74px; bottom: 26px; width: 2px; background: var(--linia); opacity: 0; transition: opacity .4s ease; }
+  .pion.widoczny { opacity: 1; }
+  .pion span { position: absolute; left: -4px; width: 10px; height: 10px; margin-top: -5px; rotate: 45deg; background: var(--lampa); box-shadow: 0 0 10px rgba(255, 196, 92, .7); }
+}
+@media (max-width: 760px) {
+  body { font-size: 1.02rem; }
+  .powierzchnia { grid-template-columns: 1fr; }
+  .rdzen { display: none; }
+  .wynik { grid-template-columns: 1fr; }
+  .warstwa { padding: 13vh var(--bok) 15vh; min-height: 0; }
+  .fakty li { grid-template-columns: 1fr; }
+  .karta { padding: 1.1rem 1.1rem 1.2rem; }
+  .karta-rysunek { width: 64px; height: 64px; margin-left: 0; }
+  .karta h3 { font-size: 1.6rem; }
+  .sciaga div { grid-template-columns: 1fr; gap: 0; }
+  .blysk { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .znalezisko, .znalezisko.zebrane, .blysk { animation: none; }
+  .mapka svg circle.fala-m { animation: none; opacity: 0; }
+  .przycisk, .znalezisko { transition: none; }
+}

@@ -112,12 +112,15 @@ const Sceny = (() => {
       przyczyna: { co: 'kropla', gdzie: () => z(.44, .77), h: 80, m: 6, obr: 0 } },
 
     { id: 'lampki', tytul: 'Lampki', rok: 'czasy ośrodków wczasowych', ekran: 'Młodzi z całej gminy przyjeżdżają potańczyć', noc: true,
-      kronika: ['r9', 'Łupawsko w Polsce'], skad: 'Grzyby są na zdjęciach od gości (rok i ośrodek nieznane), tańce wspomina wójt w gazecie z 2021 r., a kuter to lata 60. lub 70., według różnych relacji. Jedna mówi o pływającej kawiarence, druga o kawiarni planowanej na wyspie. Kolorowe żarówki to nasze wyobrażenie.',
+      kronika: ['r9', 'Łupawsko w Polsce'], skad: 'Grzyby są na zdjęciach od gości (rok i ośrodek nieznane), tańce wspomina wójt w gazecie z 2021 r., a kuter to lata 60. lub 70., według różnych relacji. Jedna mówi o pływającej kawiarence, druga o kawiarni planowanej na wyspie. Wrak leży w zatoczce po północno-zachodniej stronie wyspy, z drona zasłaniają go drzewa; zdjęcie zrobiliśmy z kajaka. Kolorowe żarówki to nasze wyobrażenie.',
       woda: [1, .16, .40, 20], isk: [1.05, .78, .66], cien: 0, kraw: [1.1, .74, .60], sl: [-.62, .78, .6], przod: 20, kadr: (o, k) => [[0, .39, 1.12], [o[1] - 2.2, .39, 1.12], [o[1] + .1, .70, 1.08], [k, .66, 1.05]],
       sw: [[.42, .785, .115], [.355, .70, .10], [.25, .69, .11], [.12, .80, .14], [.55, .55, .22], [.85, .55, .24]],
       swiatla: (W, t) => [1.25, 1.1, 1, 1, .9, .9].map((m, i) => m * gl(t, 1.7 + i * .42, 2.3 + i * .42) * (i < 2 ? .93 + .07 * Math.sin(t * 3.1 + i) : 1)),
-      lektorka: [{ t: 'Na werandach schną grzyby.', p: 2.3 }, { t: 'Przy wyspie osiada kuter.', p: .6 }, { t: 'Jedni mówią, że miał być kawiarnią.', p: 1.6 }],
-      rysuj(W, t) { const f = gl(t, W.od(1) - 1.4, W.od(1) + 1.5), x = mies(1010, 1130, f), y = mies(1150, 1371, f); if (W.widac(x, y) && t > 2) { O.duszekS('kuter', x, y, 9.5, 40, 27, { min: 0, a: gl(t, 2, 3.4), kol: [.74, .64, .74], obr: Math.sin(t * .8) * .02 * (1 - f) + .07 * gl(t, W.od(1) + 1.0, W.od(1) + 1.9) }); O.duszekS('blask', x + 6, y, 13, 46, 32, { dod: true, a: .26 * gl(t, 2, 3.4), kol: [1, .74, .36] }); if (f < .97 && Math.floor(t / .8) !== Math.floor((t - W.dt) / .8)) W.krag(x, y, .3); } },
+      lektorka: [{ t: 'Na werandach schną grzyby.', p: 2.3 }, { t: 'Przy wyspie osiada kuter.', p: 2.2 }, { t: 'Jedni mówią, że miał być kawiarnią.', p: 3.2 }],
+      // Prawdziwy wrak (409367, 714082 w PL-1992) leży w zatoczce po północno-zachodniej stronie wyspy, z drona zasłaniają go drzewa: kuter opływa wyspę od wschodu i znika za jej prawym skrajem.
+      rysuj(W, t) { const f = Math.min(1, Math.max(0, (t - 2) / (W.od(1) + 2.8))), q = 1 - f, x = q * q * q * 1410 + 3 * q * q * f * 1490 + 3 * q * f * f * 1470 + f * f * f * 1230, y = q * q * q * 1230 + 3 * q * q * f * 1400 + 3 * q * f * f * 1640 + f * f * f * 1690, lewo = O.obrazNaEkran(.7625, .52)[0];
+        if (t > 2 && f < 1 && W.widac(x, y)) { const j = gl(t, 2, 3.4); O.duszekS('kuter', x, y, 9.5, 48, 32, { min: 0, a: j, kol: [.80, .70, .78], obr: Math.sin(t * .8) * .02, lewo }); O.duszekS('blask', x + 6, y, 13, 54, 38, { dod: true, a: .28 * j, kol: [1, .74, .36], lewo }); if (O.wObrazie(x, y)[0] > .77 && Math.floor(t / .8) !== Math.floor((t - W.dt) / .8)) W.krag(x, y, .3); } },
+      foto: { plik: 'obrazy/kuter.webp', opis: 'Kuter dzisiaj: leży za tą wyspą.', alt: 'Wrak drewnianego kutra przy brzegu wyspy, z kadłuba rosną drzewa', od: W => W.od(2) - .5 },
       przyczyna: { co: null, gdzie: () => [1130, 1364] } },
 
     { id: 'dzis', tytul: 'Dziś', rok: '', ekran: 'Na stałe mieszka tu 38 osób (spis z 2021 r.)', ciemny: true, koniec: true,

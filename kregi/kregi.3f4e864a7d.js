@@ -163,8 +163,14 @@ const Kregi = (() => {
     let e = L[S.a], t = S.ta, i = S.a; if (S.b >= 0 && S.tb > 2.9) { e = L[S.b]; t = S.tb; i = S.b; } let zd = '', nr = -1, klucz = '';
     if (S.fin) { const p = S.fin.plan; Sceny.FINAL.lektorka.forEach((z, j) => { if (S.fin.t >= p.od[j] && S.fin.t < p.od[j] + p.dl[j] + Math.max(z.p, 1)) { zd = z.t; nr = j; } }); klucz = 'final'; if (S.fin.t > p.od[1] + p.dl[1] + 1 && !S.fin.koniec) { zd = Sceny.FINAL.ekran; nr = -1; } if (S.fin.koniec) { zd = ''; nr = -1; } }
     else if (S.tryb === 'podroz') { const p = planuj(i); klucz = e.klucz; e.lektorka.forEach((z, j) => { if (t >= p.od[j] && t < p.od[j] + p.dl[j] + Math.min(z.p, 2.2)) { zd = z.t; nr = j; } }); }
+    foto(e, t, i, S.tryb === 'podroz' && !S.fin && (S.b < 0 || i === S.b));
     const k = klucz + nr + zd; if (k !== ostatni) { const n = el('#napis'); n.classList.remove('jest'); if (zd) { n.textContent = zd; void n.offsetWidth; n.classList.add('jest'); } ostatni = k; if (nr >= 0 && !(e.lektorka[nr] || {}).niemy) Dzwiek.mow(klucz, nr); }
     const tk = S.fin || S.tryb !== 'podroz' || (i === 0 && S.a === 0 && S.b < 0) || (S.b >= 0 && S.tb < 3.6) ? '' : String(i); if (tk !== ostTyt) { const n = el('#tytul'); n.classList.remove('jest'); if (tk) { el('#tyt').textContent = e.tytul; el('#rok').textContent = e.rok; el('#ekran').textContent = e.ekran || ''; n.classList.toggle('ciemny', !!e.ciemny); void n.offsetWidth; n.classList.add('jest'); } ostTyt = tk; Dzwiek.tlo(tk ? e.klucz : null); }
+  }
+  let ostFoto = null;
+  function foto(e, t, i, jest) {                       // zdjęcie w ramce na końcu sceny (wrak kutra)
+    const f = e.foto, d = el('#foto'), im = d.firstElementChild; if (f && jest && im.dataset.plik !== f.plik) { im.dataset.plik = f.plik; im.src = plik(f.plik); im.alt = f.alt; d.lastElementChild.textContent = f.opis; }
+    const p = f && planuj(i), w = !!(f && jest && t > f.od({ od: j => p.od[j] }) && im.complete && im.naturalWidth); if (w !== ostFoto) { ostFoto = w; d.classList.toggle('jest', w); d.setAttribute('aria-hidden', !w); }
   }
   function interfejs() { const b = document.body; b.dataset.tryb = S.fin ? (S.fin.koniec ? 'podroz' : 'final') : S.tryb; b.classList.toggle('pauza', S.pauza); const p = el('#pauza'); p.setAttribute('aria-pressed', S.pauza); p.querySelector('span').textContent = S.pauza ? 'Płyń dalej' : 'Zatrzymaj'; for (const g of document.querySelectorAll('[data-glos]')) { g.setAttribute('aria-checked', S.glos); g.querySelector('.stan').textContent = S.glos ? 'włączona' : 'wyłączona'; } }
   let zZapasu = null; function wejscieZapas(idz, start0) { zZapasu = { idz, start0 }; wejscie(); }

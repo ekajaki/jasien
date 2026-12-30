@@ -134,6 +134,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 #pelny .liczby span{font-size:.875rem;line-height:1.15;color:var(--tekst2)}
 #p-spis .stan{margin:10px 0 6px;font-size:.9375rem;color:var(--tekst2)}
 .sp{display:flex;align-items:center;gap:10px;width:100%;min-height:60px;margin:0 0 6px;padding:6px 10px 6px 6px;border:1px solid var(--linia);border-radius:14px;background:var(--karta);text-align:left}
+.do-czasu{display:block;margin:0 0 10px;padding:12px 14px;border-radius:14px;background:var(--woda);color:#fff;text-decoration:none}.do-czasu b{display:block;font:700 1.1875rem/1.15 var(--f-tytul)}.do-czasu span{display:block;margin-top:2px;font-size:.9375rem;line-height:1.25}
 .sp .min{flex:none;width:64px;height:48px;border-radius:9px;overflow:hidden;background:var(--lad)}
 .sp canvas{display:block;width:64px;height:48px}
 .sp .op{flex:1;min-width:0}
@@ -764,6 +765,7 @@ function chip(t, ms) { const c = $('chip'); c.textContent = t; c.classList.add('
 // ---------- OŚ = POSTĘP + SPIS ----------
 const SEG = ROZDZ.map(r => { const i = dod($('os-seg'), 'i', r.final ? 'fin' : r.sam ? 'sam' : ''); dod(i, 'b'); return i; });
 dod($('p-spis'), 'p', 'stan').id = 'spis-stan';
+{ const a = dod($('p-spis'), 'a', 'do-czasu'); a.href = '../kregi/'; dod(a, 'b', '').textContent = 'Podróż w czasie'; dod(a, 'span', '').textContent = 'Od lodu do dziś, z lektorką. Rzuć kamień do wody.'; }      // R-506: osobna strona kregi/
 const SPIS = ROZDZ.map((r, i) => { const b = dod($('p-spis'), 'button', 'sp' + (r.final ? ' fin' : '')); b.type = 'button';
   dod(dod(b, 'span', 'min'), 'canvas'); const op = dod(b, 'span', 'op'); dod(op, 'b', '', r.nr + '. ' + r.tyt); dod(op, 'small'); dod(b, 'span', 'zn').setAttribute('aria-hidden', 'true');
   b.onclick = () => { opusc(); trescBok = null; idz(i, 0, i >= rozdz ? 1 : -1); }; return b; });

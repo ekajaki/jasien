@@ -62,6 +62,7 @@
   function paczka() {
     const lista = new Map(Z.glebiny.map(g => [g[0], g[1]]));
     (Z.intro || []).forEach(g => lista.set(g[0], g[1]));      // intro „O jeziorze”: film, dźwięk, kadry z drona
+    (Z.kregi || []).forEach(g => lista.set(g[0], g[1]));      // „Kręgi”: podróż w czasie (R-506)
     Object.keys(Z.zdj).forEach(s => { const z = Z.zdj[s]; [640, 480].forEach(szer => { const a = window.JASIEN_OBRAZ(s, szer), k = z[1].findIndex(w => a.indexOf('.' + w + '.' + z[0] + '.') > 0); if (k >= 0) lista.set(a, z[2][k]); }); });
     return lista;
   }
@@ -81,8 +82,8 @@
     const ustaw = f => widoki.forEach(f);
     const pokaz = async swiezo => {
       const bajty = await policz();
-      if (!brak.length) ustaw(w => { w.b.hidden = true; w.p.hidden = false; w.p.className = 'gotowe'; w.p.textContent = '✓ Pobrane na rejs – zdjęcia i model dna zadziałają na jeziorze bez zasięgu.'; w.m.hidden = w.tel && !swiezo; });      // na telefonie potwierdzenie tylko tuż po pobraniu – potem nie zajmuje miejsca
-      else ustaw(w => { w.b.hidden = false; w.b.disabled = false; w.b.textContent = '⬇ Pobierz na rejs (' + mb(bajty) + ')'; w.p.className = ''; w.p.textContent = 'Zdjęcia i model dna zapiszą się na tym urządzeniu – strona zadziała na jeziorze bez zasięgu.'; w.p.hidden = w.tel; w.m.hidden = false; });      // na telefonie sam przycisk – głowa arkusza ma być niska
+      if (!brak.length) ustaw(w => { w.b.hidden = true; w.p.hidden = false; w.p.className = 'gotowe'; w.p.textContent = '✓ Pobrane na rejs – zdjęcia, model dna i podróż w czasie zadziałają na jeziorze bez zasięgu.'; w.m.hidden = w.tel && !swiezo; });      // na telefonie potwierdzenie tylko tuż po pobraniu – potem nie zajmuje miejsca
+      else ustaw(w => { w.b.hidden = false; w.b.disabled = false; w.b.textContent = '⬇ Pobierz na rejs (' + mb(bajty) + ')'; w.p.className = ''; w.p.textContent = 'Zdjęcia, model dna i podróż w czasie zapiszą się na tym urządzeniu – strona zadziała na jeziorze bez zasięgu.'; w.p.hidden = w.tel; w.m.hidden = false; });      // na telefonie sam przycisk – głowa arkusza ma być niska
     };
     const pobierz = async () => {
       if (trwa) return; trwa = true; ustaw(w => { w.b.disabled = true; });

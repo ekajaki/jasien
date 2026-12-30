@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Kręgi: podróż w czasie nad Jeziorem Jasień</title>
+<meta name="description" content="Rzuć kamień do wody, a krąg zmieni czas. Jezioro Jasień od lodu do dziś, z lektorką, w trzy minuty.">
+<link rel="canonical" href="https://jasien.lupawsko.com/kregi/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6fa8'/%3E%3Cpath d='M8 40c6-5 10-5 16 0s10 5 16 0 10-5 16 0' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M14 30h36l-6 5H20z' fill='%23c8501e'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="../ikony/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="ekajaki.pl">
+<meta property="og:title" content="Kręgi: podróż w czasie nad Jeziorem Jasień">
+<meta property="og:description" content="Rzuć kamień do wody, a krąg zmieni czas. Jezioro Jasień od lodu do dziś, z lektorką, w trzy minuty.">
+<meta property="og:url" content="https://jasien.lupawsko.com/kregi/">
+<meta property="og:image" content="https://jasien.lupawsko.com/kregi/udostepnij.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1c2e">
+<style>
+@font-face{font-family:Alegreya;src:url(../kroje/alegreya.764b417130.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(../kroje/alegreya-sans-400.83c787531a.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(../kroje/alegreya-sans-500.64bd8a019e.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(../kroje/alegreya-sans-700.1f260c9d01.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--noc:#0b1c2e;--jasny:#fdf6ea;--ciemny:#14283f;--pomarancz:#c8501e;--bok:max(18px,env(safe-area-inset-left,0px));--gora:max(14px,env(safe-area-inset-top,0px));--dol:max(14px,env(safe-area-inset-bottom,0px))}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--noc);color:var(--jasny);overflow:hidden;font:400 17px/1.35 "Alegreya Sans","Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid #ffd9a8;outline-offset:3px}
+#scena{position:fixed;inset:0;height:100dvh;overflow:hidden}
+#plotno{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s;touch-action:none;cursor:pointer}
+.gotowe #plotno{opacity:1}
+.obraz img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.obraz .sw{mix-blend-mode:screen}.obraz{position:absolute;inset:0;isolation:isolate;opacity:0;transition:opacity 1.8s;z-index:0!important;pointer-events:none}.obraz.jest{opacity:1}.zapas #plotno{opacity:0}
+#scena>*{z-index:1}#plotno{z-index:0!important}
+#scena::after{content:"";z-index:0;position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(to top,rgba(6,16,28,.66),rgba(6,16,28,.30) 45%,rgba(6,16,28,0));pointer-events:none}
+.warstwa{position:absolute;pointer-events:none}
+/* tytuł epoki na niebie */
+#tytul{left:var(--bok);right:var(--bok);top:calc(var(--gora) + 52px);opacity:0;transform:translateY(8px);transition:opacity .7s,transform .9s;text-shadow:0 1px 2px rgba(4,14,28,.55),0 0 22px rgba(4,14,28,.55)}
+#tytul.jest{opacity:1;transform:none}
+#tyt{font:500 clamp(2.3rem,10.4vw,4rem)/1 Alegreya,Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
+#rok{font-weight:500;font-size:clamp(1.12rem,4.7vw,1.4rem);margin-top:8px}
+#ekran{font-weight:500;text-shadow:0 1px 2px rgba(4,14,28,.8),0 0 10px rgba(4,14,28,.75),0 0 26px rgba(4,14,28,.6);font-size:clamp(1.04rem,4.2vw,1.18rem);margin-top:4px;max-width:23em;text-wrap:pretty;opacity:0;transition:opacity 1s 1.4s}
+.jest #ekran{opacity:1}
+#tytul.ciemny,#tytul.ciemny #ekran{color:var(--ciemny);text-shadow:0 0 18px rgba(255,250,238,.85)}
+/* lektorka */
+#napis{left:var(--bok);right:var(--bok);bottom:calc(var(--dol) + 74px);font:500 clamp(1.5rem,6.5vw,2.3rem)/1.16 Alegreya,Georgia,serif;text-wrap:balance;text-shadow:0 1px 2px rgba(4,14,28,.7),0 0 20px rgba(4,14,28,.7);opacity:0;max-width:22em;margin-inline:auto;text-align:center}
+#napis.jest{animation:wejdz .55s both}
+@keyframes wejdz{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+#nazwy{inset:0}
+.nazwa{position:absolute;left:0;top:0;opacity:0;font:italic 500 clamp(1.45rem,6vw,2.1rem)/1 Alegreya,Georgia,serif;text-shadow:0 1px 2px rgba(4,20,34,.8),0 0 14px rgba(4,20,34,.7);white-space:nowrap}
+.nazwa.poza{visibility:hidden}
+#glebokosc{left:0;top:0;opacity:0;padding:5px 11px;border-radius:99px;background:rgba(6,16,28,.72);font-weight:500;font-size:16px;white-space:nowrap}
+/* góra i dół */
+#marka{color:inherit;left:var(--bok);top:var(--gora);height:44px;display:flex;align-items:center;font:500 1.06rem/1 Alegreya,Georgia,serif;text-shadow:0 0 12px rgba(4,14,28,.7)}
+#pasek{position:absolute;left:0;right:0;bottom:0;padding:0 max(8px,env(safe-area-inset-left,0px)) var(--dol);display:flex;justify-content:center;gap:2px;transition:opacity .5s}
+#pasek button,.gora button{min-height:48px;min-width:48px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:15px;font-weight:500;text-shadow:0 0 10px rgba(4,14,28,.8)}
+#pasek svg,.gora svg{width:22px;height:22px;flex:none;filter:drop-shadow(0 0 5px rgba(4,14,28,.7))}
+#cicho .brak,#cicho[aria-pressed=true] .fale{display:none}#cicho[aria-pressed=true] .brak{display:inline}
+.gora{position:absolute;right:max(6px,env(safe-area-inset-right,0px));top:var(--gora);display:flex}
+/* początek i koniec */
+#poczatek,#koniec{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;pointer-events:none;text-align:center;padding:calc(var(--gora) + 46px) var(--bok) calc(var(--dol) + 18px)}
+[data-tryb=start] #poczatek,[data-tryb=koniec] #koniec{display:flex}[data-tryb=koniec] .gora [data-skad]{visibility:hidden}
+#poczatek h1{font:500 clamp(4.1rem,21vw,8.4rem)/.86 Alegreya,Georgia,serif;letter-spacing:-.025em;color:var(--ciemny);text-shadow:0 0 34px rgba(255,248,232,.75)}
+#poczatek .pod{color:var(--ciemny);font-weight:500;font-size:clamp(1.12rem,4.8vw,1.45rem);margin-top:14px;text-shadow:0 0 16px rgba(255,248,232,.9);text-wrap:balance}
+#poczatek .dol,#koniec .dol{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:6px}
+.dol>*{pointer-events:auto}
+.linijka{font:500 clamp(1.35rem,5.6vw,1.8rem)/1.2 Alegreya,Georgia,serif;text-shadow:0 0 18px rgba(4,14,28,.8);margin-bottom:12px;text-wrap:balance}
+.duzy{min-height:58px;padding:0 34px;border-radius:99px;background:var(--jasny);color:var(--ciemny);font:700 1.24rem/1 "Alegreya Sans",sans-serif;box-shadow:0 6px 30px rgba(4,14,28,.4)}
+.duzy:active{transform:scale(.97)}
+.przel{min-height:48px;padding:0 14px;display:inline-flex;align-items:center;gap:10px;font-size:1.06rem;font-weight:500;text-shadow:0 0 12px rgba(4,14,28,.85)}
+.przel i{width:44px;height:26px;border-radius:99px;background:rgba(253,246,234,.28);position:relative;transition:background .25s;box-shadow:inset 0 0 0 1.5px rgba(253,246,234,.7)}
+.przel i::after{content:"";position:absolute;left:4px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--jasny);transition:transform .25s}
+.przel[aria-checked=true] i{background:var(--pomarancz)}
+.przel[aria-checked=true] i::after{transform:translateX(18px)}
+.wiersz{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px}
+.wiersz button{min-height:48px;padding:0 12px;font-weight:500;font-size:1.04rem;text-decoration:underline;text-underline-offset:4px;text-shadow:0 0 12px rgba(4,14,28,.85)}
+.wiersz a{min-height:48px;padding:0 12px;display:inline-flex;align-items:center;color:inherit;font-weight:500;font-size:1.04rem;text-underline-offset:4px;text-shadow:0 0 12px rgba(4,14,28,.85)}
+#koniec h2{font:500 clamp(2.2rem,9.6vw,3.6rem)/1.02 Alegreya,Georgia,serif;color:var(--ciemny);text-shadow:0 0 26px rgba(255,248,232,.85);text-wrap:balance}
+[data-tryb=laduje] #pasek,[data-tryb=start] #pasek,[data-tryb=koniec] #pasek,[data-tryb=start] .gora,[data-tryb=laduje] .gora{opacity:0;visibility:hidden}
+[data-tryb=start] #marka,[data-tryb=laduje] #marka,[data-tryb=podroz] #marka{color:var(--jasny)}
+[data-tryb=start] #marka{color:var(--ciemny);text-shadow:0 0 12px rgba(255,248,232,.8)}
+[data-tryb=final] #pasek{opacity:.0;visibility:hidden}
+#laduje{inset:0;display:grid;place-items:center;transition:opacity .8s}
+.gotowe #laduje{opacity:0}
+#laduje span{width:74px;height:74px;border-radius:50%;border:2px solid rgba(253,246,234,.75);animation:krag 1.9s infinite cubic-bezier(.2,.6,.4,1)}
+#laduje span:nth-child(2){animation-delay:.6s}#laduje span{grid-area:1/1}
+@keyframes krag{from{transform:scale(.05);opacity:1}to{transform:scale(1.7);opacity:0}}
+#blad{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - 2*var(--bok));padding:12px 18px;border-radius:18px;background:rgba(6,16,28,.82);text-align:center;font-size:1.1rem;font-weight:500;pointer-events:none}#blad .duzy{margin-top:12px;pointer-events:auto}
+dialog{border:0;padding:0;margin:auto auto 0;width:min(560px,100%);max-width:100%;max-height:82dvh;border-radius:22px 22px 0 0;background:#fbf5e9;color:#1a2c40;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(6,16,28,.55)}
+.okno{padding:20px 22px max(24px,env(safe-area-inset-bottom,0px))}
+.okno header{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:#fbf5e9;padding:4px 0 8px}
+.okno h2{font:500 1.6rem/1.1 Alegreya,Georgia,serif}
+#zamknij{min-height:48px;min-width:48px;padding:0 6px;font-weight:700}
+.okno p{margin:0 0 12px;font-size:1.06rem;line-height:1.42}.okno .kto{font-weight:700;margin:14px 0 2px}.okno .uczciwie{border-top:1px solid #d9cdb6;padding-top:14px;margin-top:18px}.okno .male{font-size:.94rem;color:#4a5a6b}
+.okno .odn{margin-top:-6px}.okno a{color:#a63f12;font-weight:500;display:inline-block;padding:10px 0;text-underline-offset:3px}
+.okno ul{list-style:none;padding:0}.okno li button{width:100%;min-height:54px;text-align:left;display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:12px 2px;border-bottom:1px solid #e2d7c2}.okno li strong{font:500 1.24rem/1.1 Alegreya,Georgia,serif}.okno li span{color:#4a5a6b;font-size:.98rem;text-align:right}
+@media (min-width:900px){dialog{margin:auto;border-radius:22px}#napis{bottom:calc(var(--dol) + 84px)}#tytul{left:max(44px,4vw)}#marka{left:max(44px,4vw)}#pasek{justify-content:flex-end;right:26px}#tyt{font-size:clamp(3rem,5vw,5rem)}}
+@media (max-height:480px){#tytul{top:calc(var(--gora) + 34px)}#tyt{font-size:2rem}#ekran{display:none}#napis{bottom:calc(var(--dol) + 50px);font-size:1.45rem}#poczatek h1{font-size:4rem}#poczatek{padding-top:var(--gora)}.linijka{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body data-tryb="laduje">
+<main id="scena">
+  <canvas id="plotno" aria-label="Jezioro Jasień z lotu ptaka. Dotknij wody, żeby rzucić kamień."></canvas>
+  <div id="laduje" class="warstwa" aria-hidden="true"><span></span><span></span></div>
+  <a id="marka" class="warstwa" href="../" style="pointer-events:auto;text-decoration:none">Jezioro Jasień</a>
+  <div id="nazwy" class="warstwa" aria-hidden="true"></div>
+  <div id="glebokosc" class="warstwa" aria-hidden="true"></div>
+  <section id="tytul" class="warstwa" aria-live="polite"><h2 id="tyt"></h2><p id="rok"></p><p id="ekran"></p></section>
+  <p id="napis" class="warstwa" aria-live="polite"></p>
+  <div class="gora"><button type="button" id="cicho" aria-pressed="false" aria-label="Wycisz dźwięk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.5v-13L7.4 9.5z"/><path class="fale" d="M15.4 9.2a4 4 0 0 1 0 5.6M17.9 6.7a7.5 7.5 0 0 1 0 10.6"/><path class="brak" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button type="button" data-skad aria-label="Skąd to wiemy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.2v.1"/></svg><span>Skąd to wiemy</span></button></div>
+  <section id="poczatek"><h1>Kręgi</h1><p class="pod">Jezioro Jasień, od lodu do dziś</p>
+    <div class="dol"><p class="linijka">Krąg na wodzie zmieni czas.</p><button type="button" id="rzuc" class="duzy">Rzuć kamień</button><button type="button" class="przel" role="switch" aria-checked="true" data-glos><i></i><span>Lektorka <span class="stan">włączona</span></span></button></div></section>
+  <section id="koniec"><h2>Ten krąg jest twój.</h2>
+    <div class="dol"><button type="button" id="jeszcze" class="duzy">Jeszcze raz</button><div class="wiersz"><button type="button" data-epoki>Wybierz czas</button><button type="button" data-skad>Skąd to wiemy</button></div><div class="wiersz"><a href="../mapa.html#rejs">Rejs po jeziorze</a><a href="https://www.lupawsko.com" rel="noopener">Nocleg w Łupawsku</a></div></div></section>
+  <nav id="pasek" aria-label="Sterowanie"><button type="button" data-epoki><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="10"/></svg><span>Czasy</span></button><button type="button" id="pauza" aria-pressed="false"><span>Zatrzymaj</span></button><button type="button" id="dalej"><span>Dalej</span></button><button type="button" role="switch" aria-checked="true" data-glos><span>Lektorka <span class="stan">włączona</span></span></button></nav>
+  <div id="blad" role="status" hidden><p>Nie udało się wczytać obrazu.</p><button type="button" id="ponow" class="duzy" hidden>Spróbuj ponownie</button></div>
+</main>
+<dialog id="okno" aria-labelledby="okno-t"><div class="okno"><header><h2 id="okno-t"></h2><button type="button" id="zamknij">Zamknij</button></header><div id="okno-c"></div></div></dialog>
+<script>window.KREGI_STRONA="../";window.KREGI_PLIKI={"obrazy/cisza-lata.webp":"obrazy/cisza-lata.7dcc132c47.webp","obrazy/cisza-m.webp":"obrazy/cisza-m.e712354c55.webp","obrazy/cisza-swiatla.webp":"obrazy/cisza-swiatla.30da429371.webp","obrazy/cisza-woda.png":"obrazy/cisza-woda.f82dde316c.png","obrazy/cisza.webp":"obrazy/cisza.58a387197a.webp","obrazy/dno.png":"obrazy/dno.d18f16878d.png","obrazy/dzis-m.webp":"obrazy/dzis-m.74dd52dd4b.webp","obrazy/dzis-woda.png":"obrazy/dzis-woda.69c423df86.png","obrazy/dzis.webp":"obrazy/dzis.9bc6188036.webp","obrazy/info.json":"obrazy/info.d5d316c922.json","obrazy/jezioro-m.webp":"obrazy/jezioro-m.48db59817b.webp","obrazy/jezioro-woda.png":"obrazy/jezioro-woda.c3c794f5e7.png","obrazy/jezioro.webp":"obrazy/jezioro.f50213966c.webp","obrazy/lampki-m.webp":"obrazy/lampki-m.2bc2a071d5.webp","obrazy/lampki-swiatla.webp":"obrazy/lampki-swiatla.2e1f91e50a.webp","obrazy/lampki-woda.png":"obrazy/lampki-woda.7f4d23f8b3.png","obrazy/lampki.webp":"obrazy/lampki.8b388059d0.webp","obrazy/lod-m.webp":"obrazy/lod-m.038736fd03.webp","obrazy/lod-woda.png":"obrazy/lod-woda.0c7fd53410.png","obrazy/lod.webp":"obrazy/lod.d3c345139a.webp","obrazy/noc-m.webp":"obrazy/noc-m.85cc5e273d.webp","obrazy/noc-swiatla.webp":"obrazy/noc-swiatla.c98f4faf25.webp","obrazy/noc-woda.png":"obrazy/noc-woda.001ccb716c.png","obrazy/noc.webp":"obrazy/noc.6353da9333.webp","obrazy/pociag-lata.webp":"obrazy/pociag-lata.b280087022.webp","obrazy/pociag-m.webp":"obrazy/pociag-m.1e97c387de.webp","obrazy/pociag-woda.png":"obrazy/pociag-woda.8c2f61f6b0.png","obrazy/pociag.webp":"obrazy/pociag.dcda7df3ec.webp","obrazy/pola-m.webp":"obrazy/pola-m.8c7a25dbaa.webp","obrazy/pola-woda.png":"obrazy/pola-woda.009208d535.png","obrazy/pola.webp":"obrazy/pola.83145d3bf4.webp","obrazy/siec-m.webp":"obrazy/siec-m.8036557144.webp","obrazy/siec-swiatla.webp":"obrazy/siec-swiatla.057d08e83c.webp","obrazy/siec-woda.png":"obrazy/siec-woda.c5f6dd61c3.png","obrazy/siec.webp":"obrazy/siec.466b48ae40.webp","obrazy/swit-m.webp":"obrazy/swit-m.8cdf678ee8.webp","obrazy/swit-woda.png":"obrazy/swit-woda.420eac9eb3.png","obrazy/swit.webp":"obrazy/swit.a6ab5d1b3d.webp","obrazy/wies-m.webp":"obrazy/wies-m.a67629f306.webp","obrazy/wies-swiatla.webp":"obrazy/wies-swiatla.dc3d1818bd.webp","obrazy/wies-woda.png":"obrazy/wies-woda.acd53854c3.png","obrazy/wies.webp":"obrazy/wies.174b16e962.webp","dzwiek/fala1.mp3":"dzwiek/fala1.e2af4d3b91.mp3","dzwiek/fala2.mp3":"dzwiek/fala2.58ad876188.mp3","dzwiek/fala3.mp3":"dzwiek/fala3.77aee31429.mp3","dzwiek/iskra.mp3":"dzwiek/iskra.f65a5159bb.mp3","dzwiek/kropla.mp3":"dzwiek/kropla.990d782a4a.mp3","dzwiek/lod.mp3":"dzwiek/lod.bc0cc56339.mp3","dzwiek/lsnienie.mp3":"dzwiek/lsnienie.0ff733a17e.mp3","dzwiek/m-lod.mp3":"dzwiek/m-lod.7c5a86f828.mp3","dzwiek/m-ludzie.mp3":"dzwiek/m-ludzie.5649f48f69.mp3","dzwiek/ogien.mp3":"dzwiek/ogien.daffa8cd51.mp3","dzwiek/plusk.mp3":"dzwiek/plusk.3039ea8c75.mp3","dzwiek/plusk2.mp3":"dzwiek/plusk2.3acdca004a.mp3","dzwiek/pociag.mp3":"dzwiek/pociag.b65bca1a6e.mp3","dzwiek/ptaki.mp3":"dzwiek/ptaki.64e7cf48d8.mp3","dzwiek/taniec.mp3":"dzwiek/taniec.ff276e05ee.mp3","dzwiek/wiatr.mp3":"dzwiek/wiatr.164338b40e.mp3","dzwiek/woda.mp3":"dzwiek/woda.bea4cfe490.mp3","glos/cisza-0.mp3":"glos/cisza-0.4118906e12.mp3","glos/cisza-1.mp3":"glos/cisza-1.8ebcfffb6b.mp3","glos/cisza-2.mp3":"glos/cisza-2.612f8fd7f3.mp3","glos/cisza-3.mp3":"glos/cisza-3.40ef15bb6f.mp3","glos/czasy.json":"glos/czasy.26d9c916da.json","glos/dzis2-0.mp3":"glos/dzis2-0.49e448fda4.mp3","glos/dzis2-1.mp3":"glos/dzis2-1.c80675238c.mp3","glos/final-0.mp3":"glos/final-0.aeda481cef.mp3","glos/final-1.mp3":"glos/final-1.452bca3776.mp3","glos/jezioro-0.mp3":"glos/jezioro-0.8940536b2a.mp3","glos/jezioro-1.mp3":"glos/jezioro-1.ee130c85f4.mp3","glos/lampki-0.mp3":"glos/lampki-0.eee8a6b2cf.mp3","glos/lampki-1.mp3":"glos/lampki-1.3616340683.mp3","glos/lampki-2.mp3":"glos/lampki-2.4ff3ebea2e.mp3","glos/lod-0.mp3":"glos/lod-0.a203730b50.mp3","glos/lod-1.mp3":"glos/lod-1.0ef8d82093.mp3","glos/noc-0.mp3":"glos/noc-0.ffe717285a.mp3","glos/noc-1.mp3":"glos/noc-1.0d94a2c660.mp3","glos/pociag-0.mp3":"glos/pociag-0.127cf43bb9.mp3","glos/pociag-1.mp3":"glos/pociag-1.a863a4063f.mp3","glos/pociag-2.mp3":"glos/pociag-2.b3fea2b968.mp3","glos/pola-0.mp3":"glos/pola-0.8db9ff8643.mp3","glos/pola-1.mp3":"glos/pola-1.72ef8cf954.mp3","glos/pola-2.mp3":"glos/pola-2.50281b6f87.mp3","glos/siec-0.mp3":"glos/siec-0.556e748372.mp3","glos/siec-1.mp3":"glos/siec-1.b771ba935d.mp3","glos/siec-2.mp3":"glos/siec-2.a3c2be7221.mp3","glos/siec-3.mp3":"glos/siec-3.90b93c4e5f.mp3","glos/swit-0.mp3":"glos/swit-0.56efbd0312.mp3","glos/swit-1.mp3":"glos/swit-1.9a4ebb1d5c.mp3","glos/swit-2.mp3":"glos/swit-2.fe0fdaddc6.mp3","glos/wies-0.mp3":"glos/wies-0.db4c9cd65e.mp3","glos/wies-1.mp3":"glos/wies-1.388ba58759.mp3","glos/wies-2.mp3":"glos/wies-2.849bb4bf72.mp3","glos/wies-3.mp3":"glos/wies-3.2e671be3cf.mp3","glos/wies-4.mp3":"glos/wies-4.7bc6b4b0d7.mp3"}</script><script src="obraz.13bba798a3.js"></script><script src="duszki.728b9c82d4.js"></script><script src="sceny.0da8354466.js"></script><script src="dzwiek.423ea1d53a.js"></script><script src="kregi.9fcff0115b.js"></script>
+<script>Kregi.start();if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){})})</script>
+</body>
+</html>

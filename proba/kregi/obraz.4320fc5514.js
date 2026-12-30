@@ -260,8 +260,9 @@ precision mediump float; in vec2 vU; in vec4 vK; out vec4 o; uniform sampler2D u
   function duszek(nazwa, ex, ey, sw, sh, o = {}) {            // środek w pikselach płótna, rozmiar w pikselach
     if (ile >= MAKS || ex < -sw * 2 || ey < -sh * 2 || ex > W + sw * 2 || ey > H + sh * 2) return;
     const k = okna[nazwa]; if (!k) return; const a = o.a === undefined ? 1 : o.a, kol = o.kol || [1, 1, 1], dod = o.dod ? 0 : 1, c = Math.cos(o.obr || 0), s = Math.sin(o.obr || 0), lustro = o.lustro ? -1 : 1, ax = o.ax || 0, ay = o.ay || 0;
+    let x0 = -.5, u0 = k[0]; if (o.lewo !== undefined) { const c = (o.lewo - ex) / sw + .5; if (c >= 1) return; if (c > 0) { x0 += c; u0 += (k[2] - k[0]) * c; } }      // lewo: na lewo od tej kolumny duszka nic nie widać (chowa się za wyspą)
     const rog = (x, y, uu, vv, i) => { const X = (x + ax) * sw * lustro, Y = (y + ay) * sh, j = (ile * 6 + i) * 8; dane[j] = (ex + X * c - Y * s) / W * 2 - 1; dane[j + 1] = 1 - (ey + X * s + Y * c) / H * 2; dane[j + 2] = uu; dane[j + 3] = vv; dane[j + 4] = kol[0] * a; dane[j + 5] = kol[1] * a; dane[j + 6] = kol[2] * a; dane[j + 7] = a * dod; };
-    rog(-.5, -.5, k[0], k[1], 0); rog(.5, -.5, k[2], k[1], 1); rog(-.5, .5, k[0], k[3], 2); rog(-.5, .5, k[0], k[3], 3); rog(.5, -.5, k[2], k[1], 4); rog(.5, .5, k[2], k[3], 5); ile++;
+    rog(x0, -.5, u0, k[1], 0); rog(.5, -.5, k[2], k[1], 1); rog(x0, .5, u0, k[3], 2); rog(x0, .5, u0, k[3], 3); rog(.5, -.5, k[2], k[1], 4); rog(.5, .5, k[2], k[3], 5); ile++;
   }
   function duszekS(nazwa, x, y, h, szer, wys, o = {}) {       // to samo w metrach świata
     const p = rzut(x, y, h + (o.bezFali ? 0 : wysFali(x, y))); if (!p) return null; const m = p[2] * (o.powieksz || 1); const k = Math.max(1, (o.min || 0) / (szer * m)); duszek(nazwa, p[0], p[1], szer * m * k, wys * m * k, o); return p;
